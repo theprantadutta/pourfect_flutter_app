@@ -1069,29 +1069,25 @@ splits them per device.
      GA's `purchase` on top of a working `in_app_purchase` (double count).
   6. AdMob ↔ Firebase is already linked for the iOS app too (2026-11-09);
      nothing to do there.
-- **For the next macOS/iOS session: localize the App Store listing, as was
-  done for Play.** Since 2026-11-24 the app itself comes in English plus
-  Portuguese, Spanish, Russian, Turkish, Indonesian, German, Japanese, Korean,
-  Simplified Chinese and Traditional Chinese (`lib/l10n/`; iOS declares them
-  in `CFBundleLocalizations` in `ios/Runner/Info.plist`). Arabic (right to
-  left) is next. On Play, translated listings exist for all of them. In App
-  Store Connect, do the same for the iOS app:
-  1. Build and run iOS once first: Info.plist gained `CFBundleLocalizations`,
-     and the Rubik fallback font was added to `pubspec.yaml`. Set the
-     simulator to Japanese and to Russian and look at the hub, a level and
-     Settings.
-  2. App Information → **Localizable Information**: add each language and
-     fill in Name and Subtitle (30 characters each).
-  3. On the next version → **Product Page Information**, for each language:
-     Promotional Text, Description, Keywords (100 characters, comma
-     separated, no spaces after commas) and What's New. Reuse the Play text:
-     `store_listings/play-listing/<locale>.md` has the title, short and full
-     description and What's New per language. Keep the Marketing and Support
-     URLs the same in every language. Apple's locales are pt-BR, es-MX,
-     ru, tr, id, de-DE, ja, ko, zh-Hans and zh-Hant.
-  4. Screenshots may stay English (App Store falls back to the primary
-     language), but localized ones convert better in Japan, Korea and Taiwan.
-  5. Don't tick anything that marks the content as AI-generated.
+- **App Store listing localized, 2026-12-09 (2.9.1).** Name, Subtitle,
+  Promotional Text, Description, Keywords and What's New are live in App
+  Store Connect for English plus pt-BR, es-MX, ru, tr, id, de-DE, ja, ko,
+  zh-Hans and zh-Hant. The text is in `store_listings/app-store/listings.json`
+  (one object per App Store locale) and uses the in-app names (Reto Diario,
+  今日のパズル...), not the English ones the Play text borrowed. Edit the file
+  first, then App Store Connect. Apple counts the 100-character keyword limit
+  in characters, not bytes. Screenshots are still English only.
+  Still open: the tracking (ATT) prompt text in Info.plist is English in every
+  language. Localize it with per-language `InfoPlist.strings`
+  (`NSUserTrackingUsageDescription`) in the Runner target.
+- **App Store compliance, answered 2026-12-09:** age rating "Shared Location"
+  No and "Dating and Relationships" No (still 4+); China mainland AIGC
+  declaration No and Security Assessment No (both Active). The China game
+  approval number (NPPA) is not set: without one, the paid/IAP game isn't
+  offered in China mainland.
+- **Flutter 3.50 clones Swift packages into `build/ios/SourcePackages`**, not
+  DerivedData. The Runner "Upload Crashlytics Symbols" phase looks in both;
+  anything else that hard-codes the DerivedData checkout path will break.
 
 ## Ads — live ids, gated on build mode
 
