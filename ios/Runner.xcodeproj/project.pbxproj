@@ -288,7 +288,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Release builds only: debug and profile report nothing (FIREBASE_TELEMETRY),\n# so their symbols would only be noise. The script lives in the SPM checkout.\nif [ \"${CONFIGURATION}\" != \"Release\" ]; then\n  exit 0\nfi\n\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
+			shellScript = "# Release builds only: debug and profile report nothing (FIREBASE_TELEMETRY),\n# so their symbols would only be noise. The script lives in the SPM checkout:\n# Flutter 3.50+ clones packages into build/ios/SourcePackages, Xcode alone into\n# DerivedData. A missing script warns instead of failing the archive.\nif [ \"${CONFIGURATION}\" != \"Release\" ]; then\n  exit 0\nfi\nfor packages in \"${SRCROOT}/../build/ios/SourcePackages\" \"${BUILD_DIR%/Build/*}/SourcePackages\"; do\n  run=\"${packages}/checkouts/firebase-ios-sdk/Crashlytics/run\"\n  if [ -f \"${run}\" ]; then\n    exec \"${run}\"\n  fi\ndone\necho \"warning: Crashlytics run script not found; dSYMs were not uploaded\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
