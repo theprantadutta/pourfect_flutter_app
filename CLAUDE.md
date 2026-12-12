@@ -1096,42 +1096,37 @@ splits them per device.
   Still open: the tracking (ATT) prompt text in Info.plist is English in every
   language. Localize it with per-language `InfoPlist.strings`
   (`NSUserTrackingUsageDescription`) in the Runner target.
-- **For the next macOS/iOS session: ship 2.10.0 (build 22) to the App
-  Store.** Android 2.10.0 went to Play review on 2026-12-12, tested on the
-  A24 and the Tab A9. iOS has NOT been built or run with any of it. What
-  changed:
-  - Levels 1-3 are untimed; the clock and its tip start at level 4
-    (`kClockFromLevel`).
-  - The win screen offers "Remind me" from the first win (only its button
-    raises the OS prompt), and a local first-day reminder is scheduled
-    20 h ahead after each win in an install's first 28 h
-    (`comeback_reminder.dart`, `NotificationService.scheduleOnce`, fixed
-    id 41000, `zonedSchedule` in UTC).
-  - The legal acceptance screen is gone (owner's call); `legal_consent_screen.dart`
-    was deleted.
-  Steps:
-  1. `git pull`, `flutter pub get`, build and run on the iPhone simulator.
-  2. **Check the reminder on iOS; only Android has been seen.** Fresh
-     install, win level 1, tap Remind me, allow. The prompt should come from
-     the button, not at launch. Then confirm a pending request exists (e.g.
-     a temporary `debugPrint` of `pendingNotificationRequests()`, removed
-     after) and that it fires: change the device clock or temporarily
-     shorten `kComebackDelay`. `zonedSchedule` needs no manifest work on iOS,
-     but `DarwinInitializationSettings` must not request permission at
-     init, or the prompt appears at launch again.
-  3. Check levels 1-3 show no clock and level 4 shows the clock tip.
-  4. Archive and upload 2.10.0 (22). "What's New" for every language is in
-     `store_listings/release-notes/2.10.0.txt` (Play locale tags; use them
-     for Apple's pt-BR, es-MX, ru, tr, id, de-DE, ja, ko, zh-Hans, zh-Hant;
-     drop the English line about store screenshots unless the App Store ones
-     are localized too).
-  5. Optional: localized App Store screenshots. The Play ones and their
-     generator are in `store_listings/play-screenshots/` (`tool/build.py`
-     renders HTML with headless Chrome; App Store needs 6.9" 1320x2868 or
-     6.5" 1284x2778 instead of 1080x1920). The captions must not say "No
-     timers" (untrue since the level clock), and the Settings capture has
-     a real email masked: keep it masked.
-  6. Don't tick anything that marks content as AI-generated.
+- **For the next Windows session: ship Android 2.10.1 with the
+  notification-permission fix (`0c6c293`).** Found on the iPhone simulator
+  on 2026-12-12 while shipping iOS 2.10.0; it is NOT in the Android 2.10.0
+  that went to Play review. The bug: `turnOn()` (and the daily screen's
+  `_enableReminder`) took `PushService.requestAndRegister()`'s result as the
+  permission, but that result also needs the FCM token to reach the server.
+  So a player who tapped **Allow** while offline, or while the server refused
+  the token (`registration deferred: unauthorized` in a debug build), was
+  recorded as DENIED: the first-day reminder was never armed
+  (`[reminder] level 1: no_permission`), the win-screen card kept saying
+  "Remind me", and its next tap opened the system settings instead.
+  The fix reads `PushService.permission()` after the request; registration
+  is still retried on every launch (`registerIfPermitted`). Pinned by
+  "Allow counts as granted even when the server never got the token" in
+  `test/state/notification_prefs_test.dart`. Same commit adds the iOS side of
+  the `pourfect/notification_settings` channel in `AppDelegate.swift` (it
+  existed only in `MainActivity.kt`, so on iOS the button did nothing).
+  Steps: bump to 2.10.1+23, build the bundle, and on the A24 do a fresh
+  install with mobile data and Wi-Fi OFF, win level 1, tap Remind me, Allow:
+  the card must say "Done. See you tomorrow!" and logcat must show
+  `[reminder] level 1: scheduled`. Then upload to Play. Release notes can
+  reuse 2.10.0's (it's a fix to the same feature).
+- **iOS 2.10.0 (22) submitted 2026-12-12**, with that fix included. What's
+  New for all 11 languages came from `store_listings/release-notes/2.10.0.txt`
+  (English without the store-screenshots line: App Store screenshots are
+  still English only). Seen on the iPhone 17 simulator: no terms screen and
+  no notification prompt at launch; level 1 untimed; Remind me raises the
+  prompt; with `kComebackDelay` shortened to 90 s for a test build the
+  reminder fired ("Level 2 is waiting"). After a decline, the button opens
+  iOS Settings (the root page on the simulator; a phone may land on the app's
+  own notification page). Not seen on iOS: the level-4 clock tip.
 - **App Store compliance, answered 2026-12-09:** age rating "Shared Location"
   No and "Dating and Relationships" No (still 4+); China mainland AIGC
   declaration No and Security Assessment No (both Active). The China game
