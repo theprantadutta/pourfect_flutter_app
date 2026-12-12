@@ -131,5 +131,10 @@
   "playZenNext": "WEITER",
   "playZenLeaveBody": "Die Züge in diesem Rätsel werden nicht gespeichert. Dein Zähler bleibt.",
   "playZenDeadEnd": "Von hier aus geht es nicht mehr weiter. Nimm Züge zurück oder starte neu.",
-  "playZenNoHint": "Gerade kein Tipp für diese Stellung."
+  "playZenNoHint": "Gerade kein Tipp für diese Stellung.",
+  "playWinRemind": "Morgen erinnern? Level {level} wartet auf dich.",
+  "playWinRemindButton": "Erinnern",
+  "playWinRemindDenied": "Benachrichtigungen für Pourfect sind aus. Schalte sie in den Einstellungen ein, um morgen erinnert zu werden.",
+  "playWinRemindSettings": "Einstellungen",
+  "playWinRemindDone": "Erledigt. Bis morgen!"
 }

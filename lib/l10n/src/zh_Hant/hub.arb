@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "開啟設定",
   "notifSoftAskYes": "好啊",
   "notifChannelName": "提醒",
-  "notifChannelDescription": "每日一題、下一關和新世界。每天最多兩則。"
+  "notifChannelDescription": "每日一題、下一關和新世界。每天最多兩則。",
+  "notifComebackTitle": "第 {level} 關在等你",
+  "notifComebackBody": "想放鬆的時候，來一局輕鬆的謎題吧。"
 }

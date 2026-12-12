@@ -1463,6 +1463,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifChannelDescription => '“每日一题”、你的下一关和新世界。每天最多两条。';
 
   @override
+  String notifComebackTitle(int level) {
+    return '第 $level 关在等你';
+  }
+
+  @override
+  String get notifComebackBody => '想放松的时候，来一局轻松的谜题吧。';
+
+  @override
   String get playHudLevel => '关卡';
 
   @override
@@ -2003,6 +2011,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get playZenNoHint => '当前局面暂时没有提示。';
+
+  @override
+  String playWinRemind(int level) {
+    return '明天提醒你吗？第 $level 关会等着你。';
+  }
+
+  @override
+  String get playWinRemindButton => '提醒我';
+
+  @override
+  String get playWinRemindDenied => 'Pourfect 的通知已关闭。在设置中开启，明天就能收到提醒。';
+
+  @override
+  String get playWinRemindSettings => '设置';
+
+  @override
+  String get playWinRemindDone => '好的，明天见！';
 
   @override
   String get settingsTitle => '设置';
@@ -4124,6 +4149,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notifChannelDescription => '每日一題、下一關和新世界。每天最多兩則。';
 
   @override
+  String notifComebackTitle(int level) {
+    return '第 $level 關在等你';
+  }
+
+  @override
+  String get notifComebackBody => '想放鬆的時候，來一局輕鬆的謎題吧。';
+
+  @override
   String get playHudLevel => '關卡';
 
   @override
@@ -4663,6 +4696,23 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get playZenNoHint => '目前這個局面沒有提示。';
+
+  @override
+  String playWinRemind(int level) {
+    return '明天提醒你嗎？第 $level 關會等著你。';
+  }
+
+  @override
+  String get playWinRemindButton => '提醒我';
+
+  @override
+  String get playWinRemindDenied => 'Pourfect 的通知已關閉。到設定中開啟，明天就能收到提醒。';
+
+  @override
+  String get playWinRemindSettings => '設定';
+
+  @override
+  String get playWinRemindDone => '好的，明天見！';
 
   @override
   String get settingsTitle => '設定';

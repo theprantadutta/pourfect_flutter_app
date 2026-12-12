@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "Открыть настройки",
   "notifSoftAskYes": "Да, давай",
   "notifChannelName": "Напоминания",
-  "notifChannelDescription": "«Задача дня», следующий уровень и новые миры. Не больше двух в день."
+  "notifChannelDescription": "«Задача дня», следующий уровень и новые миры. Не больше двух в день.",
+  "notifComebackTitle": "Уровень {level} ждёт тебя",
+  "notifComebackBody": "Спокойная головоломка, когда будешь готов."
 }

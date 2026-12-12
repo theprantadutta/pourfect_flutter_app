@@ -1590,6 +1590,14 @@ class AppLocalizationsRu extends AppLocalizations {
       '«Задача дня», следующий уровень и новые миры. Не больше двух в день.';
 
   @override
+  String notifComebackTitle(int level) {
+    return 'Уровень $level ждёт тебя';
+  }
+
+  @override
+  String get notifComebackBody => 'Спокойная головоломка, когда будешь готов.';
+
+  @override
   String get playHudLevel => 'Уровень';
 
   @override
@@ -2199,6 +2207,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get playZenNoHint => 'Для этой позиции сейчас нет подсказки.';
+
+  @override
+  String playWinRemind(int level) {
+    return 'Напомнить завтра? Уровень $level будет ждать.';
+  }
+
+  @override
+  String get playWinRemindButton => 'Напомнить';
+
+  @override
+  String get playWinRemindDenied =>
+      'Уведомления Pourfect выключены. Включи их в настройках, чтобы получить напоминание завтра.';
+
+  @override
+  String get playWinRemindSettings => 'Настройки';
+
+  @override
+  String get playWinRemindDone => 'Готово. До завтра!';
 
   @override
   String get settingsTitle => 'Настройки';

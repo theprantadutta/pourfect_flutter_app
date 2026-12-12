@@ -131,5 +131,10 @@
   "playZenNext": "İLERİ",
   "playZenLeaveBody": "Bu bulmacanın hamleleri kaydedilmeyecek. Döküş sayın kalır.",
   "playZenDeadEnd": "Buradan bitirmenin yolu yok. Geri al ya da baştan başla.",
-  "playZenNoHint": "Şu an bu durum için ipucu yok."
+  "playZenNoHint": "Şu an bu durum için ipucu yok.",
+  "playWinRemind": "Yarın hatırlatalım mı? {level}. bölüm seni bekliyor olacak.",
+  "playWinRemindButton": "Hatırlat",
+  "playWinRemindDenied": "Pourfect bildirimleri kapalı. Yarın hatırlatma için Ayarlar'dan aç.",
+  "playWinRemindSettings": "Ayarlar",
+  "playWinRemindDone": "Tamam. Yarın görüşürüz!"
 }

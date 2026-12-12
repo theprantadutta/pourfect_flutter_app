@@ -7,6 +7,12 @@
          without anybody noticing. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
+    <!-- The come-back reminder is a scheduled LOCAL notification. Android
+         forgets scheduled alarms on reboot; this lets the plugin's boot
+         receiver put it back. No SCHEDULE_EXACT_ALARM: the reminder is
+         inexact on purpose (comeback_reminder.dart). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
     <!-- appCategory="game" keeps the portrait lock on tablets. Android 16
          ignores an app's orientation on screens 600dp and wider unless the
          app declares itself a game, and this board is a vertical row of
@@ -99,6 +105,17 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- flutter_local_notifications: posts scheduled notifications, and
+             re-schedules them after a reboot or an app update. -->
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

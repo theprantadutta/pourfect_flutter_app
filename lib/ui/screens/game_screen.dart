@@ -12,12 +12,15 @@ import '../../services/analytics/analytics_service.dart';
 import '../../engine/board.dart';
 import '../../engine/level.dart';
 import '../../engine/move.dart';
+import '../../services/api/push_service.dart';
 import '../../state/achievements.dart';
+import '../../state/comeback_reminder.dart';
 import '../../services/audio/audio_service.dart';
 import '../../state/game_controller.dart';
 import '../../state/game_state.dart';
 import '../../state/hint_controller.dart';
 import '../../state/monetization_controller.dart';
+import '../../state/notification_prefs.dart';
 import '../../state/onboarding.dart';
 import '../../state/play_history.dart';
 import '../../state/progress_repository.dart';
@@ -64,6 +67,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
   WinProfile _profile = WinProfile.full;
   CompletionResult? _result;
+
+  /// The "remind me tomorrow" row on this win's result, or null.
+  ReminderOffer? _reminderOffer;
 
   /// Cue keys already fired this sequence, so a rebuild cannot retrigger a
   /// sound.
@@ -333,6 +339,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
     setState(() {
       _skipped = false;
       _result = null;
+      _reminderOffer = null;
       _started = true;
     });
 
@@ -390,6 +397,62 @@ class _GameScreenState extends ConsumerState<GameScreen>
         _ => null,
       };
       if (problem != null) debugPrint('[level] ${level.id} $problem');
+    });
+  }
+
+  // ---- remind me tomorrow ----------------------------------------------------
+
+  /// Arms the come-back reminder, then decides whether this result offers
+  /// notifications. The offer follows the owner's rule from the hub card it
+  /// replaced (every 15 days at most, six in all) but comes from the FIRST
+  /// win, on the result itself: by the third, most new players had gone.
+  Future<void> _afterWinReminders(int levelId) async {
+    await ref.read(comebackReminderProvider).armAfterWin(levelId: levelId);
+
+    final prefs = ref.read(notificationPrefsProvider.notifier);
+    final solved = ref.read(progressProvider).length;
+    if (!await prefs.shouldSoftAsk(solved: solved)) return;
+    final denied =
+        await ref.read(pushServiceProvider).permission() ==
+        PushPermission.denied;
+    if (!mounted || _result == null) return;
+
+    await prefs.markSoftAskShown();
+    ref
+        .read(analyticsServiceProvider)
+        .log(NotificationAskShown(placement: 'win_row', levelId: levelId));
+    if (!mounted || _result == null) return;
+    setState(() {
+      _reminderOffer = ReminderOffer(
+        stage: denied ? ReminderOfferStage.denied : ReminderOfferStage.ask,
+        nextLevel: levelId + 1,
+        onTap: () => _acceptReminder(levelId),
+      );
+    });
+  }
+
+  Future<void> _acceptReminder(int levelId) async {
+    final offer = _reminderOffer;
+    if (offer == null) return;
+    // turnOn asks the phone, or opens its settings when it will not ask.
+    final granted = await ref.read(notificationPrefsProvider.notifier).turnOn();
+    ref
+        .read(analyticsServiceProvider)
+        .log(
+          NotificationPermissionAnswered(
+            placement: 'win_row',
+            granted: granted,
+          ),
+        );
+    if (!granted) return;
+    // Permission just arrived: arm it now rather than at the next win.
+    unawaited(ref.read(comebackReminderProvider).armAfterWin(levelId: levelId));
+    if (!mounted || !identical(_reminderOffer, offer)) return;
+    setState(() {
+      _reminderOffer = ReminderOffer(
+        stage: ReminderOfferStage.done,
+        nextLevel: offer.nextLevel,
+      );
     });
   }
 
@@ -603,6 +666,11 @@ class _GameScreenState extends ConsumerState<GameScreen>
       _result = result;
       _profile = profile;
     });
+
+    // The come-back reminder moves to ~20h from now on every win (first day
+    // only, and only with permission); and if notifications are off, the
+    // result may offer them. Neither blocks the win sequence.
+    unawaited(_afterWinReminders(levelId));
 
     // The rating card is asked for after a win worth celebrating, and
     // `WinProfile.full` already decides which those are — three stars, a
@@ -1366,6 +1434,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
                     onReplay: () => _startLevel(state.level.id),
                     onTryForStars: () => _tryForStars(state, result.stars),
                     onHome: _goHome,
+                    reminder: _reminderOffer,
                     assisted: state.extraTubeUsed,
                     onLevels: _exit,
                     interactive: !_skipActive,

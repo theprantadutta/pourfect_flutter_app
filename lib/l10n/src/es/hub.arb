@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "Abrir configuración",
   "notifSoftAskYes": "Sí, por favor",
   "notifChannelName": "Recordatorios",
-  "notifChannelDescription": "El Reto Diario, tu siguiente nivel y mundos nuevos. Nunca más de dos al día."
+  "notifChannelDescription": "El Reto Diario, tu siguiente nivel y mundos nuevos. Nunca más de dos al día.",
+  "notifComebackTitle": "El nivel {level} te espera",
+  "notifComebackBody": "Un puzzle tranquilo, listo cuando tú quieras."
 }

@@ -1549,6 +1549,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'El Reto Diario, tu siguiente nivel y mundos nuevos. Nunca más de dos al día.';
 
   @override
+  String notifComebackTitle(int level) {
+    return 'El nivel $level te espera';
+  }
+
+  @override
+  String get notifComebackBody =>
+      'Un puzzle tranquilo, listo cuando tú quieras.';
+
+  @override
   String get playHudLevel => 'Nivel';
 
   @override
@@ -2141,6 +2150,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get playZenNoHint => 'Ahora no hay pista para esta posición.';
+
+  @override
+  String playWinRemind(int level) {
+    return '¿Te lo recordamos mañana? El nivel $level te estará esperando.';
+  }
+
+  @override
+  String get playWinRemindButton => 'Recordarme';
+
+  @override
+  String get playWinRemindDenied =>
+      'Las notificaciones de Pourfect están desactivadas. Actívalas en Ajustes para recibir un recordatorio mañana.';
+
+  @override
+  String get playWinRemindSettings => 'Ajustes';
+
+  @override
+  String get playWinRemindDone => 'Listo. ¡Hasta mañana!';
 
   @override
   String get settingsTitle => 'Ajustes';

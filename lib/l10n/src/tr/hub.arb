@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "Ayarları aç",
   "notifSoftAskYes": "Evet, lütfen",
   "notifChannelName": "Hatırlatmalar",
-  "notifChannelDescription": "Günün Bulmacası, sıradaki seviyen ve yeni dünyalar. Günde en fazla iki kez."
+  "notifChannelDescription": "Günün Bulmacası, sıradaki seviyen ve yeni dünyalar. Günde en fazla iki kez.",
+  "notifComebackTitle": "{level}. bölüm seni bekliyor",
+  "notifComebackBody": "Hazır olduğunda sakin bir bulmaca."
 }

@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "Buka setelan",
   "notifSoftAskYes": "Boleh",
   "notifChannelName": "Pengingat",
-  "notifChannelDescription": "Tantangan Harian, level berikutnya, dan dunia baru. Paling banyak dua kali sehari."
+  "notifChannelDescription": "Tantangan Harian, level berikutnya, dan dunia baru. Paling banyak dua kali sehari.",
+  "notifComebackTitle": "Level {level} menunggumu",
+  "notifComebackBody": "Puzzle santai, siap kapan pun kamu mau."
 }

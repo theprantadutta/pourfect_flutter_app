@@ -1528,6 +1528,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Daily Pour, your next level and new worlds. Never more than two a day.';
 
   @override
+  String notifComebackTitle(int level) {
+    return 'Level $level is waiting';
+  }
+
+  @override
+  String get notifComebackBody => 'A calm puzzle, ready when you are.';
+
+  @override
   String get playHudLevel => 'Level';
 
   @override
@@ -2104,6 +2112,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playZenNoHint => 'No hint for this position right now.';
+
+  @override
+  String playWinRemind(int level) {
+    return 'Remind me tomorrow? Level $level will be waiting.';
+  }
+
+  @override
+  String get playWinRemindButton => 'Remind me';
+
+  @override
+  String get playWinRemindDenied =>
+      'Notifications are off for Pourfect. Turn them on in Settings for a reminder tomorrow.';
+
+  @override
+  String get playWinRemindSettings => 'Settings';
+
+  @override
+  String get playWinRemindDone => 'Done. See you tomorrow!';
 
   @override
   String get settingsTitle => 'Settings';

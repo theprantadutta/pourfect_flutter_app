@@ -301,6 +301,37 @@ class WinMomentCaption extends StatelessWidget {
 // The result
 // ---------------------------------------------------------------------------
 
+/// Where the "remind me tomorrow" row is in its short life.
+enum ReminderOfferStage {
+  /// Notifications are off and the phone may still ask: the button asks.
+  ask,
+
+  /// The player declined the system prompt before; Android will not ask
+  /// again, so the button opens the phone's settings.
+  denied,
+
+  /// They said yes. The row stays to say so, without a button.
+  done,
+}
+
+/// The reminder row on the win screen: see comeback_reminder.dart.
+@immutable
+class ReminderOffer {
+  final ReminderOfferStage stage;
+
+  /// The level the reminder is about: the next one.
+  final int nextLevel;
+
+  /// Null for [ReminderOfferStage.done].
+  final VoidCallback? onTap;
+
+  const ReminderOffer({
+    required this.stage,
+    required this.nextLevel,
+    this.onTap,
+  });
+}
+
 /// The blue result screen.
 class WinResult extends StatefulWidget {
   final WinProfile profile;
@@ -348,6 +379,10 @@ class WinResult extends StatefulWidget {
   /// Straight back to the hub. Null hides the button.
   final VoidCallback? onHome;
 
+  /// The "remind me tomorrow" row, or null. When present it takes the slot
+  /// "try for 3★" would have used: one card in that place, never two.
+  final ReminderOffer? reminder;
+
   /// The clear used a bought extra tube, which caps it at two stars.
   final bool assisted;
 
@@ -382,6 +417,7 @@ class WinResult extends StatefulWidget {
     this.onTryForStars,
     this.assisted = false,
     this.onHome,
+    this.reminder,
   });
 
   @override
@@ -472,7 +508,11 @@ class _WinResultState extends State<WinResult>
                     _chips(beatPar: beatPar, newFastest: newFastest),
                     const SizedBox(height: 18),
                     _worldBar(),
-                    if (widget.stars < 3) ...[
+                    if (widget.reminder case final offer?) ...[
+                      const SizedBox(height: 14),
+                      _reminderRow(offer),
+                      const SizedBox(height: 14),
+                    ] else if (widget.stars < 3) ...[
                       const SizedBox(height: 14),
                       _tryForStars(),
                       const SizedBox(height: 14),
@@ -785,6 +825,64 @@ class _WinResultState extends State<WinResult>
               semanticLabel: l10n.playWinTryButtonLabel,
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// "Remind me tomorrow? Level 2 will be waiting." Only tapping the button
+  /// raises the phone's permission dialog: asked at a win, with a concrete
+  /// promise, not at launch. Same card shape as [_tryForStars].
+  Widget _reminderRow(ReminderOffer offer) {
+    final p = widget.profile;
+    final t = _s(p.cta.at, p.cta.length);
+    final l10n = context.l10n;
+    final (message, button) = switch (offer.stage) {
+      ReminderOfferStage.ask => (
+        l10n.playWinRemind(offer.nextLevel),
+        l10n.playWinRemindButton,
+      ),
+      ReminderOfferStage.denied => (
+        l10n.playWinRemindDenied,
+        l10n.playWinRemindSettings,
+      ),
+      ReminderOfferStage.done => (l10n.playWinRemindDone, null),
+    };
+    return Opacity(
+      opacity: t,
+      child: ToyBox(
+        radius: 18,
+        shadow: 4,
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+        child: ConstrainedBox(
+          // The button's height, so the card does not shrink when it goes.
+          constraints: const BoxConstraints(minHeight: 42),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  message,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: Toy.ui(13.5, weight: FontWeight.w700, height: 1.25),
+                ),
+              ),
+              if (button != null) ...[
+                const SizedBox(width: 10),
+                ToyButton(
+                  label: button,
+                  onPressed: offer.onTap,
+                  color: Toy.mint,
+                  textColor: Toy.ink,
+                  height: 42,
+                  radius: 14,
+                  shadow: 3,
+                  fontSize: 15,
+                  compact: true,
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );

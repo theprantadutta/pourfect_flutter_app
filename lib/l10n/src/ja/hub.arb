@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "設定を開く",
   "notifSoftAskYes": "受け取る",
   "notifChannelName": "リマインダー",
-  "notifChannelDescription": "今日のパズル、次のレベル、新しいワールドのお知らせ。1日2回まで。"
+  "notifChannelDescription": "今日のパズル、次のレベル、新しいワールドのお知らせ。1日2回まで。",
+  "notifComebackTitle": "レベル{level}が待っています",
+  "notifComebackBody": "ひと息つきたいときに、パズルをどうぞ。"
 }

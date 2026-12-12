@@ -1478,6 +1478,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifChannelDescription => '今日のパズル、次のレベル、新しいワールドのお知らせ。1日2回まで。';
 
   @override
+  String notifComebackTitle(int level) {
+    return 'レベル$levelが待っています';
+  }
+
+  @override
+  String get notifComebackBody => 'ひと息つきたいときに、パズルをどうぞ。';
+
+  @override
   String get playHudLevel => 'レベル';
 
   @override
@@ -2023,6 +2031,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get playZenNoHint => '今はこの局面のヒントがありません。';
+
+  @override
+  String playWinRemind(int level) {
+    return '明日お知らせしましょうか? レベル$levelが待っています。';
+  }
+
+  @override
+  String get playWinRemindButton => 'お知らせ';
+
+  @override
+  String get playWinRemindDenied =>
+      'Pourfectの通知がオフになっています。明日お知らせを受け取るには、設定でオンにしてください。';
+
+  @override
+  String get playWinRemindSettings => '設定';
+
+  @override
+  String get playWinRemindDone => 'OK!また明日。';
 
   @override
   String get settingsTitle => '設定';

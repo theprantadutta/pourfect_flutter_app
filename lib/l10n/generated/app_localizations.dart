@@ -2334,6 +2334,18 @@ abstract class AppLocalizations {
   /// **'The Daily Pour, your next level and new worlds. Never more than two a day.'**
   String get notifChannelDescription;
 
+  /// Title of the local reminder sent about 20 hours after a new player's last win, in their first day. {level} is the next level number.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level} is waiting'**
+  String notifComebackTitle(int level);
+
+  /// Body of the come-back reminder notification. Short, calm, no pressure.
+  ///
+  /// In en, this message translates to:
+  /// **'A calm puzzle, ready when you are.'**
+  String get notifComebackBody;
+
   /// Game screen header title word when no level number follows. Short: it sits in the HUD.
   ///
   /// In en, this message translates to:
@@ -3136,6 +3148,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No hint for this position right now.'**
   String get playZenNoHint;
+
+  /// Win screen row offering a reminder tomorrow (notifications are off). {level} is the next level. Two lines at most beside a button.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me tomorrow? Level {level} will be waiting.'**
+  String playWinRemind(int level);
+
+  /// Button on the reminder row; tapping asks the phone for notification permission. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get playWinRemindButton;
+
+  /// Reminder row text when the player declined notifications before, so the button opens the phone's settings. Two lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Pourfect. Turn them on in Settings for a reminder tomorrow.'**
+  String get playWinRemindDenied;
+
+  /// Button on the reminder row that opens the phone's settings. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get playWinRemindSettings;
+
+  /// Reminder row text after the player turned notifications on. Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. See you tomorrow!'**
+  String get playWinRemindDone;
 
   /// Settings screen header title; keep short.
   ///

@@ -515,6 +515,44 @@ final class NotificationPermissionAnswered extends AnalyticsEvent {
   };
 }
 
+/// The notification offer was put in front of the player.
+///
+/// With [NotificationPermissionAnswered] this is the funnel: offered, then
+/// answered yes or no. `win_row` is the row on the win screen (from 2.10).
+final class NotificationAskShown extends AnalyticsEvent {
+  final String placement;
+  final int levelId;
+
+  const NotificationAskShown({required this.placement, required this.levelId});
+
+  @override
+  String get name => 'notification_ask_shown';
+
+  @override
+  Map<String, Object> get parameters => {
+    'placement': placement,
+    'level_id': levelId,
+  };
+}
+
+/// What happened when the come-back reminder was (re)armed after a win.
+///
+/// `scheduled`, or why not: `no_permission`, `pref_off` (the reminders
+/// switch), `too_old` (past the first day; the server's reminders take
+/// over) or `failed` (the platform refused).
+final class ComebackReminderArmed extends AnalyticsEvent {
+  final String result;
+  final int levelId;
+
+  const ComebackReminderArmed({required this.result, required this.levelId});
+
+  @override
+  String get name => 'comeback_reminder';
+
+  @override
+  Map<String, Object> get parameters => {'result': result, 'level_id': levelId};
+}
+
 /// A screen came into view. Firebase's own screen tracking only sees Android
 /// activities, so every Flutter screen used to report as `MainActivity`.
 /// The Firebase sink sends this through `logScreenView`, which is what fills

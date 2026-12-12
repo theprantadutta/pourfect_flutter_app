@@ -32,6 +32,7 @@ import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../l10n/l10n.dart';
 import '../analytics/analytics_service.dart' show firebaseReady;
@@ -341,6 +342,58 @@ class NotificationService {
     } catch (error) {
       debugPrint('[notify] permission request failed: $error');
       return false;
+    }
+  }
+
+  /// Posts one notification at [at], replacing any earlier one with the
+  /// same [id]: re-arming moves the reminder rather than stacking a second.
+  ///
+  /// Inexact on purpose. An exact alarm needs SCHEDULE_EXACT_ALARM, which
+  /// Android 14 denies by default, and a reminder to come back to a puzzle
+  /// lands just as well ten minutes late. UTC, because the delay is a
+  /// duration from now: no timezone database is needed for that.
+  ///
+  /// Returns false if the platform refused; the caller logs it.
+  Future<bool> scheduleOnce({
+    required int id,
+    required DateTime at,
+    required String title,
+    required String body,
+    required Map<String, String> data,
+  }) async {
+    try {
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _channelId,
+            _channelName,
+            channelDescription: _channelDescription,
+            importance: Importance.high,
+            priority: Priority.high,
+            icon: _smallIcon,
+          ),
+          iOS: const DarwinNotificationDetails(),
+        ),
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: jsonEncode(data),
+      );
+      return true;
+    } catch (error) {
+      debugPrint('[notify] could not schedule $id: $error');
+      return false;
+    }
+  }
+
+  /// Takes back a scheduled notification that has not been shown yet.
+  Future<void> cancel(int id) async {
+    try {
+      await _plugin.cancel(id: id);
+    } catch (error) {
+      debugPrint('[notify] could not cancel $id: $error');
     }
   }
 

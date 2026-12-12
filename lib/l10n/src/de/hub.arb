@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "Einstellungen öffnen",
   "notifSoftAskYes": "Ja, gern",
   "notifChannelName": "Erinnerungen",
-  "notifChannelDescription": "Das Tagesrätsel, dein nächstes Level und neue Welten. Nie mehr als zwei am Tag."
+  "notifChannelDescription": "Das Tagesrätsel, dein nächstes Level und neue Welten. Nie mehr als zwei am Tag.",
+  "notifComebackTitle": "Level {level} wartet auf dich",
+  "notifComebackBody": "Ein entspanntes Rätsel, wann immer du magst."
 }

@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "설정 열기",
   "notifSoftAskYes": "좋아요",
   "notifChannelName": "리마인더",
-  "notifChannelDescription": "오늘의 퍼즐, 다음 레벨, 새 월드 소식. 하루 두 번을 넘지 않아요."
+  "notifChannelDescription": "오늘의 퍼즐, 다음 레벨, 새 월드 소식. 하루 두 번을 넘지 않아요.",
+  "notifComebackTitle": "레벨 {level}, 지금 기다리고 있어요",
+  "notifComebackBody": "원할 때 언제든, 편안한 퍼즐 한 판."
 }

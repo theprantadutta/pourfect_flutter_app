@@ -1481,6 +1481,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '오늘의 퍼즐, 다음 레벨, 새 월드 소식. 하루 두 번을 넘지 않아요.';
 
   @override
+  String notifComebackTitle(int level) {
+    return '레벨 $level, 지금 기다리고 있어요';
+  }
+
+  @override
+  String get notifComebackBody => '원할 때 언제든, 편안한 퍼즐 한 판.';
+
+  @override
   String get playHudLevel => '레벨';
 
   @override
@@ -2029,6 +2037,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get playZenNoHint => '지금은 이 상황에 맞는 힌트가 없어요.';
+
+  @override
+  String playWinRemind(int level) {
+    return '내일 알려 드릴까요? 레벨 $level, 기다리고 있을게요.';
+  }
+
+  @override
+  String get playWinRemindButton => '알림 받기';
+
+  @override
+  String get playWinRemindDenied =>
+      'Pourfect 알림이 꺼져 있어요. 내일 알림을 받으려면 설정에서 켜 주세요.';
+
+  @override
+  String get playWinRemindSettings => '설정';
+
+  @override
+  String get playWinRemindDone => '좋아요. 내일 만나요!';
 
   @override
   String get settingsTitle => '설정';

@@ -2154,6 +2154,20 @@
   "@notifChannelDescription": {
     "description": "Android notification channel description, shown in the phone's notification settings."
   },
+  "notifComebackTitle": "Level {level} is waiting",
+  "@notifComebackTitle": {
+    "description": "Title of the local reminder sent about 20 hours after a new player's last win, in their first day. {level} is the next level number.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "notifComebackBody": "A calm puzzle, ready when you are.",
+  "@notifComebackBody": {
+    "description": "Body of the come-back reminder notification. Short, calm, no pressure."
+  },
   "playHudLevel": "Level",
   "@playHudLevel": {
     "description": "Game screen header title word when no level number follows. Short: it sits in the HUD."
@@ -2908,6 +2922,32 @@
   "playZenNoHint": "No hint for this position right now.",
   "@playZenNoHint": {
     "description": "Toast when no Zen hint is available."
+  },
+  "playWinRemind": "Remind me tomorrow? Level {level} will be waiting.",
+  "@playWinRemind": {
+    "description": "Win screen row offering a reminder tomorrow (notifications are off). {level} is the next level. Two lines at most beside a button.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "playWinRemindButton": "Remind me",
+  "@playWinRemindButton": {
+    "description": "Button on the reminder row; tapping asks the phone for notification permission. Very short."
+  },
+  "playWinRemindDenied": "Notifications are off for Pourfect. Turn them on in Settings for a reminder tomorrow.",
+  "@playWinRemindDenied": {
+    "description": "Reminder row text when the player declined notifications before, so the button opens the phone's settings. Two lines at most."
+  },
+  "playWinRemindSettings": "Settings",
+  "@playWinRemindSettings": {
+    "description": "Button on the reminder row that opens the phone's settings. Very short."
+  },
+  "playWinRemindDone": "Done. See you tomorrow!",
+  "@playWinRemindDone": {
+    "description": "Reminder row text after the player turned notifications on. Very short."
   },
   "settingsTitle": "Settings",
   "@settingsTitle": {

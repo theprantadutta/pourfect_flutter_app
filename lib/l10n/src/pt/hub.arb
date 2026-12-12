@@ -163,5 +163,7 @@
   "notifSoftAskOpenSettings": "Abrir configurações",
   "notifSoftAskYes": "Quero sim",
   "notifChannelName": "Lembretes",
-  "notifChannelDescription": "O Desafio Diário, seu próximo nível e novos mundos. Nunca mais de dois por dia."
+  "notifChannelDescription": "O Desafio Diário, seu próximo nível e novos mundos. Nunca mais de dois por dia.",
+  "notifComebackTitle": "O nível {level} está te esperando",
+  "notifComebackBody": "Um quebra-cabeça tranquilo, pronto quando você quiser."
 }

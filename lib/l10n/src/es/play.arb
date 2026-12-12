@@ -131,5 +131,10 @@
   "playZenNext": "OTRO",
   "playZenLeaveBody": "Los movimientos de este tablero no se guardarán. Tu cuenta de resueltos se mantiene.",
   "playZenDeadEnd": "No hay forma de terminar desde aquí. Deshaz o reinicia.",
-  "playZenNoHint": "Ahora no hay pista para esta posición."
+  "playZenNoHint": "Ahora no hay pista para esta posición.",
+  "playWinRemind": "¿Te lo recordamos mañana? El nivel {level} te estará esperando.",
+  "playWinRemindButton": "Recordarme",
+  "playWinRemindDenied": "Las notificaciones de Pourfect están desactivadas. Actívalas en Ajustes para recibir un recordatorio mañana.",
+  "playWinRemindSettings": "Ajustes",
+  "playWinRemindDone": "Listo. ¡Hasta mañana!"
 }

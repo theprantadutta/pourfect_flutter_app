@@ -1512,6 +1512,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Günün Bulmacası, sıradaki seviyen ve yeni dünyalar. Günde en fazla iki kez.';
 
   @override
+  String notifComebackTitle(int level) {
+    return '$level. bölüm seni bekliyor';
+  }
+
+  @override
+  String get notifComebackBody => 'Hazır olduğunda sakin bir bulmaca.';
+
+  @override
   String get playHudLevel => 'Seviye';
 
   @override
@@ -2077,6 +2085,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get playZenNoHint => 'Şu an bu durum için ipucu yok.';
+
+  @override
+  String playWinRemind(int level) {
+    return 'Yarın hatırlatalım mı? $level. bölüm seni bekliyor olacak.';
+  }
+
+  @override
+  String get playWinRemindButton => 'Hatırlat';
+
+  @override
+  String get playWinRemindDenied =>
+      'Pourfect bildirimleri kapalı. Yarın hatırlatma için Ayarlar\'dan aç.';
+
+  @override
+  String get playWinRemindSettings => 'Ayarlar';
+
+  @override
+  String get playWinRemindDone => 'Tamam. Yarın görüşürüz!';
 
   @override
   String get settingsTitle => 'Ayarlar';

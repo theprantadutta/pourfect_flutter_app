@@ -131,5 +131,10 @@
   "playZenNext": "PRÓXIMO",
   "playZenLeaveBody": "As jogadas deste tabuleiro não serão salvas. Sua contagem de concluídos continua.",
   "playZenDeadEnd": "Não dá para terminar a partir daqui. Desfaça ou reinicie.",
-  "playZenNoHint": "Nenhuma dica para esta posição no momento."
+  "playZenNoHint": "Nenhuma dica para esta posição no momento.",
+  "playWinRemind": "Quer um lembrete amanhã? O nível {level} vai estar te esperando.",
+  "playWinRemindButton": "Lembrar",
+  "playWinRemindDenied": "As notificações do Pourfect estão desativadas. Ative nas Configurações para receber um lembrete amanhã.",
+  "playWinRemindSettings": "Configurações",
+  "playWinRemindDone": "Pronto. Até amanhã!"
 }

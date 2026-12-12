@@ -131,5 +131,10 @@
   "playZenNext": "다음",
   "playZenLeaveBody": "이 보드에서 둔 수는 저장되지 않아요. 완성한 개수는 그대로예요.",
   "playZenDeadEnd": "여기서는 끝낼 방법이 없어요. 되돌리거나 다시 시작하세요.",
-  "playZenNoHint": "지금은 이 상황에 맞는 힌트가 없어요."
+  "playZenNoHint": "지금은 이 상황에 맞는 힌트가 없어요.",
+  "playWinRemind": "내일 알려 드릴까요? 레벨 {level}, 기다리고 있을게요.",
+  "playWinRemindButton": "알림 받기",
+  "playWinRemindDenied": "Pourfect 알림이 꺼져 있어요. 내일 알림을 받으려면 설정에서 켜 주세요.",
+  "playWinRemindSettings": "설정",
+  "playWinRemindDone": "좋아요. 내일 만나요!"
 }

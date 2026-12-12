@@ -131,5 +131,10 @@
   "playZenNext": "ДАЛЬШЕ",
   "playZenLeaveBody": "Ходы на этом поле не сохранятся. Счёт решённых полей останется.",
   "playZenDeadEnd": "Отсюда уже не решить. Отмени ход или начни заново.",
-  "playZenNoHint": "Для этой позиции сейчас нет подсказки."
+  "playZenNoHint": "Для этой позиции сейчас нет подсказки.",
+  "playWinRemind": "Напомнить завтра? Уровень {level} будет ждать.",
+  "playWinRemindButton": "Напомнить",
+  "playWinRemindDenied": "Уведомления Pourfect выключены. Включи их в настройках, чтобы получить напоминание завтра.",
+  "playWinRemindSettings": "Настройки",
+  "playWinRemindDone": "Готово. До завтра!"
 }

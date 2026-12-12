@@ -131,5 +131,10 @@
   "playZenNext": "LANJUT",
   "playZenLeaveBody": "Langkah di papan ini tidak akan disimpan. Jumlah tuanganmu tetap.",
   "playZenDeadEnd": "Tidak ada jalan selesai dari sini. Urungkan atau ulangi.",
-  "playZenNoHint": "Belum ada petunjuk untuk posisi ini."
+  "playZenNoHint": "Belum ada petunjuk untuk posisi ini.",
+  "playWinRemind": "Ingatkan besok? Level {level} akan menunggumu.",
+  "playWinRemindButton": "Ingatkan",
+  "playWinRemindDenied": "Notifikasi Pourfect nonaktif. Aktifkan di Setelan untuk pengingat besok.",
+  "playWinRemindSettings": "Setelan",
+  "playWinRemindDone": "Siap. Sampai besok!"
 }

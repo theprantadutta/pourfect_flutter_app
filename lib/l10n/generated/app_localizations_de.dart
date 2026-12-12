@@ -1552,6 +1552,15 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das Tagesrätsel, dein nächstes Level und neue Welten. Nie mehr als zwei am Tag.';
 
   @override
+  String notifComebackTitle(int level) {
+    return 'Level $level wartet auf dich';
+  }
+
+  @override
+  String get notifComebackBody =>
+      'Ein entspanntes Rätsel, wann immer du magst.';
+
+  @override
   String get playHudLevel => 'Level';
 
   @override
@@ -2139,6 +2148,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get playZenNoHint => 'Gerade kein Tipp für diese Stellung.';
+
+  @override
+  String playWinRemind(int level) {
+    return 'Morgen erinnern? Level $level wartet auf dich.';
+  }
+
+  @override
+  String get playWinRemindButton => 'Erinnern';
+
+  @override
+  String get playWinRemindDenied =>
+      'Benachrichtigungen für Pourfect sind aus. Schalte sie in den Einstellungen ein, um morgen erinnert zu werden.';
+
+  @override
+  String get playWinRemindSettings => 'Einstellungen';
+
+  @override
+  String get playWinRemindDone => 'Erledigt. Bis morgen!';
 
   @override
   String get settingsTitle => 'Einstellungen';

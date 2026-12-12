@@ -1515,6 +1515,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Tantangan Harian, level berikutnya, dan dunia baru. Paling banyak dua kali sehari.';
 
   @override
+  String notifComebackTitle(int level) {
+    return 'Level $level menunggumu';
+  }
+
+  @override
+  String get notifComebackBody => 'Puzzle santai, siap kapan pun kamu mau.';
+
+  @override
   String get playHudLevel => 'Level';
 
   @override
@@ -2089,6 +2097,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get playZenNoHint => 'Belum ada petunjuk untuk posisi ini.';
+
+  @override
+  String playWinRemind(int level) {
+    return 'Ingatkan besok? Level $level akan menunggumu.';
+  }
+
+  @override
+  String get playWinRemindButton => 'Ingatkan';
+
+  @override
+  String get playWinRemindDenied =>
+      'Notifikasi Pourfect nonaktif. Aktifkan di Setelan untuk pengingat besok.';
+
+  @override
+  String get playWinRemindSettings => 'Setelan';
+
+  @override
+  String get playWinRemindDone => 'Siap. Sampai besok!';
 
   @override
   String get settingsTitle => 'Setelan';

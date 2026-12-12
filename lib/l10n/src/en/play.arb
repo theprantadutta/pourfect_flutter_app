@@ -753,5 +753,31 @@
   "playZenNoHint": "No hint for this position right now.",
   "@playZenNoHint": {
     "description": "Toast when no Zen hint is available."
+  },
+  "playWinRemind": "Remind me tomorrow? Level {level} will be waiting.",
+  "@playWinRemind": {
+    "description": "Win screen row offering a reminder tomorrow (notifications are off). {level} is the next level. Two lines at most beside a button.",
+    "placeholders": {
+      "level": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "playWinRemindButton": "Remind me",
+  "@playWinRemindButton": {
+    "description": "Button on the reminder row; tapping asks the phone for notification permission. Very short."
+  },
+  "playWinRemindDenied": "Notifications are off for Pourfect. Turn them on in Settings for a reminder tomorrow.",
+  "@playWinRemindDenied": {
+    "description": "Reminder row text when the player declined notifications before, so the button opens the phone's settings. Two lines at most."
+  },
+  "playWinRemindSettings": "Settings",
+  "@playWinRemindSettings": {
+    "description": "Button on the reminder row that opens the phone's settings. Very short."
+  },
+  "playWinRemindDone": "Done. See you tomorrow!",
+  "@playWinRemindDone": {
+    "description": "Reminder row text after the player turned notifications on. Very short."
   }
 }

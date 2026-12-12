@@ -12,13 +12,13 @@ import 'l10n/l10n.dart';
 import 'state/account_controller.dart';
 import 'state/cosmetics_controller.dart';
 import 'state/campaign_worlds.dart';
+import 'state/comeback_reminder.dart' show InstallAge;
 import 'state/legal_acceptance.dart';
 import 'state/monetization_controller.dart';
 import 'services/analytics/analytics_service.dart';
 import 'services/analytics/pending_abandon.dart';
 import 'services/analytics/screen_observer.dart';
 import 'services/audio/audio_service.dart';
-import 'services/api/push_service.dart';
 import 'services/notifications/notification_service.dart';
 import 'services/updates/app_updater.dart';
 import 'services/updates/release_policy.dart';
@@ -27,7 +27,6 @@ import 'state/providers.dart';
 import 'state/daily_controller.dart';
 import 'state/achievements.dart';
 import 'state/event_controller.dart';
-import 'state/notification_prefs.dart';
 import 'state/progress_repository.dart';
 import 'state/sync_controller.dart';
 import 'ui/screens/daily_challenge_screen.dart';
@@ -476,6 +475,9 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
   /// sees it at all on their first launch.
   Future<void> _resolveLegalGate() async {
     final launchCount = await LegalAcceptance.recordLaunch();
+    // When this install began, for the first-day reminder. Kept from the
+    // first launch; an install updating into it counts as old.
+    unawaited(InstallAge.record(launchCount));
     final accepted = await LegalAcceptance.isCurrentVersionAccepted();
     if (!mounted) return;
     setState(() {
@@ -487,7 +489,6 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
   }
 
   void _openLevel(int levelId, Rect? origin) {
-    final solvedBefore = ref.read(progressProvider).length;
     Navigator.of(context)
         .push(
           PourfectPageRoute<void>(
@@ -512,11 +513,8 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
             _offerUpdate();
             return;
           }
-          // Then the notification offer, when it is due; it takes the slot
-          // from the rating ask on that return, never stacks with it.
-          final won = ref.read(progressProvider).length > solvedBefore;
-          if (await _maybeOfferNotifications(won: won)) return;
-          if (!mounted) return;
+          // Notifications are offered on the win screen itself now (the
+          // "remind me tomorrow" row), so the hub has only the rating ask.
           ref.read(reviewPrompterProvider.notifier).maybeAsk();
         });
   }
@@ -547,52 +545,6 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
         // what a "Level 65 is waiting" means.
         break;
     }
-  }
-
-  /// Offers notifications on the way back from a level, if it is time to.
-  ///
-  /// First after the third level cleared; then, while they are still off,
-  /// at most every 15 days and six times in all (`notification_prefs.dart`).
-  /// Only after a level was actually WON on that visit: a player who backs
-  /// out of a hard board is not in the mood to be asked for anything.
-  /// Returns whether it asked, because the hub shows one dialog per return.
-  Future<bool> _maybeOfferNotifications({required bool won}) async {
-    if (!won) return false;
-    final prefs = ref.read(notificationPrefsProvider.notifier);
-    final solved = ref.read(progressProvider).length;
-    if (!await prefs.shouldSoftAsk(solved: solved)) return false;
-    if (!mounted) return false;
-
-    await prefs.markSoftAskShown();
-    final declinedBefore =
-        await ref.read(pushServiceProvider).permission() ==
-        PushPermission.denied;
-    if (!mounted) return true;
-
-    final yes = await showToyConfirm(
-      context: context,
-      title: context.l10n.notifSoftAskTitle,
-      body: declinedBefore
-          ? context.l10n.notifSoftAskBodyDenied
-          : context.l10n.notifSoftAskBody,
-      cancelLabel: context.l10n.commonNotNow,
-      confirmLabel: declinedBefore
-          ? context.l10n.notifSoftAskOpenSettings
-          : context.l10n.notifSoftAskYes,
-      confirmColor: Toy.mint,
-    );
-    if (!yes) return true;
-
-    final granted = await prefs.turnOn();
-    ref
-        .read(analyticsServiceProvider)
-        .log(
-          NotificationPermissionAnswered(
-            placement: 'soft_ask',
-            granted: granted,
-          ),
-        );
-    return true;
   }
 
   void _openDaily() {

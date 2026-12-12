@@ -131,5 +131,10 @@
   "playZenNext": "次へ",
   "playZenLeaveBody": "この盤面の手数は保存されません。クリア数はそのまま残ります。",
   "playZenDeadEnd": "ここからはクリアできません。戻すか、やり直しましょう。",
-  "playZenNoHint": "今はこの局面のヒントがありません。"
+  "playZenNoHint": "今はこの局面のヒントがありません。",
+  "playWinRemind": "明日お知らせしましょうか? レベル{level}が待っています。",
+  "playWinRemindButton": "お知らせ",
+  "playWinRemindDenied": "Pourfectの通知がオフになっています。明日お知らせを受け取るには、設定でオンにしてください。",
+  "playWinRemindSettings": "設定",
+  "playWinRemindDone": "OK!また明日。"
 }

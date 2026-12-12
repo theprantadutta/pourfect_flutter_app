@@ -41,9 +41,14 @@ class NotificationPrefsState {
   );
 }
 
-/// Levels cleared before the hub first offers notifications. By the third a
-/// player has decided they like the game, and has something to be reminded of.
-const int kSoftAskAfterSolved = 3;
+/// Levels cleared before notifications are first offered: the first win.
+///
+/// It was three, offered on the hub. In November 2026 that reached almost
+/// nobody: most new players had left before their third clear, so the
+/// reminder that might have brought them back was never allowed to exist.
+/// The offer is now a row on the win screen ("remind me tomorrow"), from the
+/// first clear; see comeback_reminder.dart.
+const int kSoftAskAfterSolved = 1;
 
 /// How long after an offer the hub may offer again, to somebody who still
 /// has notifications off. The owner's call (2026-10-05): ask occasionally,
@@ -109,7 +114,7 @@ class NotificationPrefsController extends Notifier<NotificationPrefsState> {
   static const _askCountKey = 'pourfect.push.soft_ask_count.v2';
   static const _askAtKey = 'pourfect.push.soft_ask_at.v2';
 
-  /// Whether the hub should offer notifications now.
+  /// Whether a win should offer notifications now (the win-screen row).
   ///
   /// Only to somebody who does not have them on, has cleared a few levels,
   /// has not been asked in the last [kSoftAskEvery], and has been asked fewer

@@ -1,7 +1,8 @@
-// When the hub offers notifications, and what the switches in Settings do.
+// When a win offers notifications, and what the switches in Settings do.
 //
-// The owner's rule (2026-10-05): ask after a few wins, and if the answer was
-// not yes, ask again occasionally, about every 15 days, never as nagging.
+// The owner's rule (2026-10-05): ask after a win, and if the answer was not
+// yes, ask again occasionally, about every 15 days, never as nagging. Since
+// 2.10 the first offer comes on the FIRST win (the win-screen row).
 
 import 'dart:convert';
 
@@ -54,11 +55,11 @@ void main() {
 
   final day = DateTime(2026, 10, 5, 20);
 
-  group('the offer on the hub', () {
-    test('not before the third level', () async {
+  group('the offer after a win', () {
+    test('from the first win, not before', () async {
       final prefs = harness().read(notificationPrefsProvider.notifier);
-      expect(await prefs.shouldSoftAsk(solved: 2, now: day), isFalse);
-      expect(await prefs.shouldSoftAsk(solved: 3, now: day), isTrue);
+      expect(await prefs.shouldSoftAsk(solved: 0, now: day), isFalse);
+      expect(await prefs.shouldSoftAsk(solved: 1, now: day), isTrue);
     });
 
     test('never to somebody who already has them on', () async {

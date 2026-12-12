@@ -131,5 +131,10 @@
   "playZenNext": "下一局",
   "playZenLeaveBody": "这一局的步数不会保存，已完成的局数会保留。",
   "playZenDeadEnd": "从这里无法完成了。撤销或重来吧。",
-  "playZenNoHint": "当前局面暂时没有提示。"
+  "playZenNoHint": "当前局面暂时没有提示。",
+  "playWinRemind": "明天提醒你吗？第 {level} 关会等着你。",
+  "playWinRemindButton": "提醒我",
+  "playWinRemindDenied": "Pourfect 的通知已关闭。在设置中开启，明天就能收到提醒。",
+  "playWinRemindSettings": "设置",
+  "playWinRemindDone": "好的，明天见！"
 }
