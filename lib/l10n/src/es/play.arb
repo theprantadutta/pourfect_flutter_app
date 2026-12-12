@@ -30,6 +30,7 @@
   "playTutorialSkip": "Saltar",
   "playTipBubbleLabel": "{text}. Cerrar",
   "playTipPar": "Termina dentro del par para tres estrellas. La barra muestra cuánto llevas.",
+  "playTipClock": "Aquí empieza el reloj. Supera el tiempo objetivo y gana puntos extra. Las estrellas siguen dependiendo solo de tus movimientos.",
   "playTipTallTubes": "¡Tubos más altos! Ahora cada uno lleva cinco bolitas.",
   "playTipHint": "¿Atascado? Pista te muestra un buen siguiente movimiento.",
   "playTipUndo": "¿Pasaste el par? Deshacer es gratis: retrocede todo lo que quieras.",

@@ -399,6 +399,7 @@
   "playTutorialSkip": "スキップ",
   "playTipBubbleLabel": "{text}。閉じる",
   "playTipPar": "パー以内でクリアすると星3つ。バーで使った手数がわかります。",
+  "playTipClock": "ここからタイマーが動きます。目標タイムより早いとボーナスポイント。星の数は手数だけで決まります。",
   "playTipTallTubes": "背の高いチューブ！1本にボールが5個入ります。",
   "playTipHint": "行き詰まりましたか？ヒントで良い次の一手がわかります。",
   "playTipUndo": "パーを超えましたか？「戻す」は無料です。好きなだけ戻れます。",

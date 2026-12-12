@@ -1686,6 +1686,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Termina dentro del par para tres estrellas. La barra muestra cuánto llevas.';
 
   @override
+  String get playTipClock =>
+      'Aquí empieza el reloj. Supera el tiempo objetivo y gana puntos extra. Las estrellas siguen dependiendo solo de tus movimientos.';
+
+  @override
   String get playTipTallTubes =>
       '¡Tubos más altos! Ahora cada uno lleva cinco bolitas.';
 

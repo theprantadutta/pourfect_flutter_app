@@ -1638,6 +1638,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Üç yıldız için par içinde bitir. Çubuk ne kadarını kullandığını gösterir.';
 
   @override
+  String get playTipClock =>
+      'Saat burada başlıyor. Hedef süreyi geç, ekstra puan kazan. Yıldızlar yine yalnızca hamlelere bağlı.';
+
+  @override
   String get playTipTallTubes =>
       'Daha uzun tüpler! Artık her biri beş top alıyor.';
 

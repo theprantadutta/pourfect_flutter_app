@@ -33,7 +33,23 @@ enum Tip {
 
   /// The first level with five-ball tubes.
   tallTubes,
+
+  /// Level [kClockFromLevel], the first timed level: what the clock does.
+  clock,
 }
+
+/// The first campaign level with a running clock.
+///
+/// Levels before it are untimed. In November 2026 half the players who
+/// started level 2 never finished it: after a level 1 with nothing on screen
+/// but the board, level 2 added the par meter, its tip, a ticking clock and a
+/// points chip at once. Now each new idea gets a level of its own: level 1
+/// pours, level 2 explains par, level 4 adds the clock with its own tip.
+const int kClockFromLevel = 4;
+
+/// Whether a campaign level runs without a clock. It scores like the guided
+/// level always has: time 0, read everywhere as "not timed".
+bool isUntimedLevel(int levelId) => levelId < kClockFromLevel;
 
 @immutable
 class OnboardingState {
@@ -101,9 +117,7 @@ class OnboardingController extends Notifier<OnboardingState> {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_doneKey, state.tutorialDone);
-      await prefs.setStringList(_seenKey, [
-        for (final t in state.seen) t.name,
-      ]);
+      await prefs.setStringList(_seenKey, [for (final t in state.seen) t.name]);
     } catch (_) {}
   }
 

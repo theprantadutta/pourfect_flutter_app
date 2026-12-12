@@ -30,6 +30,7 @@
   "playTutorialSkip": "건너뛰기",
   "playTipBubbleLabel": "{text}. 닫기",
   "playTipPar": "파 이내로 끝내면 별 3개예요. 막대가 얼마나 썼는지 보여 줘요.",
+  "playTipClock": "여기서부터 시계가 움직여요. 기준 시간보다 빨리 끝내면 추가 점수. 별은 여전히 이동 횟수로만 정해져요.",
   "playTipTallTubes": "더 큰 튜브! 이제 튜브마다 공이 5개 들어가요.",
   "playTipHint": "막혔나요? 힌트가 좋은 다음 수를 알려 줘요.",
   "playTipUndo": "파를 넘겼나요? 되돌리기는 무료예요. 원하는 만큼 되돌려 보세요.",

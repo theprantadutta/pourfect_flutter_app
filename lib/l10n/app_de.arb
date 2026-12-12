@@ -399,6 +399,7 @@
   "playTutorialSkip": "Überspringen",
   "playTipBubbleLabel": "{text}. Schließen",
   "playTipPar": "Schaffst du es im Par, gibt es drei Sterne. Der Balken zeigt, wie viel du verbraucht hast.",
+  "playTipClock": "Ab hier läuft die Uhr. Schlag die Richtzeit für Extrapunkte. Sterne hängen weiter nur von deinen Zügen ab.",
   "playTipTallTubes": "Höhere Röhren! Jede fasst jetzt fünf Kugeln.",
   "playTipHint": "Festgefahren? „Tipp“ zeigt dir einen guten nächsten Zug.",
   "playTipUndo": "Über Par? „Zurück“ ist gratis – geh so weit zurück, wie du willst.",

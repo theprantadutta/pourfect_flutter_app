@@ -1602,6 +1602,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get playTipPar => 'パー以内でクリアすると星3つ。バーで使った手数がわかります。';
 
   @override
+  String get playTipClock => 'ここからタイマーが動きます。目標タイムより早いとボーナスポイント。星の数は手数だけで決まります。';
+
+  @override
   String get playTipTallTubes => '背の高いチューブ！1本にボールが5個入ります。';
 
   @override

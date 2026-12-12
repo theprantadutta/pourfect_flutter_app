@@ -353,6 +353,11 @@ class _GameScreenState extends ConsumerState<GameScreen>
     if (id == 2 && !ref.read(progressProvider).containsKey(2)) {
       _showTip(Tip.par, context.l10n.playTipPar);
     }
+    // The first timed level: the clock appears, and says what it is for.
+    if (id == kClockFromLevel &&
+        !ref.read(progressProvider).containsKey(kClockFromLevel)) {
+      _showTip(Tip.clock, context.l10n.playTipClock);
+    }
     // The first board with five-ball tubes. Nothing else announces the change,
     // and a player counting four to a tube would misread their first pour.
     if (level.level.board.capacity > 4) {
@@ -1211,7 +1216,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
                     minMoves: state.level.minMoves,
                     showParMeter: !_winActive,
                     hard: state.level.isHard,
-                    clock: guided
+                    clock: guided || _game.isUntimed
                         ? null
                         : LevelClock(
                             // Read through the notifier rather than closing over

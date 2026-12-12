@@ -1724,6 +1724,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Уложись в пар — получишь три звезды. Полоска показывает, сколько ходов ты потратил.';
 
   @override
+  String get playTipClock =>
+      'Здесь включается таймер. Уложись в контрольное время — получишь бонусные очки. Звёзды по-прежнему только за ходы.';
+
+  @override
   String get playTipTallTubes =>
       'Колбы выше! Теперь в каждую влезает пять шариков.';
 

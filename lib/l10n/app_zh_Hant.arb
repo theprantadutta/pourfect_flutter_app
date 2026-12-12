@@ -399,6 +399,7 @@
   "playTutorialSkip": "略過",
   "playTipBubbleLabel": "{text}。關閉",
   "playTipPar": "在標準步數內完成可拿三星。進度條會顯示你用了多少。",
+  "playTipClock": "從這關開始計時。快於標準時間可獲得額外分數。星星依然只看步數。",
   "playTipTallTubes": "更高的試管！現在每支可以裝五顆球。",
   "playTipHint": "卡住了？「提示」會告訴你一步好棋。",
   "playTipUndo": "超過標準步數了？復原是免費的——想退幾步都行。",

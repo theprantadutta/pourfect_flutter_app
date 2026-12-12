@@ -1587,6 +1587,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get playTipPar => '在标准步数内完成可得三星。进度条显示你已用了多少。';
 
   @override
+  String get playTipClock => '从这关开始计时。快于标准时间可获得额外分数。星星仍然只看步数。';
+
+  @override
   String get playTipTallTubes => '管子变高了！现在每根能装五个球。';
 
   @override
@@ -4243,6 +4246,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get playTipPar => '在標準步數內完成可拿三星。進度條會顯示你用了多少。';
+
+  @override
+  String get playTipClock => '從這關開始計時。快於標準時間可獲得額外分數。星星依然只看步數。';
 
   @override
   String get playTipTallTubes => '更高的試管！現在每支可以裝五顆球。';

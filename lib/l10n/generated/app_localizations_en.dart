@@ -1657,6 +1657,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Finish within par for three stars. The bar shows how much you\'ve used.';
 
   @override
+  String get playTipClock =>
+      'The clock starts here. Beat the target time for bonus points. Stars still come from moves only.';
+
+  @override
   String get playTipTallTubes => 'Taller tubes! Each one holds five balls now.';
 
   @override

@@ -22,11 +22,15 @@ import 'package:pourfect_flutter_app/services/haptics/haptics_service.dart';
 import 'package:pourfect_flutter_app/services/iap/billing_service.dart';
 import 'package:pourfect_flutter_app/state/game_controller.dart';
 import 'package:pourfect_flutter_app/state/game_state.dart';
+import 'package:pourfect_flutter_app/state/onboarding.dart';
 import 'package:pourfect_flutter_app/state/providers.dart';
 
 /// Solvable in one move: tube 0 holds three 0s, tube 2 holds the fourth.
-Level oneMoveLevel() => Level(
-  id: 1,
+///
+/// Level 10 by default: a timed level. Campaign levels below
+/// [kClockFromLevel] run without a clock, which the last group covers.
+Level oneMoveLevel({int id = 10}) => Level(
+  id: id,
   board: Board.fromLists([
     [0, 0, 0],
     [1, 1, 1, 1],
@@ -214,6 +218,76 @@ void main() {
       controller().resumeClock();
 
       expect(container.read(gameControllerProvider)!.isClockRunning, isFalse);
+    });
+  });
+
+  group('the first campaign levels are untimed', () {
+    late ProviderContainer container;
+
+    setUp(() {
+      container = ProviderContainer(
+        overrides: [
+          analyticsServiceProvider.overrideWithValue(
+            RecordingAnalyticsService(),
+          ),
+          hapticsServiceProvider.overrideWithValue(const NoopHapticsService()),
+          audioServiceProvider.overrideWithValue(const NoopAudioService()),
+          adServiceProvider.overrideWithValue(const NoopAdService()),
+          billingServiceProvider.overrideWithValue(const NoopBillingService()),
+        ],
+      );
+    });
+
+    tearDown(() => container.dispose());
+
+    GameController controller() =>
+        container.read(gameControllerProvider.notifier);
+    GameState current() => container.read(gameControllerProvider)!;
+
+    test('levels before kClockFromLevel start with no clock', () {
+      for (var id = 1; id < kClockFromLevel; id++) {
+        controller().startLevel(oneMoveLevel(id: id), levelSetVersion: 1);
+        expect(controller().isUntimed, isTrue, reason: 'level $id');
+        expect(current().isClockRunning, isFalse, reason: 'level $id');
+      }
+    });
+
+    test('nothing restarts it: resume, restart', () {
+      // An ad ending and the app coming back both call resumeClock. On an
+      // untimed board that must do nothing, or level 2 grows a clock halfway.
+      controller().startLevel(oneMoveLevel(id: 2), levelSetVersion: 1);
+      controller().resumeClock();
+      expect(current().isClockRunning, isFalse);
+
+      controller().restart();
+      expect(current().isClockRunning, isFalse);
+    });
+
+    test('the clock appears at kClockFromLevel', () {
+      controller().startLevel(
+        oneMoveLevel(id: kClockFromLevel),
+        levelSetVersion: 1,
+      );
+      expect(controller().isUntimed, isFalse);
+      expect(current().isClockRunning, isTrue);
+    });
+
+    test('only the campaign: a daily with a low board id keeps its clock', () {
+      controller().startLevel(
+        oneMoveLevel(id: 1),
+        levelSetVersion: 0,
+        mode: PlayMode.daily,
+      );
+      expect(controller().isUntimed, isFalse);
+      expect(current().isClockRunning, isTrue);
+    });
+
+    test('an untimed win records time 0, as the guided level always has', () {
+      controller().startLevel(oneMoveLevel(id: 3), levelSetVersion: 1);
+      controller().tapTube(0);
+      controller().tapTube(2);
+      expect(current().isWon, isTrue);
+      expect(current().elapsedSecondsAt(DateTime.now()), 0);
     });
   });
 }

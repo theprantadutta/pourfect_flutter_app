@@ -1641,6 +1641,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Selesaikan dalam par untuk tiga bintang. Bilah menunjukkan berapa yang sudah kamu pakai.';
 
   @override
+  String get playTipClock =>
+      'Jam mulai berjalan di sini. Kalahkan waktu target untuk poin tambahan. Bintang tetap hanya dari jumlah langkah.';
+
+  @override
   String get playTipTallTubes =>
       'Tabung lebih tinggi! Sekarang tiap tabung muat lima bola.';
 

@@ -15,6 +15,7 @@ import '../services/analytics/analytics_service.dart';
 import '../services/analytics/pending_abandon.dart';
 import '../services/haptics/haptics_service.dart';
 import 'game_state.dart';
+import 'onboarding.dart' show isUntimedLevel;
 import 'providers.dart';
 
 /// Outcome of a tap, so callers know what actually happened without diffing
@@ -66,6 +67,15 @@ class GameController extends Notifier<GameState?> {
   /// Which kind of board is being played, stamped on every funnel event.
   PlayMode _mode = PlayMode.campaign;
 
+  /// This board has no clock (an early campaign level, see
+  /// [isUntimedLevel]). Held here rather than in the screen so that every
+  /// path that resumes the clock (app resume, the end of an ad, skipping the
+  /// guide) is refused in one place.
+  bool _untimed = false;
+
+  /// Whether the current board runs without a clock.
+  bool get isUntimed => _untimed;
+
   /// The abandon parked by backgrounding, waiting to see if the player comes
   /// back. See pending_abandon.dart.
   LevelAbandon? _parkedAbandon;
@@ -114,12 +124,14 @@ class GameController extends Notifier<GameState?> {
     // A new board is a new session: an answer asked for on the previous one
     // must not arrive and decorate this one.
     _session++;
-    state = GameState.fresh(
+    _untimed = mode == PlayMode.campaign && isUntimedLevel(level.id);
+    final fresh = GameState.fresh(
       level: level,
       levelSetVersion: levelSetVersion,
       now: DateTime.now(),
       isRetry: isRetry,
     );
+    state = _untimed ? fresh.copyWith(runningSince: () => null) : fresh;
 
     _analytics.log(
       LevelStart(
@@ -323,12 +335,14 @@ class GameController extends Notifier<GameState?> {
 
     _terminalLogged = false;
     _session++;
-    state = GameState.fresh(
+    final fresh = GameState.fresh(
       level: current.level,
       levelSetVersion: current.levelSetVersion,
       now: DateTime.now(),
       isRetry: true,
     );
+    // A restart keeps the board's clock rule: an untimed level stays untimed.
+    state = _untimed ? fresh.copyWith(runningSince: () => null) : fresh;
 
     _analytics.log(
       LevelStart(
@@ -363,6 +377,7 @@ class GameController extends Notifier<GameState?> {
   void resumeClock() {
     final current = state;
     if (current == null || current.isClockRunning || current.isWon) return;
+    if (_untimed) return;
     state = current.copyWith(runningSince: () => DateTime.now());
   }
 

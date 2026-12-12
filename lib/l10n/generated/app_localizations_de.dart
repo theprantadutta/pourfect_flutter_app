@@ -1681,6 +1681,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schaffst du es im Par, gibt es drei Sterne. Der Balken zeigt, wie viel du verbraucht hast.';
 
   @override
+  String get playTipClock =>
+      'Ab hier läuft die Uhr. Schlag die Richtzeit für Extrapunkte. Sterne hängen weiter nur von deinen Zügen ab.';
+
+  @override
   String get playTipTallTubes => 'Höhere Röhren! Jede fasst jetzt fünf Kugeln.';
 
   @override

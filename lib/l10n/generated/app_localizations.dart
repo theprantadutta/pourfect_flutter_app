@@ -2520,6 +2520,12 @@ abstract class AppLocalizations {
   /// **'Finish within par for three stars. The bar shows how much you\'ve used.'**
   String get playTipPar;
 
+  /// One-time tip on level 4, the first level with a running clock (levels 1-3 are untimed). Shown in a toast; keep to two lines. 'Target time' is the same idea as the clock's par time elsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock starts here. Beat the target time for bonus points. Stars still come from moves only.'**
+  String get playTipClock;
+
   /// One-time tip on the first board whose tubes hold five balls instead of four.
   ///
   /// In en, this message translates to:

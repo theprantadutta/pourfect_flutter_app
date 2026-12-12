@@ -30,6 +30,7 @@
   "playTutorialSkip": "跳过",
   "playTipBubbleLabel": "{text}。关闭",
   "playTipPar": "在标准步数内完成可得三星。进度条显示你已用了多少。",
+  "playTipClock": "从这关开始计时。快于标准时间可获得额外分数。星星仍然只看步数。",
   "playTipTallTubes": "管子变高了！现在每根能装五个球。",
   "playTipHint": "卡住了？“提示”会告诉你一步好棋。",
   "playTipUndo": "超过标准步数了？撤销是免费的——想退多少步都行。",

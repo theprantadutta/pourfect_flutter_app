@@ -1013,10 +1013,10 @@ splits them per device.
   provider enabled in Firebase; account deletion also revokes Apple's tokens
   (`revokeAppleIfLinked`), which needs the provider's Services ID, key id and
   private key filled in there too, or it is skipped with a log line.
-- **No IAP product exists yet.** The Play and App Store product ids and the
-  Play license key are still blank in `generated/ad_config.md`, so Remove Ads
-  shows an em dash instead of a price. That is the correct degraded state, not
-  a bug — but it means the purchase flow itself is still unexercised.
+- **The Play products exist** (checked 2026-12-12): Remove Ads (`remove_ads`)
+  and Skin Pack (`skin_pack`), one-time products, active since 2026-10-12;
+  the ids are in `lib/services/ads/ad_ids.dart`. `generated/ad_config.md`
+  still has blank fields and is out of date, not the source of truth.
 - **The interstitial has never been seen on a device.** Its rules have 16 tests
   and its display plumbing is shared with rewarded video, which IS verified on
   hardware — but nobody has yet played to level 10 in a release build and

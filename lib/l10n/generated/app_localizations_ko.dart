@@ -1605,6 +1605,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get playTipPar => '파 이내로 끝내면 별 3개예요. 막대가 얼마나 썼는지 보여 줘요.';
 
   @override
+  String get playTipClock =>
+      '여기서부터 시계가 움직여요. 기준 시간보다 빨리 끝내면 추가 점수. 별은 여전히 이동 횟수로만 정해져요.';
+
+  @override
   String get playTipTallTubes => '더 큰 튜브! 이제 튜브마다 공이 5개 들어가요.';
 
   @override
