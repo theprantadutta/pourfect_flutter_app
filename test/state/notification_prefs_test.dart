@@ -55,6 +55,22 @@ void main() {
 
   final day = DateTime(2026, 10, 5, 20);
 
+  test(
+    'Allow counts as granted even when the server never got the token',
+    () async {
+      // Seen on iOS, 2026-12-12: the player tapped Allow, registration failed,
+      // and the app recorded a refusal. No token here, so registration fails.
+      final container = harness();
+      final prefs = container.read(notificationPrefsProvider.notifier);
+
+      expect(await prefs.turnOn(), isTrue);
+      expect(
+        container.read(notificationPrefsProvider).permission,
+        PushPermission.granted,
+      );
+    },
+  );
+
   group('the offer after a win', () {
     test('from the first win, not before', () async {
       final prefs = harness().read(notificationPrefsProvider.notifier);

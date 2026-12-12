@@ -470,14 +470,23 @@ class _DailyChallengeScreenState extends ConsumerState<DailyChallengeScreen>
       _result != null && _pushPermission == PushPermission.notAsked;
 
   Future<void> _enableReminder() async {
-    final on = await ref.read(pushServiceProvider).requestAndRegister();
+    final push = ref.read(pushServiceProvider);
+    final on = await push.requestAndRegister();
+    // The permission is what the phone answered; `on` also needs the server
+    // to have taken the token, which an offline Allow does not.
+    final permission = await push.permission();
+    final granted = permission == PushPermission.granted;
     ref
         .read(analyticsServiceProvider)
-        .log(NotificationPermissionAnswered(placement: 'daily', granted: on));
+        .log(
+          NotificationPermissionAnswered(placement: 'daily', granted: granted),
+        );
     if (!mounted) return;
     setState(() {
       _reminderOn = on;
-      _pushPermission = on ? PushPermission.granted : PushPermission.denied;
+      _pushPermission = granted
+          ? PushPermission.granted
+          : PushPermission.denied;
     });
   }
 

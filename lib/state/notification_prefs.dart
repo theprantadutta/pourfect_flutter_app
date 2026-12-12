@@ -86,11 +86,18 @@ class NotificationPrefsController extends Notifier<NotificationPrefsState> {
       await _push.openSystemSettings();
       return false;
     }
-    final on = await _push.requestAndRegister();
+    // The answer is the PHONE's, not the server's. requestAndRegister also
+    // reports whether the token reached the server, and reading that as the
+    // permission marked a player who tapped Allow as denied whenever they
+    // were offline or the server refused: no local reminder was armed, the
+    // offer stayed up, and the next tap went to the system settings instead.
+    await _push.requestAndRegister();
+    final permission = await _push.permission();
+    final granted = permission == PushPermission.granted;
     state = state.copyWith(
-      permission: on ? PushPermission.granted : PushPermission.denied,
+      permission: granted ? PushPermission.granted : PushPermission.denied,
     );
-    return on;
+    return granted;
   }
 
   /// Sets one switch. Moves only once the server agrees: a switch that shows
