@@ -569,11 +569,21 @@ side, since 2026-10-05:
   (opening the system settings once Android has stopped asking), and the two
   switches, "Daily Pour reminders" and "Game news", which move only once the
   server agrees.
-- **The hub offers notifications after a WIN**, first at the third level
-  cleared, then while they are still off at most every 15 days, six times in
-  all (`notification_prefs.dart`), taking the one-dialog slot from the rating
-  ask. The system prompt only follows a yes. Owner's call: ask occasionally,
-  never nag.
+- **The win screen offers notifications** (since 2.10, 2026-12-12): a
+  "Remind me tomorrow? Level 2 will be waiting." row from the FIRST win,
+  in the try-for-3★ slot. Only its button raises the system prompt; after a
+  decline it opens the phone's settings. Still at most every 15 days, six
+  times in all (`notification_prefs.dart`; owner's call: ask occasionally,
+  never nag). It replaced the hub dialog after the third clear, which
+  reached almost nobody: most new players were gone by then.
+- **A local "come back" reminder covers day one** (`comeback_reminder.dart`):
+  re-armed after every win in the first 28 hours of an install, 20 hours
+  ahead, fixed id so it moves instead of stacking; never without permission
+  or with the reminders switch off. The server's evening reminder skips
+  accounts under 48 hours, so the two never meet. Copied from Snake Classic,
+  where it was the one notification worth keeping. Seen on the A24: the
+  alarm sits in `dumpsys alarm` under `ScheduledNotificationReceiver`.
+  Levels 1-3 are also untimed now (`kClockFromLevel`), see onboarding.
 
 **The payload key is `kind`, and the value is `daily_reminder`.** Those are the
 SERVER's words — `NotificationJobService` sends
