@@ -31,7 +31,6 @@ import 'state/progress_repository.dart';
 import 'state/sync_controller.dart';
 import 'ui/screens/daily_challenge_screen.dart';
 import 'ui/screens/game_screen.dart';
-import 'ui/screens/legal_consent_screen.dart';
 import 'ui/screens/leaderboard_screen.dart';
 import 'ui/screens/account_screen.dart';
 import 'ui/screens/home_screen.dart';
@@ -183,16 +182,13 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
   /// Notification taps, cancelled with the shell.
   StreamSubscription<NotificationTap>? _taps;
 
-  /// Null until the launch count and stored acceptance have been read.
-  bool? _showLegalGate;
-
   final _updater = AppUpdater();
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _resolveLegalGate();
+    _recordLaunch();
     // Building the controller is what asks the display for its fast mode.
     ref.read(displayRateProvider);
     // Generating the sound bank takes a few milliseconds and opening the mixer
@@ -411,7 +407,6 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
     if (!mounted || !_updater.updateAvailable.value || _updatePromptOpen) {
       return;
     }
-    if (_showLegalGate == true) return;
     if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
 
     _updatePromptOpen = true;
@@ -467,25 +462,18 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  /// Decides whether the acceptance gate stands in front of the level map.
+  /// Counts the launch, and records when this install began (for the
+  /// first-day reminder; an install updating into it counts as old).
   ///
-  /// Deliberately does NOT block the first frame — the level map renders while
-  /// this resolves, so a prefs read cannot delay startup. The gate replaces
-  /// the map a moment later if it is needed, and a brand-new player never
-  /// sees it at all on their first launch.
-  Future<void> _resolveLegalGate() async {
+  /// Nothing stands between a player and the hub any more. A legal
+  /// acceptance screen used to appear on the SECOND launch, which is exactly
+  /// when a day-one player comes back, and it stopped them before they could
+  /// play (owner's call, 2026-12-12). The Terms already bind by use ("By
+  /// downloading, installing, or using the App, you agree"), and every
+  /// document is one tap away in Settings and on the store listing.
+  Future<void> _recordLaunch() async {
     final launchCount = await LegalAcceptance.recordLaunch();
-    // When this install began, for the first-day reminder. Kept from the
-    // first launch; an install updating into it counts as old.
     unawaited(InstallAge.record(launchCount));
-    final accepted = await LegalAcceptance.isCurrentVersionAccepted();
-    if (!mounted) return;
-    setState(() {
-      _showLegalGate = LegalAcceptance.shouldShowGate(
-        launchCount: launchCount,
-        accepted: accepted,
-      );
-    });
   }
 
   void _openLevel(int levelId, Rect? origin) {
@@ -621,23 +609,15 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      if (_showLegalGate == true)
-        LegalConsentScreen(
-          onAccepted: () {
-            setState(() => _showLegalGate = false);
-            _offerUpdate();
-          },
-        )
-      else
-        HomeScreen(
-          onOpenLevel: _openLevel,
-          onOpenSettings: _openSettings,
-          onOpenStatistics: _openStatistics,
-          onOpenDaily: _openDaily,
-          onOpenLeaderboard: _openLeaderboard,
-          onOpenAccount: _openAccount,
-          onOpenJourney: _openJourney,
-        ),
+      HomeScreen(
+        onOpenLevel: _openLevel,
+        onOpenSettings: _openSettings,
+        onOpenStatistics: _openStatistics,
+        onOpenDaily: _openDaily,
+        onOpenLeaderboard: _openLeaderboard,
+        onOpenAccount: _openAccount,
+        onOpenJourney: _openJourney,
+      ),
       if (_splashing)
         SplashHandoff(onDone: () => setState(() => _splashing = false)),
     ],

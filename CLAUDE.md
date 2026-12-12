@@ -368,7 +368,13 @@ impressions come from, plus East Asia, where puzzle players are. Arabic
   `adb shell cmd locale set-app-locales com.pranta.pourfect --user 0 --locales ja-JP`,
   and `--locales '""'` to put it back. Checked 2026-11-24 on the A24 (ja, de,
   pt, id, ko) and the Tab A9 (ru, tr, zh-TW, zh-CN): hub, level, win screen,
-  settings, stats and the legal gate.
+  settings and stats.
+- **No legal acceptance screen** (removed 2026-12-12, owner's call). It
+  stood in front of the hub on the SECOND launch, exactly when a day-one
+  player comes back, and they left. The Terms bind by use ("By downloading,
+  installing, or using the App"); every document is in Settings → Privacy
+  Policy / Terms and on the store listing. `LegalAcceptance` now only counts
+  launches. Don't bring a gate back.
 - Android declares the list in `res/xml/locales_config.xml`, iOS in
   `CFBundleLocalizations`. Add a language to both.
 
@@ -792,7 +798,7 @@ confession that the curve is engineered. They work because they are felt.
 - **Waiting looks like the game, not a spinner.** `PourLoader`
   (`ui/widgets/pour_loader.dart`) is one tube pouring itself sorted, built from
   the real `Ball`, on one controller. It covers the level load, the leaderboard,
-  the legal gate and the daily's fetch; `BounceDots` sits inside a busy button.
+  and the daily's fetch; `BounceDots` sits inside a busy button.
   The dashboard's `components/loaders.tsx` is the same animation in CSS. Keep
   their beats in step.
 - **Every repeating animation runs only while it has something to show** — the
@@ -864,7 +870,7 @@ and most players missed it, so updates sat on the device unused. The old rule
 was "the install is never automatic, because a restart mid-board is worse than
 being a version behind". It still holds in the form that mattered: the prompt
 appears only on the hub, waits for a level route to POP rather than
-interrupting one, never sits over the legal gate, and takes the rating ask's
+interrupting one, and takes the rating ask's
 slot on that return rather than stacking two dialogs. The restart is now the
 player's explicit choice, so doing it for them is the point.
 

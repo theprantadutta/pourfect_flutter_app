@@ -1,4 +1,8 @@
-/// Legal document version and acceptance tracking.
+/// Legal document version, and the launch counter.
+///
+/// There is no acceptance screen any more (removed 2026-12-12, owner's call:
+/// it blocked a returning player before they could play). The Terms bind by
+/// use, and the documents are in Settings and on the store listing.
 ///
 /// ONE shared version covers all three documents — `assets/legal/privacy.md`,
 /// `terms.md` and `refund.md`. Whenever any of them materially changes, bump
@@ -53,21 +57,5 @@ class LegalAcceptance {
       // letting somebody play rather than gating them on a prefs failure.
       return 1;
     }
-  }
-
-  /// Whether to put the acceptance gate in front of the player right now.
-  ///
-  /// **A brand-new player is never gated on their first launch.** First-launch
-  /// friction is a measurable D1 killer, and this game's entire acquisition
-  /// strategy is organic Play search where retention drives ranking — so the
-  /// very first session goes straight to a puzzle. The gate appears on the
-  /// SECOND launch, once they have decided they like it.
-  ///
-  /// A version bump is different: somebody who already accepted an older
-  /// version is asked again on their next launch, whenever that is. They are
-  /// not a new player and the documents genuinely changed.
-  static bool shouldShowGate({required int launchCount, required bool accepted}) {
-    if (accepted) return false;
-    return launchCount > 1;
   }
 }

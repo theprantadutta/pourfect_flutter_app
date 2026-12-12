@@ -18,45 +18,6 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  group('a new player is never gated on first launch', () {
-    test('launch 1 shows nothing', () {
-      expect(
-        LegalAcceptance.shouldShowGate(launchCount: 1, accepted: false),
-        isFalse,
-        reason: 'the very first session must go straight to a puzzle',
-      );
-    });
-
-    test('launch 2 shows the gate', () {
-      expect(
-        LegalAcceptance.shouldShowGate(launchCount: 2, accepted: false),
-        isTrue,
-      );
-    });
-
-    test('and every launch after that, until accepted', () {
-      for (final launch in [3, 4, 10, 500]) {
-        expect(
-          LegalAcceptance.shouldShowGate(launchCount: launch, accepted: false),
-          isTrue,
-          reason: 'launch $launch',
-        );
-      }
-    });
-  });
-
-  group('acceptance stops the gate', () {
-    test('an accepted player is never gated, on any launch', () {
-      for (final launch in [1, 2, 3, 99]) {
-        expect(
-          LegalAcceptance.shouldShowGate(launchCount: launch, accepted: true),
-          isFalse,
-          reason: 'launch $launch',
-        );
-      }
-    });
-  });
-
   group('persistence', () {
     test('the launch counter increments and survives', () async {
       expect(await LegalAcceptance.recordLaunch(), 1);
@@ -83,15 +44,6 @@ void main() {
         await LegalAcceptance.isCurrentVersionAccepted(),
         isFalse,
         reason: 'an acceptance of an older version was treated as current',
-      );
-    });
-
-    test('a returning player is re-gated immediately after a bump', () async {
-      // Not on their "second launch" — they are not a new player, and the
-      // documents actually changed. The launch count is already well past 1.
-      expect(
-        LegalAcceptance.shouldShowGate(launchCount: 42, accepted: false),
-        isTrue,
       );
     });
   });
