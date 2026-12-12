@@ -1,0 +1,508 @@
+{
+ "en-US": {
+  "fg": "150 cozy levels. A fresh Daily Pour. Plays offline.",
+  "tag": "POUR · SORT · RELAX",
+  "shots": [
+   [
+    "Pour, sort, relax.",
+    "The cozy ball-sort puzzle you can play anywhere",
+    "FREE TO PLAY"
+   ],
+   [
+    "Tap. Pour. Sorted!",
+    "Lift a run of balls and drop it where it fits",
+    "EASY TO LEARN"
+   ],
+   [
+    "That last-pour feeling",
+    "Every one of 150 levels is proven solvable",
+    "SORTED!"
+   ],
+   [
+    "Chase the Perfect Pour",
+    "Match par for three stars and beat your best",
+    "★★★"
+   ],
+   [
+    "150 levels, 4 worlds",
+    "From First Pours all the way to Mastery",
+    "NO STAR GATES"
+   ],
+   [
+    "A fresh Daily Pour",
+    "One new board every day. Keep your streak alive.",
+    "NEW EVERY DAY"
+   ],
+   [
+    "Climb the rankings",
+    "Race everyone on today’s board, or the whole campaign",
+    "#1 TODAY"
+   ],
+   [
+    "Made for every eye",
+    "Color + shape on every ball. Plays offline.",
+    "COLOR-BLIND FRIENDLY"
+   ]
+  ]
+ },
+ "pt-BR": {
+  "fg": "150 níveis relaxantes. Um Desafio Diário novo. Funciona offline.",
+  "tag": "DESPEJE · SEPARE · RELAXE",
+  "shots": [
+   [
+    "Despeje, separe, relaxe.",
+    "O quebra-cabeça aconchegante de bolinhas para jogar em qualquer lugar",
+    "GRÁTIS"
+   ],
+   [
+    "Toque. Despeje. Pronto!",
+    "Pegue uma fileira de bolinhas e solte onde ela couber",
+    "FÁCIL DE APRENDER"
+   ],
+   [
+    "Aquele último despejo",
+    "Todos os 150 níveis têm solução garantida",
+    "PRONTO!"
+   ],
+   [
+    "Busque as três estrelas",
+    "Bata o par para ganhar três estrelas e supere seu recorde",
+    "★★★"
+   ],
+   [
+    "150 níveis, 4 mundos",
+    "De Primeiros Passos até a Maestria",
+    "SEM TRAVA DE ESTRELAS"
+   ],
+   [
+    "Um Desafio Diário novo",
+    "Uma fase nova por dia. Mantenha sua sequência.",
+    "NOVO TODO DIA"
+   ],
+   [
+    "Suba no ranking",
+    "Dispute a fase de hoje com todo mundo, ou a campanha inteira",
+    "Nº 1 HOJE"
+   ],
+   [
+    "Feito para todos os olhos",
+    "Cor + símbolo em cada bolinha. Funciona offline.",
+    "BOM PARA DALTÔNICOS"
+   ]
+  ]
+ },
+ "es-419": {
+  "fg": "150 niveles relajantes. Un Reto Diario nuevo. Sin conexión.",
+  "tag": "VIERTE · ORDENA · RELAX",
+  "shots": [
+   [
+    "Vierte, ordena, relájate.",
+    "El puzzle de ordenar bolas para jugar donde sea",
+    "GRATIS"
+   ],
+   [
+    "Toca. Vierte. ¡Listo!",
+    "Levanta una fila de bolas y suéltala donde quepa",
+    "FÁCIL DE APRENDER"
+   ],
+   [
+    "Ese último vertido",
+    "Los 150 niveles tienen solución comprobada",
+    "¡LISTO!"
+   ],
+   [
+    "Ve por las tres estrellas",
+    "Iguala el par para tres estrellas y supera tu récord",
+    "★★★"
+   ],
+   [
+    "150 niveles, 4 mundos",
+    "De Primeros Pasos hasta la Maestría",
+    "SIN MUROS DE ESTRELLAS"
+   ],
+   [
+    "Un Reto Diario nuevo",
+    "Un tablero nuevo cada día. Mantén tu racha.",
+    "NUEVO CADA DÍA"
+   ],
+   [
+    "Sube en la clasificación",
+    "Compite en el tablero de hoy o en toda la campaña",
+    "N.º 1 HOY"
+   ],
+   [
+    "Para todos los ojos",
+    "Color + figura en cada bolita. Funciona sin conexión.",
+    "APTO PARA DALTÓNICOS"
+   ]
+  ]
+ },
+ "ru-RU": {
+  "fg": "150 уютных уровней. Новая Задача дня. Без интернета.",
+  "tag": "ЛЕЙ · СОРТИРУЙ · ДЫШИ",
+  "shots": [
+   [
+    "Лей, сортируй, отдыхай.",
+    "Уютная головоломка с шариками, в которую можно играть где угодно",
+    "БЕСПЛАТНО"
+   ],
+   [
+    "Тап. Перелей. Готово!",
+    "Подними ряд шариков и опусти туда, где он поместится",
+    "ЛЕГКО НАУЧИТЬСЯ"
+   ],
+   [
+    "Тот самый последний ход",
+    "У каждого из 150 уровней точно есть решение",
+    "ГОТОВО!"
+   ],
+   [
+    "Собери три звезды",
+    "Уложись в пар, получи три звезды и побей свой рекорд",
+    "★★★"
+   ],
+   [
+    "150 уровней, 4 мира",
+    "От «Первых шагов» до «Мастерства»",
+    "БЕЗ ЗАМКОВ ПО ЗВЁЗДАМ"
+   ],
+   [
+    "Новая Задача дня",
+    "Каждый день новый уровень. Не прерывай серию.",
+    "НОВОЕ КАЖДЫЙ ДЕНЬ"
+   ],
+   [
+    "Поднимайся в рейтинге",
+    "Соревнуйся на сегодняшнем уровне или во всей кампании",
+    "№1 СЕГОДНЯ"
+   ],
+   [
+    "Удобно для всех",
+    "Цвет + форма у каждого шарика. Работает офлайн.",
+    "ДЛЯ ДАЛЬТОНИКОВ"
+   ]
+  ]
+ },
+ "tr-TR": {
+  "fg": "150 rahatlatıcı bölüm. Her gün Günün Bulmacası. İnternetsiz.",
+  "tag": "DÖK · DİZ · RAHATLA",
+  "shots": [
+   [
+    "Dök, diz, rahatla.",
+    "Her yerde oynayabileceğin sıcacık top sıralama bulmacası",
+    "ÜCRETSİZ"
+   ],
+   [
+    "Dokun. Dök. Tamam!",
+    "Bir sıra topu kaldır, sığdığı yere bırak",
+    "ÖĞRENMESİ KOLAY"
+   ],
+   [
+    "O son hamle hissi",
+    "150 bölümün hepsinin çözümü garanti",
+    "TAMAM!"
+   ],
+   [
+    "Üç yıldızın peşinde",
+    "Parı yakala, üç yıldız al, rekorunu geç",
+    "★★★"
+   ],
+   [
+    "150 bölüm, 4 dünya",
+    "İlk Adımlar'dan Ustalık'a kadar",
+    "YILDIZ ŞARTI YOK"
+   ],
+   [
+    "Her gün yeni bulmaca",
+    "Her gün yeni bir Günün Bulmacası. Serini koru.",
+    "HER GÜN YENİ"
+   ],
+   [
+    "Sıralamada yüksel",
+    "Bugünün bölümünde ya da tüm kampanyada yarış",
+    "BUGÜN 1."
+   ],
+   [
+    "Herkesin gözüne uygun",
+    "Her topta renk + şekil. İnternetsiz oynanır.",
+    "RENK KÖRLÜĞÜ DOSTU"
+   ]
+  ]
+ },
+ "id": {
+  "fg": "150 level santai. Tantangan Harian baru. Bisa offline.",
+  "tag": "TUANG · SUSUN · SANTAI",
+  "shots": [
+   [
+    "Tuang, susun, santai.",
+    "Puzzle sortir bola yang nyaman, bisa dimainkan di mana saja",
+    "GRATIS"
+   ],
+   [
+    "Ketuk. Tuang. Beres!",
+    "Angkat sederet bola, lalu jatuhkan di tempat yang muat",
+    "MUDAH DIPELAJARI"
+   ],
+   [
+    "Sensasi tuangan terakhir",
+    "Ke-150 level pasti bisa diselesaikan",
+    "BERES!"
+   ],
+   [
+    "Kejar tiga bintang",
+    "Capai par untuk tiga bintang dan kalahkan rekormu",
+    "★★★"
+   ],
+   [
+    "150 level, 4 dunia",
+    "Dari Langkah Pertama sampai Mahir",
+    "TANPA SYARAT BINTANG"
+   ],
+   [
+    "Tantangan Harian baru",
+    "Satu papan baru setiap hari. Jaga runtunanmu.",
+    "BARU SETIAP HARI"
+   ],
+   [
+    "Naik peringkat",
+    "Bersaing di papan hari ini atau seluruh kampanye",
+    "#1 HARI INI"
+   ],
+   [
+    "Nyaman untuk semua mata",
+    "Warna + bentuk di setiap bola. Bisa offline.",
+    "RAMAH BUTA WARNA"
+   ]
+  ]
+ },
+ "de-DE": {
+  "fg": "150 entspannte Level. Jeden Tag ein Tagesrätsel. Offline spielbar.",
+  "tag": "FÜLLEN · ORDNEN · RUHEN",
+  "shots": [
+   [
+    "Füllen, ordnen, entspannen.",
+    "Das gemütliche Bälle-Sortierspiel für überall",
+    "KOSTENLOS"
+   ],
+   [
+    "Tippen. Gießen. Sortiert!",
+    "Heb eine Reihe Kugeln an und lass sie fallen, wo sie passt",
+    "SCHNELL GELERNT"
+   ],
+   [
+    "Dieser letzte Zug",
+    "Jedes der 150 Level ist nachweislich lösbar",
+    "SORTIERT!"
+   ],
+   [
+    "Jag die drei Sterne",
+    "Schaff das Par für drei Sterne und knack deinen Rekord",
+    "★★★"
+   ],
+   [
+    "150 Level, 4 Welten",
+    "Von Erste Schritte bis Meisterschaft",
+    "KEINE STERNE-SPERRE"
+   ],
+   [
+    "Jeden Tag ein Tagesrätsel",
+    "Jeden Tag ein neues Spielfeld. Halte deine Serie.",
+    "TÄGLICH NEU"
+   ],
+   [
+    "Ab in die Bestenliste",
+    "Miss dich mit allen beim Tagesrätsel oder in der Kampagne",
+    "HEUTE #1"
+   ],
+   [
+    "Für alle Augen gemacht",
+    "Farbe + Form auf jeder Kugel. Offline spielbar.",
+    "FARBENBLIND-FREUNDLICH"
+   ]
+  ]
+ },
+ "ja-JP": {
+  "fg": "癒やしの150ステージ。毎日「今日のパズル」。オフラインOK。",
+  "tag": "注ぐ · 分ける · くつろぐ",
+  "shots": [
+   [
+    "注いで、そろえて、ひと休み。",
+    "いつでもどこでも遊べる、癒やしのボールソートパズル",
+    "基本無料"
+   ],
+   [
+    "タップして、注いで、完成！",
+    "ボールの列を持ち上げて、入る場所へ落とそう",
+    "かんたん操作"
+   ],
+   [
+    "最後の一手の気持ちよさ",
+    "全150ステージ、すべてクリアできることを確認済み",
+    "完成！"
+   ],
+   [
+    "パーフェクトをめざそう",
+    "パー以内で星3つ。自己ベストも更新しよう",
+    "★★★"
+   ],
+   [
+    "150ステージ、4つのワールド",
+    "「はじめの一歩」から「マスター」まで",
+    "星の制限なし"
+   ],
+   [
+    "毎日「今日のパズル」",
+    "毎日新しいパズル。連続記録をつなげよう。",
+    "毎日更新"
+   ],
+   [
+    "ランキングを駆け上がれ",
+    "今日のパズルでも、キャンペーン全体でも競える",
+    "今日の1位"
+   ],
+   [
+    "だれでも見やすい",
+    "すべてのボールに色と形。オフラインでも遊べる。",
+    "色覚に配慮"
+   ]
+  ]
+ },
+ "ko-KR": {
+  "fg": "편안한 150개 레벨. 매일 오늘의 퍼즐. 오프라인 OK.",
+  "tag": "따르고 · 정렬하고 · 쉬어요",
+  "shots": [
+   [
+    "따르고, 정렬하고, 쉬어요.",
+    "어디서나 즐기는 편안한 볼 정렬 퍼즐",
+    "무료 플레이"
+   ],
+   [
+    "탭. 따르기. 완성!",
+    "공 한 줄을 들어 올려 들어갈 곳에 내려놓으세요",
+    "배우기 쉬워요"
+   ],
+   [
+    "마지막 한 수의 쾌감",
+    "150개 레벨 모두 해결 가능 검증 완료",
+    "완성!"
+   ],
+   [
+    "별 3개에 도전",
+    "파를 맞춰 별 3개를 받고 최고 기록을 깨 보세요",
+    "★★★"
+   ],
+   [
+    "150개 레벨, 4개 월드",
+    "첫걸음부터 마스터까지",
+    "별 제한 없음"
+   ],
+   [
+    "매일 새로운 오늘의 퍼즐",
+    "매일 새 보드 하나. 연속 기록을 이어 가세요.",
+    "매일 새로워요"
+   ],
+   [
+    "랭킹에 도전하세요",
+    "오늘의 보드나 캠페인 전체에서 겨뤄 보세요",
+    "오늘 1위"
+   ],
+   [
+    "누구나 잘 보이게",
+    "모든 공에 색과 모양. 오프라인 플레이.",
+    "색약 친화"
+   ]
+  ]
+ },
+ "zh-CN": {
+  "fg": "150个治愈关卡。每日一题。支持离线。",
+  "tag": "倾倒 · 排序 · 放松",
+  "shots": [
+   [
+    "倒一倒，排一排，\n放轻松。",
+    "随时随地都能玩的治愈系球排序谜题",
+    "免费畅玩"
+   ],
+   [
+    "点一下，倒过去，\n排好了！",
+    "拿起一串小球，放到合适的试管里",
+    "轻松上手"
+   ],
+   [
+    "最后一步的爽快感",
+    "全部150关都经验证有解",
+    "排好了！"
+   ],
+   [
+    "挑战完美三星",
+    "在标准步数内完成拿三星，刷新最佳纪录",
+    "★★★"
+   ],
+   [
+    "150关，4个世界",
+    "从“初试身手”一路到“大师之境”",
+    "不卡星星"
+   ],
+   [
+    "每天一道新题",
+    "每天一个新关卡，保持连续打卡。",
+    "每日更新"
+   ],
+   [
+    "冲上排行榜",
+    "比拼今天的关卡，或整个闯关模式",
+    "今日第一"
+   ],
+   [
+    "人人都看得清",
+    "每个球都有颜色+图形。支持离线。",
+    "色盲友好"
+   ]
+  ]
+ },
+ "zh-TW": {
+  "fg": "150個療癒關卡。每日一題。支援離線。",
+  "tag": "倒球 · 分類 · 放鬆",
+  "shots": [
+   [
+    "倒一倒、排一排、\n放輕鬆。",
+    "隨時隨地都能玩的療癒系球球排序遊戲",
+    "免費暢玩"
+   ],
+   [
+    "點一下、倒過去、\n完成！",
+    "拿起一串球，放進剛好的試管",
+    "輕鬆上手"
+   ],
+   [
+    "最後一步的爽快感",
+    "全部150關都經驗證有解",
+    "完成！"
+   ],
+   [
+    "挑戰完美三星",
+    "在標準步數內完成拿三星，刷新最佳紀錄",
+    "★★★"
+   ],
+   [
+    "150關，4個世界",
+    "從「初試身手」一路到「大師之境」",
+    "不卡星星"
+   ],
+   [
+    "每天一道新題",
+    "每天一個新關卡，維持連續紀錄。",
+    "每日更新"
+   ],
+   [
+    "衝上排行榜",
+    "比拚今天的關卡，或整個闖關模式",
+    "今日第一"
+   ],
+   [
+    "人人都看得清楚",
+    "每顆球都有顏色＋圖形。支援離線。",
+    "色盲友善"
+   ]
+  ]
+ }
+}
