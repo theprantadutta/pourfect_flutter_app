@@ -1,0 +1,61 @@
+<en-US>
+• Jump straight in: no more terms screen before you play.
+• The first three levels have no clock. Just learn to pour. The timer joins at level 4.
+• Want a nudge? Tap "Remind me" after your first win.
+• Store pages and screenshots in your language.
+</en-US>
+<pt-BR>
+• Jogue na hora: sem tela de termos antes de começar.
+• As três primeiras fases não têm relógio. É só aprender a despejar. O tempo começa na fase 4.
+• Quer um lembrete? Toque em "Lembrar" depois da primeira vitória.
+</pt-BR>
+<es-419>
+• Juega al instante: ya no hay pantalla de términos antes de jugar.
+• Los tres primeros niveles no tienen reloj. Solo aprende a verter. El tiempo empieza en el nivel 4.
+• ¿Quieres un recordatorio? Toca "Recordarme" después de tu primera victoria.
+</es-419>
+<ru-RU>
+• Играйте сразу: экран с условиями перед игрой убран.
+• На первых трёх уровнях нет таймера. Просто учитесь переливать. Время появляется с 4-го уровня.
+• Нужно напоминание? Нажмите «Напомнить» после первой победы.
+</ru-RU>
+<tr-TR>
+• Hemen oyna: oynamadan önce koşullar ekranı yok artık.
+• İlk üç bölümde saat yok. Sadece dökmeyi öğren. Süre 4. bölümde başlar.
+• Hatırlatma ister misin? İlk galibiyetten sonra "Hatırlat"a dokun.
+</tr-TR>
+<id>
+• Langsung main: tidak ada lagi layar ketentuan sebelum bermain.
+• Tiga level pertama tanpa waktu. Cukup belajar menuang. Waktu mulai di level 4.
+• Mau diingatkan? Ketuk "Ingatkan" setelah kemenangan pertamamu.
+</id>
+<de-DE>
+• Sofort losspielen: kein Bedingungen-Bildschirm mehr vor dem Spiel.
+• Die ersten drei Level haben keine Uhr. Einfach das Gießen lernen. Die Zeit läuft ab Level 4.
+• Lust auf eine Erinnerung? Tippe nach deinem ersten Sieg auf „Erinnern".
+</de-DE>
+<ja-JP>
+• すぐに遊べます：プレイ前の規約画面をなくしました。
+• 最初の3レベルはタイマーなし。注ぎ方を覚えるだけ。時間はレベル4から始まります。
+• 初めてクリアしたら「お知らせ」をタップしてリマインダーを設定できます。
+</ja-JP>
+<ko-KR>
+• 바로 시작하세요: 플레이 전 약관 화면이 사라졌어요.
+• 처음 세 레벨은 타이머가 없어요. 붓는 법만 익히세요. 시간은 레벨 4부터 시작돼요.
+• 알림을 원하시나요? 첫 승리 후 "알림 받기"를 탭하세요.
+</ko-KR>
+<zh-CN>
+• 打开就能玩：开始前不再显示条款页面。
+• 前三关没有计时，只需学会倒球。从第 4 关开始计时。
+• 想要提醒？首次过关后点按"提醒我"。
+</zh-CN>
+<zh-TW>
+• 打開就能玩：開始前不再顯示條款頁面。
+• 前三關沒有計時，只需學會倒球。從第 4 關開始計時。
+• 想要提醒？首次過關後點按「提醒我」。
+</zh-TW>
+<zh-HK>
+• 打開就能玩：開始前不再顯示條款頁面。
+• 前三關沒有計時，只需學會倒球。從第 4 關開始計時。
+• 想要提醒？首次過關後點按「提醒我」。
+</zh-HK>
