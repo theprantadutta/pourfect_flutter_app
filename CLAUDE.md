@@ -1096,8 +1096,12 @@ splits them per device.
   Still open: the tracking (ATT) prompt text in Info.plist is English in every
   language. Localize it with per-language `InfoPlist.strings`
   (`NSUserTrackingUsageDescription`) in the Runner target.
-- **For the next Windows session: ship Android 2.10.1 with the
-  notification-permission fix (`0c6c293`).** Found on the iPhone simulator
+- **Android 2.10.1 (23): the notification-permission fix (`0c6c293`).
+  Built and checked on the A24 2026-12-13** (fresh install, Wi-Fi and data
+  off: FCM registration failed, Allow still counted, card said "Done. See
+  you tomorrow!", `[reminder] level 1: scheduled`, one alarm). The 2.10.0
+  first-day reminder was also seen firing on the A24 (usagestats
+  `NOTIFICATION_INTERRUPTION` on `pourfect.reminders`, 08:16). The history: Found on the iPhone simulator
   on 2026-12-12 while shipping iOS 2.10.0; it is NOT in the Android 2.10.0
   that went to Play review. The bug: `turnOn()` (and the daily screen's
   `_enableReminder`) took `PushService.requestAndRegister()`'s result as the
@@ -1116,8 +1120,7 @@ splits them per device.
   Steps: bump to 2.10.1+23, build the bundle, and on the A24 do a fresh
   install with mobile data and Wi-Fi OFF, win level 1, tap Remind me, Allow:
   the card must say "Done. See you tomorrow!" and logcat must show
-  `[reminder] level 1: scheduled`. Then upload to Play. Release notes can
-  reuse 2.10.0's (it's a fix to the same feature).
+  `[reminder] level 1: scheduled`. Release notes reuse 2.10.0's.
 - **iOS 2.10.0 (22) submitted 2026-12-12**, with that fix included. What's
   New for all 11 languages came from `store_listings/release-notes/2.10.0.txt`
   (English without the store-screenshots line: App Store screenshots are
