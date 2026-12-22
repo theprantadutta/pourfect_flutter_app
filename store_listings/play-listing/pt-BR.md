@@ -2,19 +2,19 @@
 
 ## Title
 
-Pourfect: Ordenar Bolas
+Pourfect: Bolinhas Coloridas
 
-Character count: 23 / 30
+Character count: 28 / 30
 
 ## Short description
 
-Jogo relaxante de ordenar bolinhas por cor. Funciona offline, sem vidas.
+Jogo de separar cores com bolinhas. Relaxante, offline e sem vidas.
 
-Character count: 72 / 80
+Character count: 67 / 80
 
 ## Full description
 
-Um jogo relaxante de ordenar bolas: despeje as bolinhas de um tubo para outro até cada tubo ficar com uma cor só. Um quebra-cabeça de cores tranquilo para jogar em qualquer lugar, até sem internet.
+Pourfect é um jogo relaxante de ordenar bolinhas coloridas: despeje as bolinhas de um tubo para outro até cada tubo ficar com uma cor só. Um jogo de separar cores tranquilo para jogar em qualquer lugar, até sem internet: é um jogo offline de verdade.
 
 O jogo é só isso. Sem vidas, sem esperar para jogar de novo e com um relógio discreto que você pode ignorar.
 
@@ -72,7 +72,7 @@ IDIOMA: o jogo está em inglês, mas é fácil de entender, porque tudo é feito
 
 Despeje, ordene, relaxe.
 
-Character count: 3308 / 4000
+Character count: 3361 / 4000
 
 ## What's new
 

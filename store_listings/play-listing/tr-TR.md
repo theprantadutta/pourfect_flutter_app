@@ -8,13 +8,13 @@ Character count: 28 / 30
 
 ## Short description
 
-Sakin bir top sıralama bulmacası. İnternetsiz oyna, can yok, her bölüm çözülür.
+İnternetsiz top sıralama oyunu. Sakin bir renk bulmacası: can yok, süre yok.
 
-Character count: 79 / 80
+Character count: 76 / 80
 
 ## Full description
 
-Rahatlatıcı bir top sıralama bulmacası: her tüpte tek bir renk kalana kadar topları tüpler arasında dök. Her yerde, internet olmadan bile oynayabileceğin sakin bir renk sıralama oyunu.
+Pourfect, rahatlatıcı bir top sıralama oyunu: her tüpte tek bir renk kalana kadar topları tüpler arasında dök. Her yerde oynayabileceğin sakin bir renk sıralama bulmacası; internet olmadan da oynanır.
 
 Oyunun tamamı bu. Can yok, tekrar oynamak için beklemek yok, istersen hiç bakmayacağın sakin bir saat var.
 
@@ -72,7 +72,7 @@ DİL: Oyun İngilizce, ama anlaşılması çok kolay, çünkü her şey renkler 
 
 Dök, sırala, rahatla.
 
-Character count: 3159 / 4000
+Character count: 3175 / 4000
 
 ## What's new
 
