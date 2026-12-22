@@ -165,6 +165,10 @@ class SceneryBackdrop extends StatelessWidget {
   /// Leaves out props that look like game balls.
   final bool noBalls;
 
+  /// Height kept clear at the top, in logical pixels, so no prop sits behind
+  /// the screen's title. The hub keeps more, for its logo.
+  final double clearTop;
+
   const SceneryBackdrop({
     super.key,
     required this.scenery,
@@ -172,6 +176,7 @@ class SceneryBackdrop extends StatelessWidget {
     this.opacity = 0.5,
     this.clearMiddle = 0,
     this.noBalls = false,
+    this.clearTop = 110,
   });
 
   @override
@@ -223,6 +228,7 @@ class _ScatterPainter extends CustomPainter {
         if (w.clearMiddle > 0 && o.dy > clearTop && o.dy < clearBottom) {
           continue;
         }
+        if (o.dy - 30 * k < w.clearTop) continue;
         final isBig = big.isNotEmpty && rnd.nextDouble() < 0.3;
         final list = isBig ? big : small;
         final prop = list[rnd.nextInt(list.length)];
@@ -252,7 +258,8 @@ class _ScatterPainter extends CustomPainter {
       old.w.seed != w.seed ||
       old.w.opacity != w.opacity ||
       old.w.clearMiddle != w.clearMiddle ||
-      old.w.noBalls != w.noBalls;
+      old.w.noBalls != w.noBalls ||
+      old.w.clearTop != w.clearTop;
 }
 
 // ---- small scenes -----------------------------------------------------------

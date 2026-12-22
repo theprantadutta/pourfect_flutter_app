@@ -128,7 +128,11 @@ class HomeScreen extends ConsumerWidget {
     ];
 
     return ToyScaffold(
-      scenery: SceneryBackdrop(scenery: Scenery.toytown, seed: 17),
+      scenery: SceneryBackdrop(
+        scenery: Scenery.toytown,
+        seed: 17,
+        clearTop: 230,
+      ),
       padding: EdgeInsets.zero,
       child: Stack(
         children: [
