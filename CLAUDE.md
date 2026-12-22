@@ -394,6 +394,20 @@ its very first `first_open`. Why: on 2026-11-09 one tester accounted for 225
 `undo_used` events, a tenth of everything recorded, and the console was mostly
 us. A debug build still mirrors every event to logcat through `debugPrint`.
 
+**Google's test robots don't report either** (since 2.10.2, 2026-12-22).
+Play's pre-launch report runs every upload on Firebase Test Lab devices, and
+its robots open library screens directly: on 2.10.1 they crashed Play
+Billing's `ProxyBillingActivity` and Play Core's `HsdpShimActivity` on a
+OnePlus 8 Pro, so Crashlytics read "28% crash-free" while Play vitals showed
+no player crash at all, and they counted as US "players" in GA.
+`PourfectApplication` (Android `Application`) reads the system setting
+`firebase.test.lab` and switches Analytics and Crashlytics off before any
+Activity runs; `configureTelemetry` asks the same thing (`isTestLab` on
+`pourfect/diagnostics`) so Dart doesn't switch them back on. Checked on the
+A24 with `adb shell settings put system firebase.test.lab true` (delete it
+afterwards: it's device-wide). GA data before 2.10.2 still includes them:
+treat US users near an upload date as robots.
+
 **Crashlytics** catches `FlutterError.onError` (frame lost) and
 `PlatformDispatcher.instance.onError` (everything else), both reported fatal,
 and the release app carries on as before. The Gradle plugin uploads R8's

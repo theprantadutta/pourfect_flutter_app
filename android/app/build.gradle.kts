@@ -152,4 +152,12 @@ dependencies {
     // Version is coupled to AGP: too old and the build fails against AGP 9,
     // too new and it demands a newer AGP than this project pins.
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+
+    // For PourfectApplication, which switches telemetry off on Test Lab
+    // devices before any Activity runs. The BoM matches the one the
+    // FlutterFire plugins pin (firebase_core's FirebaseSDKVersion), so this
+    // adds no new versions, only makes the classes visible to app code.
+    implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-crashlytics")
 }

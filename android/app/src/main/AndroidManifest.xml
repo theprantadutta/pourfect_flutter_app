@@ -21,7 +21,7 @@
         android:appCategory="game"
         android:localeConfig="@xml/locales_config"
         android:label="Pourfect"
-        android:name="${applicationName}"
+        android:name=".PourfectApplication"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round">
         <!-- AdMob APP id. Note the TILDE: an app id uses '~', an ad UNIT id

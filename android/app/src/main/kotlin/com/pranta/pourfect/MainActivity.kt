@@ -64,6 +64,7 @@ class MainActivity : FlutterActivity() {
         ).setMethodCallHandler { call, result ->
             when (call.method) {
                 "signingSha1" -> result.success(signingSha1())
+                "isTestLab" -> result.success(PourfectApplication.isTestLab(this))
                 else -> result.notImplemented()
             }
         }
