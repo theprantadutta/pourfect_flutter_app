@@ -386,6 +386,12 @@ class JourneySceneryPainter extends CustomPainter {
         if (j < 1 || j > count) continue;
         final a = at(j);
         if ((o - a).distance < r + tile * 0.75 + 8) return false;
+        // The player's tile is bigger, with a halo and the YOU pin on top.
+        if (j == reached) {
+          final pin = a - Offset(0, tile * 0.9);
+          if ((o - a).distance < r + tile * 1.05 + 8) return false;
+          if ((o - pin).distance < r + tile * 0.7) return false;
+        }
         if (j < count) {
           final b = at(j + 1);
           if (_segmentDistance(o, a, b) < r + 12) return false;
@@ -423,9 +429,7 @@ class JourneySceneryPainter extends CustomPainter {
             c.dy + (rnd.nextDouble() - 0.5) * step,
           );
           if (captionSide != 0 &&
-              (captionSide < 0
-                  ? o.dx < size.width / 2
-                  : o.dx > size.width / 2)) {
+              (captionSide < 0 ? o.dx < c.dx + r : o.dx > c.dx - r)) {
             continue;
           }
           if (!clear(o, r, id)) continue;
