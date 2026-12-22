@@ -22,6 +22,7 @@ import '../../state/providers.dart';
 import '../../state/zen.dart';
 import '../../l10n/l10n.dart';
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/board_view.dart';
 import '../widgets/hud.dart';
 import '../widgets/leave_board_prompt.dart';
@@ -185,6 +186,13 @@ class _ZenScreenState extends ConsumerState<ZenScreen> {
         if (!didPop) _confirmLeave();
       },
       child: ToyScaffold(
+        scenery: SceneryBackdrop(
+          scenery: Scenery.sea,
+          seed: 20,
+          opacity: 0.4,
+          clearMiddle: 0.55,
+          noBalls: true,
+        ),
         padding: EdgeInsets.zero,
         child: pace == null ? _picker() : _board(pace),
       ),

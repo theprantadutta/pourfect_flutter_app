@@ -56,6 +56,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
     final l = context.l10n;
 
     return ToyScaffold(
+      scenery: SceneryBackdrop(scenery: Scenery.space, seed: 15),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

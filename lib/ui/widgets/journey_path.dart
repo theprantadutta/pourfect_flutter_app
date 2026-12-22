@@ -25,7 +25,6 @@ import '../../l10n/l10n.dart';
 import '../format.dart';
 import '../theme/toy.dart';
 import '../theme/tokens.dart';
-import 'scenery.dart';
 import 'toy_kit.dart' show starPath;
 
 /// Vertical distance between consecutive levels.
@@ -172,7 +171,6 @@ class JourneyPainter extends CustomPainter {
     final count = levels.length;
     Offset at(int id) => journeyPosition(id, count, size.width);
 
-    _paintScenery(canvas, size, count, at);
     _paintTrail(canvas, count, at);
 
     for (var i = 0; i < bands.length; i++) {
@@ -195,68 +193,6 @@ class JourneyPainter extends CustomPainter {
     }
     // Last, so its halo and pin sit over the trail and any neighbor.
     if (current != null) _paintCurrent(canvas, current, at(current.id));
-  }
-
-  /// Toy props on the empty side of each bend.
-  ///
-  /// The path swings across the screen, and the side it is not on was bare
-  /// cream for the whole campaign. A prop sits on that side wherever the path
-  /// is near the far edge (so it can never touch a tile), never beside a
-  /// world's first level (its caption lives there), and fades ahead of the
-  /// player like the path itself. Deterministic per level, so a spot always
-  /// wears the same thing.
-  void _paintScenery(
-    Canvas canvas,
-    Size size,
-    int count,
-    Offset Function(int) at,
-  ) {
-    final starts = {for (final b in bands) b.firstLevel};
-    final reached = levels
-        .where((l) => l.mark != JourneyMark.locked)
-        .fold<int>(0, (m, l) => math.max(m, l.id));
-    final scale = (size.width / 400).clamp(0.8, 1.3);
-    for (var id = 1; id <= count; id++) {
-      final c = at(id);
-      if (!_onScreen(c.dy)) continue;
-      final lean = (c.dx - size.width / 2) / (size.width * 0.28);
-      if (lean.abs() < 0.62) continue;
-      if (starts.contains(id) ||
-          starts.contains(id - 1) ||
-          starts.contains(id + 1)) {
-        continue;
-      }
-      // One big prop per bend, at the level nearest the edge; its
-      // neighbors on the same side get a small accent, so a bend reads as
-      // a little scene rather than one object on bare ground.
-      double leanOf(int other) => other < 1 || other > count
-          ? 0
-          : ((at(other).dx - size.width / 2) / (size.width * 0.28)).abs();
-      final peak = leanOf(id - 1) <= lean.abs() && leanOf(id + 1) < lean.abs();
-      final x = lean > 0 ? size.width * 0.2 : size.width * 0.8;
-      final opacity = id <= reached ? 1.0 : 0.4;
-      if (peak) {
-        paintProp(
-          canvas,
-          propFor(id),
-          Offset(x, c.dy + kJourneyStep * 0.25),
-          scale: scale,
-          opacity: opacity,
-          seed: id,
-        );
-      } else {
-        const accents = [Prop.sparkles, Prop.cloud, Prop.stack];
-        final edge = lean > 0 ? size.width * 0.11 : size.width * 0.89;
-        paintProp(
-          canvas,
-          accents[id % accents.length],
-          Offset(edge, c.dy),
-          scale: scale * 0.6,
-          opacity: opacity,
-          seed: id,
-        );
-      }
-    }
   }
 
   /// Stepping stones between levels: three dots per gap, batched into one

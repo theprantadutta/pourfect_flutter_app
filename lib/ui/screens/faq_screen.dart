@@ -19,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/l10n.dart';
 import '../../state/monetization_controller.dart' show kFreeHints;
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/settings_rows.dart';
 import '../widgets/toy_kit.dart';
 
@@ -80,6 +81,7 @@ class FaqScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Toy.cream,
     body: ToyScaffold(
+      scenery: SceneryBackdrop(scenery: Scenery.toytown, seed: 13),
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       safeBottom: false,
       child: Column(

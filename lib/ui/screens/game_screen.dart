@@ -31,6 +31,7 @@ import '../../state/sync_controller.dart';
 import '../../l10n/l10n.dart';
 import '../format.dart';
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/board_view.dart';
 import '../widgets/hud.dart';
 import '../widgets/leave_board_prompt.dart';
@@ -1318,9 +1319,25 @@ class _GameScreenState extends ConsumerState<GameScreen>
             );
           }
 
+          // The world's own place, faint, and kept off the middle where the
+          // board is: the board is the screen.
+          final worldIndex =
+              ref
+                  .read(campaignBandsProvider)
+                  .where((b) => b.contains(state.level.id))
+                  .firstOrNull
+                  ?.index ??
+              0;
           final playfield = ToyScaffold(
             padding: EdgeInsets.zero,
             surface: state.level.isHard ? ToySurface.hard : ToySurface.cream,
+            scenery: SceneryBackdrop(
+              scenery: Scenery.forWorld(worldIndex),
+              seed: worldIndex,
+              opacity: 0.4,
+              clearMiddle: 0.56,
+              noBalls: true,
+            ),
             backdrop: raysIn > 0
                 ? WinRays(color: const Color(0x47FFC233), opacity: raysIn)
                 : null,

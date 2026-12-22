@@ -330,6 +330,7 @@ class _DailyChallengeScreenState extends ConsumerState<DailyChallengeScreen>
         }
       },
       child: ToyScaffold(
+        scenery: SceneryBackdrop(scenery: Scenery.sea, seed: 19, opacity: 0.45),
         surface: ToySurface.daily,
         // Winter: flakes on the blue ground, static, under everything.
         backdrop: activeSeason() == null

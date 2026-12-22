@@ -28,6 +28,7 @@ import '../theme/ball_palette.dart';
 import '../theme/toy.dart';
 import '../widgets/chest_dialog.dart';
 import '../widgets/journey_path.dart';
+import '../widgets/scenery.dart';
 import '../widgets/toy_kit.dart';
 
 class JourneyScreen extends ConsumerStatefulWidget {
@@ -321,25 +322,59 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen>
                             key: _pathKey,
                             width: width,
                             height: journeyHeight(count),
-                            child: AnimatedBuilder(
-                              animation: Listenable.merge([_pulse, _scroll]),
-                              builder: (context, _) {
-                                final offset = _scroll.hasClients
-                                    ? _scroll.offset
-                                    : 0.0;
-                                return CustomPaint(
-                                  size: Size(width, journeyHeight(count)),
-                                  painter: JourneyPainter(
-                                    levels: levels,
-                                    bands: bands,
-                                    pulse: _pulse.value,
-                                    visibleTop: offset,
-                                    visibleBottom: offset + _viewport,
-                                    youLabel: l10n.journeyYouPin,
-                                    bandCaps: l10n.journeyBandCaps,
+                            child: Stack(
+                              children: [
+                                // Each world's place, painted once: the
+                                // pulse below repaints only the path.
+                                Positioned.fill(
+                                  child: RepaintBoundary(
+                                    child: CustomPaint(
+                                      isComplex: true,
+                                      painter: JourneySceneryPainter(
+                                        count: count,
+                                        worlds: [
+                                          for (final band in _bands)
+                                            SceneryWorld(
+                                              band.firstLevel,
+                                              band.lastLevel,
+                                              Scenery.forWorld(band.index),
+                                            ),
+                                        ],
+                                        reached: current,
+                                        position: (id, w) =>
+                                            journeyPosition(id, count, w),
+                                        step: kJourneyStep,
+                                        tile: kJourneyTile,
+                                      ),
+                                    ),
                                   ),
-                                );
-                              },
+                                ),
+                                Positioned.fill(
+                                  child: AnimatedBuilder(
+                                    animation: Listenable.merge([
+                                      _pulse,
+                                      _scroll,
+                                    ]),
+                                    builder: (context, _) {
+                                      final offset = _scroll.hasClients
+                                          ? _scroll.offset
+                                          : 0.0;
+                                      return CustomPaint(
+                                        size: Size(width, journeyHeight(count)),
+                                        painter: JourneyPainter(
+                                          levels: levels,
+                                          bands: bands,
+                                          pulse: _pulse.value,
+                                          visibleTop: offset,
+                                          visibleBottom: offset + _viewport,
+                                          youLabel: l10n.journeyYouPin,
+                                          bandCaps: l10n.journeyBandCaps,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),

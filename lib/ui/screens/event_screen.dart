@@ -24,6 +24,7 @@ import '../../state/providers.dart';
 import '../../l10n/l10n.dart';
 import '../theme/toy.dart';
 import '../transitions.dart';
+import '../widgets/scenery.dart';
 import '../widgets/board_view.dart';
 import '../widgets/hud.dart';
 import '../widgets/leave_board_prompt.dart';
@@ -101,6 +102,7 @@ class _EventScreenState extends ConsumerState<EventScreen> {
     return Scaffold(
       backgroundColor: Toy.cream,
       body: ToyScaffold(
+        scenery: SceneryBackdrop(scenery: Scenery.carnival, seed: 18),
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
         safeBottom: false,
         child: Column(
@@ -587,6 +589,13 @@ class _EventPlayScreenState extends ConsumerState<EventPlayScreen>
         if (!didPop) _confirmLeave();
       },
       child: ToyScaffold(
+        scenery: SceneryBackdrop(
+          scenery: Scenery.carnival,
+          seed: 21,
+          opacity: 0.4,
+          clearMiddle: 0.55,
+          noBalls: true,
+        ),
         padding: EdgeInsets.zero,
         child: Column(
           children: [

@@ -13,6 +13,7 @@ import '../../state/cosmetics_controller.dart';
 import '../../state/providers.dart';
 import '../theme/cosmetics.dart';
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/ball.dart';
 import '../widgets/board_view.dart';
 import '../widgets/settings_rows.dart';
@@ -90,6 +91,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
     return Scaffold(
       backgroundColor: Toy.cream,
       body: ToyScaffold(
+        scenery: SceneryBackdrop(scenery: Scenery.candy, seed: 12),
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
         safeBottom: false,
         child: Column(

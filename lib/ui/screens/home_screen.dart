@@ -39,6 +39,7 @@ import '../format.dart';
 import '../theme/ball_palette.dart';
 import '../theme/toy.dart';
 import '../transitions.dart';
+import '../widgets/scenery.dart';
 import '../widgets/daily_card.dart';
 import 'event_screen.dart';
 import 'zen_screen.dart';
@@ -126,6 +127,7 @@ class HomeScreen extends ConsumerWidget {
     ];
 
     return ToyScaffold(
+      scenery: SceneryBackdrop(scenery: Scenery.toytown, seed: 17),
       padding: EdgeInsets.zero,
       child: Stack(
         children: [

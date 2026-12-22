@@ -38,6 +38,10 @@ class ToyScaffold extends StatelessWidget {
   /// Painted between the ground and [child] — the win rays, for instance.
   final Widget? backdrop;
 
+  /// The screen's place: a scattered layer of props on the ground, under
+  /// [backdrop] and everything else. See `scenery.dart`.
+  final Widget? scenery;
+
   final EdgeInsetsGeometry padding;
   final bool safeBottom;
 
@@ -46,6 +50,7 @@ class ToyScaffold extends StatelessWidget {
     required this.child,
     this.surface = ToySurface.cream,
     this.backdrop,
+    this.scenery,
     this.padding = const EdgeInsets.fromLTRB(20, 8, 20, 16),
     this.safeBottom = true,
   });
@@ -63,6 +68,7 @@ class ToyScaffold extends StatelessWidget {
             RepaintBoundary(
               child: CustomPaint(painter: DotGridPainter.surface(surface)),
             ),
+            ?scenery,
             ?backdrop,
             SafeArea(
               bottom: safeBottom,

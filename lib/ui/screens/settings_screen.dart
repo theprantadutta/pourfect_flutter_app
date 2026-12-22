@@ -33,6 +33,7 @@ import '../../state/sync_controller.dart';
 import '../theme/ball_palette.dart';
 import '../theme/toy.dart';
 import '../transitions.dart';
+import '../widgets/scenery.dart';
 import '../widgets/ball.dart';
 import '../widgets/rename_dialog.dart';
 import '../widgets/settings_rows.dart';
@@ -406,6 +407,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     return Scaffold(
       backgroundColor: Toy.cream,
       body: ToyScaffold(
+        scenery: SceneryBackdrop(scenery: Scenery.toytown, seed: 14),
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
         safeBottom: false,
         child: Column(

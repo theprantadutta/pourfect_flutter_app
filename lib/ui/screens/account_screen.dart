@@ -26,6 +26,7 @@ import '../../state/progress_repository.dart';
 import '../../state/providers.dart';
 import '../../state/sync_controller.dart';
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/rename_dialog.dart';
 import '../widgets/settings_rows.dart';
 import '../widgets/toy_kit.dart';
@@ -683,6 +684,7 @@ class _Screen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Toy.cream,
       body: ToyScaffold(
+        scenery: SceneryBackdrop(scenery: Scenery.meadow, seed: 11),
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
         safeBottom: false,
         child: Column(

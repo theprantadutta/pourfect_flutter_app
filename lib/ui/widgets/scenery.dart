@@ -1,268 +1,264 @@
-/// Toy props: the scenery that dresses the empty ground of a screen.
+/// Scenery: themed sets of toy props, and the layouts that scatter them.
 ///
-/// The Journey path swings from side to side, and the side it is not on was
-/// bare dotted cream for 150 levels. The same was true of every screen that
-/// had nothing to say yet (no board today, no connection, nobody ranked).
-/// These props fill that ground with the game's own things: tubes, balls,
-/// sparkles, a pennant, a gift. All of them are static and painted, with the
-/// Toybox rules: 2.5px ink stroke, a hard ink shadow straight down, no blur.
+/// Two uses. The Journey path, where every world is a place (a meadow, a
+/// carnival, the sea, space...) and the ground either side of the path is
+/// filled with that place's things. And the background of almost every other
+/// screen, where a scattered layer of props sits behind the cards so the
+/// ground between them is never bare dotted cream.
 ///
-/// [paintProp] is cheap enough to run inside a painter that repaints every
-/// frame: a handful of paths, and balls that come from the sprite cache.
+/// Every layout is seeded, so a screen always looks the same, and painted
+/// once: the painters here never animate and never repaint unless their
+/// inputs change.
 library;
 
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/ball_palette.dart';
 import '../theme/toy.dart';
-import 'ball.dart';
-import 'toy_kit.dart' show starPath;
+import 'props.dart';
 
-/// The kinds of prop. Their order is part of [propFor]'s output, so append.
-enum Prop { tube, stack, sparkles, pennant, gift, spill, cloud }
+export 'props.dart' show Prop, paintProp;
 
-/// A deterministic prop for a seed (a level id, say), so the same spot on
-/// the path always wears the same thing.
-Prop propFor(int seed) {
-  final h = (seed * 2654435761) & 0x7fffffff;
-  return Prop.values[h % Prop.values.length];
+/// A place, and the props that live there.
+enum Scenery {
+  meadow(
+    big: [
+      Prop.tree,
+      Prop.mushroom,
+      Prop.sun,
+      Prop.bush,
+      Prop.butterfly,
+      Prop.flower,
+    ],
+    small: [
+      Prop.flower,
+      Prop.tulip,
+      Prop.grass,
+      Prop.ladybug,
+      Prop.butterfly,
+      Prop.grass,
+    ],
+    wash: Color(0x479BE15D),
+  ),
+  carnival(
+    big: [
+      Prop.tent,
+      Prop.balloon,
+      Prop.kite,
+      Prop.drum,
+      Prop.bunting,
+      Prop.lollipop,
+    ],
+    small: [Prop.note, Prop.balloon, Prop.sparkles, Prop.note, Prop.star],
+    wash: Color(0x2EFF5F8F),
+  ),
+  sea(
+    big: [
+      Prop.whale,
+      Prop.octopus,
+      Prop.boat,
+      Prop.turtle,
+      Prop.jellyfish,
+      Prop.crab,
+    ],
+    small: [
+      Prop.fish,
+      Prop.bubbles,
+      Prop.starfish,
+      Prop.shell,
+      Prop.seaweed,
+      Prop.fish,
+    ],
+    wash: Color(0x557FD8FF),
+  ),
+  space(
+    big: [Prop.planet, Prop.rocket, Prop.ufo, Prop.moon, Prop.comet],
+    small: [Prop.star, Prop.sparkles, Prop.comet, Prop.star],
+    wash: Color(0x47A78BFA),
+  ),
+  winter(
+    big: [Prop.snowman, Prop.pine, Prop.pine, Prop.gift],
+    small: [Prop.snowflake, Prop.snowflake, Prop.sparkles, Prop.star],
+    wash: Color(0x33BFE3FF),
+  ),
+  candy(
+    big: [Prop.cupcake, Prop.lollipop, Prop.balloon, Prop.gift],
+    small: [Prop.heart, Prop.lollipop, Prop.sparkles, Prop.star],
+    wash: Color(0x26FFA8D2),
+  ),
+  desert(
+    big: [Prop.cactus, Prop.pyramid, Prop.sun, Prop.cactus],
+    small: [Prop.cactus, Prop.sparkles, Prop.star],
+    wash: Color(0x33F6D58E),
+  ),
+  toytown(
+    big: [
+      Prop.duck,
+      Prop.blocks,
+      Prop.gift,
+      Prop.tube,
+      Prop.crown,
+      Prop.pennant,
+    ],
+    small: [
+      Prop.dice,
+      Prop.heart,
+      Prop.stack,
+      Prop.sparkles,
+      Prop.star,
+      Prop.spill,
+    ],
+    wash: Color(0x00000000),
+  );
+
+  const Scenery({required this.big, required this.small, required this.wash});
+
+  /// Centrepieces: a whale, a tent, a planet.
+  final List<Prop> big;
+
+  /// Filler: a fish, a flower, a star.
+  final List<Prop> small;
+
+  /// A light tint of the ground, where the place gets one (the Journey).
+  final Color wash;
+
+  /// The place for a Journey world. The four bundled worlds have their own;
+  /// the server's worlds cycle through the rest and then all of them.
+  static Scenery forWorld(int index) {
+    const order = [
+      Scenery.meadow,
+      Scenery.carnival,
+      Scenery.sea,
+      Scenery.space,
+      Scenery.winter,
+      Scenery.candy,
+      Scenery.desert,
+      Scenery.toytown,
+    ];
+    return order[index % order.length];
+  }
 }
 
-/// Ball colors for a seed: three palette entries, never the same twice.
-List<int> _colorsFor(int seed) {
-  final a = (seed * 7) % 6;
-  return [a, (a + 2) % 6, (a + 4) % 6];
+int _hash(int a, [int b = 0]) {
+  var h = a * 73856093 ^ b * 19349663;
+  h = (h ^ (h >> 13)) * 1274126177;
+  return (h ^ (h >> 16)) & 0x7fffffff;
 }
 
-Color _ballColor(int id) => Color(0xFF000000 | kBallPalette[id].rgb);
+// ---- screen backdrops -------------------------------------------------------
 
-/// Paints [prop] centred on [c]. [scale] 1 is about 56dp across.
-void paintProp(
-  Canvas canvas,
-  Prop prop,
-  Offset c, {
-  double scale = 1,
-  double opacity = 1,
-  int seed = 0,
-}) {
-  final k = scale;
-  final colors = _colorsFor(seed);
-  if (opacity < 1) {
+/// A scattered layer of [scenery] props behind a whole screen.
+///
+/// A jittered grid, so props never clump, with some cells left empty so it
+/// reads as scattered rather than tiled. Faded to [opacity], because the
+/// cards on top are what the screen is about.
+class SceneryBackdrop extends StatelessWidget {
+  final Scenery scenery;
+  final int seed;
+  final double opacity;
+
+  /// Fraction of the height kept clear around the middle: 0 fills it all.
+  /// The playing screen keeps its middle clear for the board.
+  final double clearMiddle;
+
+  /// Leaves out props that look like game balls.
+  final bool noBalls;
+
+  const SceneryBackdrop({
+    super.key,
+    required this.scenery,
+    this.seed = 0,
+    this.opacity = 0.5,
+    this.clearMiddle = 0,
+    this.noBalls = false,
+  });
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: RepaintBoundary(
+      child: CustomPaint(
+        isComplex: true,
+        painter: _ScatterPainter(this),
+        size: Size.infinite,
+      ),
+    ),
+  );
+}
+
+class _ScatterPainter extends CustomPainter {
+  final SceneryBackdrop w;
+
+  _ScatterPainter(this.w);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final k = (size.shortestSide / 411).clamp(0.85, 1.4);
+    final cell = 92.0 * k;
+    final cols = (size.width / cell).ceil();
+    final rows = (size.height / cell).ceil();
+    final clearTop = size.height * (0.5 - w.clearMiddle / 2);
+    final clearBottom = size.height * (0.5 + w.clearMiddle / 2);
+
+    List<Prop> usable(List<Prop> props) => w.noBalls
+        ? props.where((p) => !kBallLikeProps.contains(p)).toList()
+        : props;
+    final big = usable(w.scenery.big);
+    final small = usable([...w.scenery.small, Prop.sparkles]);
+
     canvas.saveLayer(
-      Rect.fromCircle(center: c, radius: 60 * k),
-      Paint()..color = Color.fromRGBO(0, 0, 0, opacity),
+      Offset.zero & size,
+      Paint()..color = Color.fromRGBO(0, 0, 0, w.opacity),
     );
+    for (var r = 0; r < rows; r++) {
+      for (var col = 0; col < cols; col++) {
+        final h = _hash(r * 31 + col, w.seed);
+        if (h % 100 < 22) continue;
+        final rnd = math.Random(h);
+        final o = Offset(
+          (col + 0.2 + rnd.nextDouble() * 0.6) * cell,
+          (r + 0.2 + rnd.nextDouble() * 0.6) * cell,
+        );
+        if (w.clearMiddle > 0 && o.dy > clearTop && o.dy < clearBottom) {
+          continue;
+        }
+        final isBig = big.isNotEmpty && rnd.nextDouble() < 0.3;
+        final list = isBig ? big : small;
+        final prop = list[rnd.nextInt(list.length)];
+        canvas.save();
+        canvas.translate(o.dx, o.dy);
+        canvas.rotate((rnd.nextDouble() - 0.5) * 0.5);
+        paintProp(
+          canvas,
+          prop,
+          Offset.zero,
+          k:
+              k *
+              (isBig
+                  ? 0.75 + rnd.nextDouble() * 0.2
+                  : 0.5 + rnd.nextDouble() * 0.15),
+          seed: h,
+        );
+        canvas.restore();
+      }
+    }
+    canvas.restore();
   }
-  switch (prop) {
-    case Prop.tube:
-      _tube(canvas, c, k, colors, tilt: seed.isEven ? -0.2 : 0.2);
-    case Prop.stack:
-      final r = 10 * k;
-      _ball(canvas, c + Offset(-r, r * 0.9), r, colors[0]);
-      _ball(canvas, c + Offset(r, r * 0.9), r, colors[1]);
-      _ball(canvas, c + Offset(0, -r * 0.85), r, colors[2]);
-    case Prop.sparkles:
-      _sparkle(canvas, c + Offset(-10 * k, 6 * k), 11 * k, Toy.yellow);
-      _sparkle(canvas, c + Offset(13 * k, -10 * k), 7 * k, Toy.pink);
-      _sparkle(canvas, c + Offset(14 * k, 14 * k), 5 * k, Toy.mint);
-    case Prop.pennant:
-      _pennant(canvas, c, k, _ballColor(colors[0]));
-    case Prop.gift:
-      _gift(canvas, c, k, _ballColor(colors[1]));
-    case Prop.spill:
-      _spill(canvas, c, k, colors);
-    case Prop.cloud:
-      _cloud(canvas, c, k);
-  }
-  if (opacity < 1) canvas.restore();
+
+  @override
+  bool shouldRepaint(_ScatterPainter old) =>
+      old.w.scenery != w.scenery ||
+      old.w.seed != w.seed ||
+      old.w.opacity != w.opacity ||
+      old.w.clearMiddle != w.clearMiddle ||
+      old.w.noBalls != w.noBalls;
 }
 
-Paint _stroke(double k, [double w = 2.5]) => Paint()
-  ..color = Toy.ink
-  ..style = PaintingStyle.stroke
-  ..strokeWidth = w * k
-  ..strokeJoin = StrokeJoin.round
-  ..strokeCap = StrokeCap.round;
+// ---- small scenes -----------------------------------------------------------
 
-/// A filled shape with an ink outline and a hard ink shadow under it.
-void _toy(Canvas canvas, Path path, Color fill, double k, {double drop = 3}) {
-  canvas.drawPath(path.shift(Offset(0, drop * k)), Paint()..color = Toy.ink);
-  canvas.drawPath(path, Paint()..color = fill);
-  canvas.drawPath(path, _stroke(k));
-}
-
-void _ball(Canvas canvas, Offset c, double r, int id) {
-  final style = kBallPalette[id];
-  drawToyBall(
-    canvas,
-    Rect.fromCircle(center: c, radius: r),
-    color: _ballColor(id),
-    glyph: style.glyph,
-    glyphInk: Color(0xFF000000 | style.glyphInk),
-    drop: true,
-  );
-}
-
-void _tube(
-  Canvas canvas,
-  Offset c,
-  double k,
-  List<int> colors, {
-  required double tilt,
-}) {
-  canvas.save();
-  canvas.translate(c.dx, c.dy);
-  canvas.rotate(tilt);
-  final rect = Rect.fromCenter(
-    center: Offset.zero,
-    width: 22 * k,
-    height: 54 * k,
-  );
-  final body = Path()
-    ..addRRect(
-      RRect.fromRectAndCorners(
-        rect,
-        topLeft: Radius.circular(6 * k),
-        topRight: Radius.circular(6 * k),
-        bottomLeft: Radius.circular(11 * k),
-        bottomRight: Radius.circular(11 * k),
-      ),
-    );
-  _toy(canvas, body, Toy.tubeFill, k);
-  final r = 8 * k;
-  for (var i = 0; i < 3; i++) {
-    _ball(
-      canvas,
-      Offset(0, rect.bottom - r - 3 * k - i * (2 * r + 1 * k)),
-      r,
-      colors[i],
-    );
-  }
-  canvas.restore();
-}
-
-void _sparkle(Canvas canvas, Offset c, double r, Color color) {
-  // A four-pointed toy sparkle: pinched diamond.
-  final p = Path()
-    ..moveTo(c.dx, c.dy - r)
-    ..quadraticBezierTo(c.dx + r * 0.18, c.dy - r * 0.18, c.dx + r, c.dy)
-    ..quadraticBezierTo(c.dx + r * 0.18, c.dy + r * 0.18, c.dx, c.dy + r)
-    ..quadraticBezierTo(c.dx - r * 0.18, c.dy + r * 0.18, c.dx - r, c.dy)
-    ..quadraticBezierTo(c.dx - r * 0.18, c.dy - r * 0.18, c.dx, c.dy - r)
-    ..close();
-  canvas.drawPath(p, Paint()..color = color);
-  canvas.drawPath(p, _stroke(r / 11, 2.2));
-}
-
-void _pennant(Canvas canvas, Offset c, double k, Color color) {
-  final base = c + Offset(-6 * k, 24 * k);
-  // Mound the pole stands in.
-  final mound = Path()
-    ..addOval(Rect.fromCenter(center: base, width: 26 * k, height: 9 * k));
-  _toy(canvas, mound, Toy.track, k, drop: 2);
-  canvas.drawLine(base, base - Offset(0, 48 * k), _stroke(k, 3));
-  final top = base - Offset(0, 46 * k);
-  final flag = Path()
-    ..moveTo(top.dx + 1.5 * k, top.dy)
-    ..lineTo(top.dx + 28 * k, top.dy + 8 * k)
-    ..lineTo(top.dx + 1.5 * k, top.dy + 17 * k)
-    ..close();
-  _toy(canvas, flag, color, k, drop: 2);
-  canvas.drawCircle(top - Offset(0, 2 * k), 3 * k, Paint()..color = Toy.yellow);
-  canvas.drawCircle(top - Offset(0, 2 * k), 3 * k, _stroke(k, 2));
-}
-
-void _gift(Canvas canvas, Offset c, double k, Color color) {
-  final box = Rect.fromCenter(
-    center: c + Offset(0, 6 * k),
-    width: 34 * k,
-    height: 28 * k,
-  );
-  _toy(
-    canvas,
-    Path()..addRRect(RRect.fromRectAndRadius(box, Radius.circular(5 * k))),
-    color,
-    k,
-  );
-  final lid = Rect.fromCenter(
-    center: Offset(c.dx, box.top - 2 * k),
-    width: 40 * k,
-    height: 10 * k,
-  );
-  _toy(
-    canvas,
-    Path()..addRRect(RRect.fromRectAndRadius(lid, Radius.circular(4 * k))),
-    color,
-    k,
-    drop: 0,
-  );
-  final ribbon = Paint()..color = Toy.yellow;
-  canvas.drawRect(
-    Rect.fromLTRB(c.dx - 3.5 * k, lid.top, c.dx + 3.5 * k, box.bottom),
-    ribbon,
-  );
-  canvas.drawLine(
-    Offset(c.dx - 3.5 * k, lid.top),
-    Offset(c.dx - 3.5 * k, box.bottom),
-    _stroke(k, 1.6),
-  );
-  canvas.drawLine(
-    Offset(c.dx + 3.5 * k, lid.top),
-    Offset(c.dx + 3.5 * k, box.bottom),
-    _stroke(k, 1.6),
-  );
-  // The bow.
-  for (final s in const [-1.0, 1.0]) {
-    final loop = Path()
-      ..addOval(
-        Rect.fromCenter(
-          center: Offset(c.dx + s * 7 * k, lid.top - 5 * k),
-          width: 13 * k,
-          height: 9 * k,
-        ),
-      );
-    canvas.drawPath(loop, ribbon);
-    canvas.drawPath(loop, _stroke(k, 2));
-  }
-}
-
-void _spill(Canvas canvas, Offset c, double k, List<int> colors) {
-  // A tube on its side, its balls rolled out across the ground.
-  _tube(
-    canvas,
-    c + Offset(-18 * k, 0),
-    k * 0.9,
-    colors,
-    tilt: math.pi / 2 - 0.08,
-  );
-  final r = 7.5 * k;
-  _ball(canvas, c + Offset(20 * k, 8 * k), r, colors[0]);
-  _ball(canvas, c + Offset(36 * k, 11 * k), r * 0.9, colors[2]);
-}
-
-void _cloud(Canvas canvas, Offset c, double k) {
-  final p = Path()
-    ..addOval(
-      Rect.fromCircle(center: c + Offset(-14 * k, 4 * k), radius: 10 * k),
-    )
-    ..addOval(Rect.fromCircle(center: c + Offset(0, -4 * k), radius: 14 * k))
-    ..addOval(
-      Rect.fromCircle(center: c + Offset(15 * k, 4 * k), radius: 11 * k),
-    )
-    ..addRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTRB(c.dx - 22 * k, c.dy, c.dx + 24 * k, c.dy + 14 * k),
-        Radius.circular(7 * k),
-      ),
-    );
-  final merged = Path.combine(PathOperation.union, p, Path());
-  _toy(canvas, merged, Toy.card, k, drop: 2.5);
-}
-
-/// A small illustrated scene for an empty or failed screen: a spilled tube,
-/// a sparkle and a cloud, so the screen says "nothing here yet" in the
+/// A small illustrated scene for an empty or failed state: a few props in a
+/// row, the middle one biggest, so the screen says "nothing here yet" in the
 /// game's own words instead of a lone sentence on blank ground.
 class PropScene extends StatelessWidget {
   final double height;
@@ -298,13 +294,12 @@ class _ScenePainter extends CustomPainter {
     final n = props.length;
     for (var i = 0; i < n; i++) {
       final x = size.width * (i + 0.5) / n;
-      // Outer props sit higher, the middle one on the ground.
       final lift = (i == 0 || i == n - 1) && n > 2 ? -size.height * 0.14 : 0.0;
       paintProp(
         canvas,
         props[i],
         Offset(x, size.height * 0.55 + lift),
-        scale: scale * (i == n ~/ 2 ? 1.15 : 0.9),
+        k: scale * (i == n ~/ 2 ? 1.15 : 0.9),
         seed: seed + i,
       );
     }
@@ -315,5 +310,244 @@ class _ScenePainter extends CustomPainter {
       old.seed != seed || old.props != props;
 }
 
-/// [starPath] is re-exported for props that want the toy star.
-Path propStar(Offset c, double r) => starPath(c, r);
+// ---- the Journey ------------------------------------------------------------
+
+/// One world on the Journey path: where it runs and what place it is.
+class SceneryWorld {
+  final int firstLevel;
+  final int lastLevel;
+  final Scenery scenery;
+
+  const SceneryWorld(this.firstLevel, this.lastLevel, this.scenery);
+}
+
+/// The scenery under the Journey path.
+///
+/// Each world gets its place's tint, with a wavy edge where one world gives
+/// way to the next, and its props on both sides of the path: a centrepiece
+/// beside most levels, and smaller things in whatever room is left. A prop
+/// never comes near a tile or the trail between tiles, never sits where a
+/// world's caption goes, and everything past the player's furthest level is
+/// faded, like the path itself.
+///
+/// The canvas is the whole campaign, so this paints once (into a picture the
+/// engine culls to the viewport) and repaints only when the levels, the
+/// width or the player's furthest level change.
+class JourneySceneryPainter extends CustomPainter {
+  final int count;
+  final List<SceneryWorld> worlds;
+  final int reached;
+  final Offset Function(int id, double width) position;
+  final double step;
+  final double tile;
+
+  JourneySceneryPainter({
+    required this.count,
+    required this.worlds,
+    required this.reached,
+    required this.position,
+    required this.step,
+    required this.tile,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (count == 0 || size.isEmpty) return;
+    Offset at(int id) => position(id.clamp(1, count), size.width);
+    final k = (size.width / 411).clamp(0.85, 1.35);
+
+    // Washes, bottom world first.
+    for (var i = 0; i < worlds.length; i++) {
+      final w = worlds[i];
+      if (w.scenery.wash.a == 0) continue;
+      final bottom = i == 0 ? size.height : at(w.firstLevel).dy + step / 2;
+      final top = i == worlds.length - 1 ? 0.0 : at(w.lastLevel).dy - step / 2;
+      final path = Path()
+        ..moveTo(0, bottom)
+        ..lineTo(0, top);
+      final waves = (size.width / 46).ceil();
+      for (var j = 0; j < waves; j++) {
+        final x0 = j * size.width / waves;
+        final x1 = (j + 1) * size.width / waves;
+        path.quadraticBezierTo((x0 + x1) / 2, top - 12, x1, top);
+      }
+      path
+        ..lineTo(size.width, bottom)
+        ..close();
+      canvas.drawPath(path, Paint()..color = w.scenery.wash);
+      _texture(canvas, size, w.scenery, top, bottom);
+    }
+
+    // Props.
+    final placed = <(Offset, double)>[];
+    bool clear(Offset o, double r, int id) {
+      if (o.dx - r < 4 || o.dx + r > size.width - 4) return false;
+      for (var j = id - 2; j <= id + 2; j++) {
+        if (j < 1 || j > count) continue;
+        final a = at(j);
+        if ((o - a).distance < r + tile * 0.75 + 8) return false;
+        if (j < count) {
+          final b = at(j + 1);
+          if (_segmentDistance(o, a, b) < r + 12) return false;
+        }
+      }
+      for (final (p, pr) in placed) {
+        if ((o - p).distance < r + pr + 4) return false;
+      }
+      return true;
+    }
+
+    final starts = {for (final w in worlds) w.firstLevel};
+    for (final w in worlds) {
+      final big = w.scenery.big;
+      final small = w.scenery.small;
+      for (var id = w.firstLevel; id <= w.lastLevel && id <= count; id++) {
+        final c = at(id);
+        final rnd = math.Random(_hash(id, 7));
+        // Beside a world's first level the opposite side holds its caption.
+        final captionSide = starts.contains(id) || starts.contains(id - 1)
+            ? (c.dx > size.width / 2 ? -1 : 1)
+            : 0;
+        var tries = 0;
+        var got = 0;
+        final want = 2 + rnd.nextInt(2);
+        while (got < want && tries < 14) {
+          tries++;
+          final isBig = got == 0 && rnd.nextDouble() < 0.8;
+          final s = isBig
+              ? 0.8 + rnd.nextDouble() * 0.25
+              : 0.45 + rnd.nextDouble() * 0.2;
+          final r = 27 * s * k;
+          final o = Offset(
+            r + rnd.nextDouble() * (size.width - 2 * r),
+            c.dy + (rnd.nextDouble() - 0.5) * step,
+          );
+          if (captionSide != 0 &&
+              (captionSide < 0
+                  ? o.dx < size.width / 2
+                  : o.dx > size.width / 2)) {
+            continue;
+          }
+          if (!clear(o, r, id)) continue;
+          placed.add((o, r));
+          final list = isBig ? big : small;
+          paintProp(
+            canvas,
+            list[rnd.nextInt(list.length)],
+            o,
+            k: s * k,
+            seed: _hash(id, got),
+          );
+          got++;
+        }
+        if (placed.length > 24) placed.removeRange(0, placed.length - 24);
+      }
+    }
+
+    // The path ahead is unwritten: fade everything past the furthest level.
+    if (reached < count) {
+      final edge = at(reached + 1).dy + step / 2;
+      final blend = step * 1.5;
+      canvas.drawRect(
+        Rect.fromLTRB(0, 0, size.width, edge - blend),
+        Paint()..color = Toy.cream.withValues(alpha: 0.32),
+      );
+      canvas.drawRect(
+        Rect.fromLTRB(0, edge - blend, size.width, edge),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Toy.cream.withValues(alpha: 0.32),
+              Toy.cream.withValues(alpha: 0),
+            ],
+          ).createShader(Rect.fromLTRB(0, edge - blend, size.width, edge)),
+      );
+    }
+  }
+
+  /// The ground's own grain: waves through the sea, twinkles through
+  /// space, confetti over the carnival. Faint, and under every prop.
+  void _texture(
+    Canvas canvas,
+    Size size,
+    Scenery scenery,
+    double top,
+    double bottom,
+  ) {
+    final rnd = math.Random(scenery.index * 101);
+    switch (scenery) {
+      case Scenery.sea:
+        final wave = Paint()
+          ..color = const Color(0x553D8BFF)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.2
+          ..strokeCap = StrokeCap.round;
+        for (var y = top + 40; y < bottom; y += 58) {
+          final x0 = rnd.nextDouble() * size.width;
+          final p = Path()..moveTo(x0, y);
+          for (var i = 0; i < 3; i++) {
+            p.quadraticBezierTo(x0 + i * 16 + 8, y - 6, x0 + (i + 1) * 16, y);
+          }
+          canvas.drawPath(p, wave);
+        }
+      case Scenery.space:
+        final twinkle = Paint()..color = const Color(0x664B50C8);
+        for (var y = top + 10; y < bottom; y += 22) {
+          canvas.drawCircle(
+            Offset(rnd.nextDouble() * size.width, y + rnd.nextDouble() * 14),
+            1.2 + rnd.nextDouble() * 1.4,
+            twinkle,
+          );
+        }
+      case Scenery.carnival || Scenery.candy:
+        const colors = [Toy.tomato, Toy.yellow, Toy.blue, Toy.mint, Toy.lilac];
+        for (var y = top + 14; y < bottom; y += 26) {
+          canvas.save();
+          canvas.translate(
+            rnd.nextDouble() * size.width,
+            y + rnd.nextDouble() * 12,
+          );
+          canvas.rotate(rnd.nextDouble() * math.pi);
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              const Rect.fromLTWH(-4, -1.6, 8, 3.2),
+              const Radius.circular(1.6),
+            ),
+            Paint()
+              ..color = colors[rnd.nextInt(colors.length)].withValues(
+                alpha: 0.45,
+              ),
+          );
+          canvas.restore();
+        }
+      case Scenery.meadow:
+        final speck = Paint()..color = const Color(0x554CC06B);
+        for (var y = top + 12; y < bottom; y += 24) {
+          final o = Offset(rnd.nextDouble() * size.width, y);
+          canvas.drawLine(o, o + const Offset(-2, -6), speck..strokeWidth = 2);
+          canvas.drawLine(o, o + const Offset(2, -7), speck);
+        }
+      default:
+        break;
+    }
+  }
+
+  static double _segmentDistance(Offset p, Offset a, Offset b) {
+    final ab = b - a;
+    final len2 = ab.dx * ab.dx + ab.dy * ab.dy;
+    if (len2 == 0) return (p - a).distance;
+    final t = (((p - a).dx * ab.dx + (p - a).dy * ab.dy) / len2).clamp(
+      0.0,
+      1.0,
+    );
+    return (p - (a + ab * t)).distance;
+  }
+
+  @override
+  bool shouldRepaint(JourneySceneryPainter old) =>
+      old.count != count ||
+      old.reached != reached ||
+      old.worlds.length != worlds.length;
+}
