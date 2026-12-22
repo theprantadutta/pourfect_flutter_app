@@ -1,0 +1,72 @@
+<en-US>
+• Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes.
+• Welcome gifts on your first days back: free hints and an extra tube.
+• Finish a world and celebrate it with your stars.
+• Every Journey world is now its own place: a meadow, a carnival, the sea, outer space and more.
+</en-US>
+<pt-BR>
+• O inverno chegou! Passe um nível antes de 1º de fevereiro e fique com o visual Bola de neve e os tubos Nevado.
+• Presentes de boas-vindas nos primeiros dias: dicas grátis e um tubo extra.
+• Termine um mundo e comemore com suas estrelas.
+• Cada mundo da Jornada agora é um lugar: um campo, um parque de diversões, o mar, o espaço e mais.
+</pt-BR>
+<es-419>
+• ¡Llegó el invierno! Supera un nivel antes del 1 de febrero y quédate con la apariencia Bola de nieve y los tubos Nevado.
+• Regalos de bienvenida en tus primeros días: pistas gratis y un tubo extra.
+• Termina un mundo y celébralo con tus estrellas.
+• Cada mundo del Viaje ahora es un lugar: un prado, una feria, el mar, el espacio y más.
+</es-419>
+<ru-RU>
+• Зима пришла! Пройдите уровень до 1 февраля, и скин «Снежок» и колбы «Снежная шапка» останутся с вами.
+• Подарки в первые дни: бесплатные подсказки и дополнительная колба.
+• Пройдите мир и отпразднуйте это своими звёздами.
+• Каждый мир на карте теперь особое место: луг, ярмарка, море, космос и не только.
+</ru-RU>
+<tr-TR>
+• Kış geldi! 1 Şubat'tan önce bir bölüm geç, Kartopu görünümü ve Kar Başlığı tüpleri senin olsun.
+• İlk günlerine hoş geldin hediyeleri: ücretsiz ipuçları ve ekstra bir tüp.
+• Bir dünyayı bitir ve yıldızlarınla kutla.
+• Yolculuktaki her dünya artık ayrı bir yer: çayır, lunapark, deniz, uzay ve daha fazlası.
+</tr-TR>
+<id>
+• Musim dingin tiba! Selesaikan satu level sebelum 1 Februari untuk menyimpan skin Bola Salju dan tabung Tudung Salju.
+• Hadiah sambutan di hari-hari pertamamu: petunjuk gratis dan tabung tambahan.
+• Tamatkan satu dunia dan rayakan dengan bintangmu.
+• Setiap dunia di Perjalanan kini punya tempatnya sendiri: padang rumput, karnaval, laut, luar angkasa, dan lainnya.
+</id>
+<de-DE>
+• Der Winter ist da! Schaff ein Level vor dem 1. Februar und behalte den Skin Schneeball und die Röhrchen Schneehaube.
+• Willkommensgeschenke in deinen ersten Tagen: Gratis-Tipps und ein Extra-Röhrchen.
+• Schließ eine Welt ab und feiere sie mit deinen Sternen.
+• Jede Welt der Reise ist jetzt ein eigener Ort: eine Wiese, ein Jahrmarkt, das Meer, der Weltraum und mehr.
+</de-DE>
+<ja-JP>
+• 冬がやってきた！2月1日までに1ステージクリアで、スキン「スノーボール」とチューブ「スノーキャップ」がずっと使えます。
+• 最初の数日はウェルカムギフト：無料ヒントと追加チューブ。
+• ワールドをクリアしたら、集めた星でお祝い。
+• ジャーニーの各ワールドが、草原、カーニバル、海、宇宙などの景色に。
+</ja-JP>
+<ko-KR>
+• 겨울이 왔어요! 2월 1일 전에 레벨을 하나 깨면 눈덩이 스킨과 눈모자 튜브를 계속 쓸 수 있어요.
+• 처음 며칠 동안 환영 선물: 무료 힌트와 추가 튜브.
+• 월드를 끝내면 모은 별로 축하해요.
+• 여정의 모든 월드가 이제 초원, 축제, 바다, 우주 같은 각자의 장소가 됐어요.
+</ko-KR>
+<zh-CN>
+• 冬天来啦！2月1日前通过任意一关，就能永久保留「雪球」皮肤和「雪顶」试管。
+• 前几天的欢迎礼物：免费提示和额外试管。
+• 通关一个世界，用你的星星庆祝一下。
+• 旅程中的每个世界都有了自己的风景：草地、游乐园、大海、太空等等。
+</zh-CN>
+<zh-TW>
+• 冬天來啦！2月1日前通過任意一關，就能永久保留「雪球」外觀和「雪頂」試管。
+• 前幾天的歡迎禮物：免費提示和額外試管。
+• 破關一個世界，用你的星星慶祝一下。
+• 旅程中的每個世界都有了自己的風景：草地、遊樂園、大海、太空等等。
+</zh-TW>
+<zh-HK>
+• 冬天來啦！2月1日前通過任意一關，就能永久保留「雪球」外觀和「雪頂」試管。
+• 前幾天的歡迎禮物：免費提示和額外試管。
+• 破關一個世界，用你的星星慶祝一下。
+• 旅程中的每個世界都有了自己的風景：草地、遊樂園、大海、太空等等。
+</zh-HK>

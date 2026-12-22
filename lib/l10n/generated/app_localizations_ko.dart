@@ -490,6 +490,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '아직 기록된 시간이 없어요. 시계가 생기기 전에 클리어한 레벨은 시간이 없어요. 한 번 다시 플레이하면 기록이 시작돼요.';
 
   @override
+  String statsClockStarts(int level) {
+    return '아직 기록이 없어요. 시계는 레벨 $level부터 시작되고, 기록은 여기에 표시돼요.';
+  }
+
+  @override
   String get statsFastest => '최단';
 
   @override
@@ -1491,6 +1496,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get hubWinterTip =>
       '겨울이 왔어요! 2월 1일 전에 레벨을 하나 깨면 눈덩이 스킨과 눈모자 튜브를 계속 쓸 수 있어요. 컬렉션에서 찾아보세요.';
+
+  @override
+  String get hubWinterTipOwned =>
+      '겨울이 왔어요! 눈덩이 스킨과 눈모자 튜브는 이제 당신 거예요. 컬렉션에서 써 보세요.';
 
   @override
   String get giftTitle => '다시 오셨네요!';

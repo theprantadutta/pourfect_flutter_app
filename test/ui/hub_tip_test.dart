@@ -76,6 +76,9 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
+    // The bubble waits for the hub to settle first.
+    await tester.pump(kHubTipSettle);
+    await tester.pump(const Duration(milliseconds: 300));
     return c;
   }
 
@@ -84,7 +87,9 @@ void main() {
     if (found.evaluate().isEmpty) return 0;
     return tester
         .widget<AnimatedOpacity>(
-          find.ancestor(of: found, matching: find.byType(AnimatedOpacity)).first,
+          find
+              .ancestor(of: found, matching: find.byType(AnimatedOpacity))
+              .first,
         )
         .opacity;
   }

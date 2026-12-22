@@ -527,6 +527,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Времени пока нет. У уровней, пройденных до появления часов, время не записано — перепройди любой, и отсчёт начнётся.';
 
   @override
+  String statsClockStarts(int level) {
+    return 'Времени пока нет. Часы включаются с уровня $level, и твоё время появится здесь.';
+  }
+
+  @override
   String get statsFastest => 'Быстрее всего';
 
   @override
@@ -1600,6 +1605,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get hubWinterTip =>
       'Зима пришла! Пройди любой уровень до 1 февраля, и скин «Снежок» и колбы «Снежная шапка» останутся с тобой навсегда. Ищи их в Коллекции.';
+
+  @override
+  String get hubWinterTipOwned =>
+      'Зима пришла! Скин «Снежок» и колбы «Снежная шапка» теперь твои. Примерь их в Коллекции.';
 
   @override
   String get giftTitle => 'С возвращением!';

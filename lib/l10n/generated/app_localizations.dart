@@ -898,6 +898,12 @@ abstract class AppLocalizations {
   /// **'No times on record yet. Levels you cleared before the clock arrived have no time — replay one and it starts counting.'**
   String get statsNoTimes;
 
+  /// AGAINST THE CLOCK card for a new player whose cleared levels are all untimed (the first levels have no clock).
+  ///
+  /// In en, this message translates to:
+  /// **'No times yet. The clock starts at level {level}, and your times will show up here.'**
+  String statsClockStarts(int level);
+
   /// Row label: the fastest clear. Short.
   ///
   /// In en, this message translates to:
@@ -2348,6 +2354,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes for good. Find them in Collection.'**
   String get hubWinterTip;
+
+  /// The winter tip for a player who already owns the season's items. Same names as hubWinterTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter is here! The Snowball skin and Snowcap tubes are yours to keep. Try them on in Collection.'**
+  String get hubWinterTipOwned;
 
   /// Title of the welcome-gift dialog shown on the hub when a new player comes back on day 2, 3 or 7. Short.
   ///

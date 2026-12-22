@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "最佳成績總步數",
   "statsAgainstClock": "挑戰時間",
   "statsNoTimes": "還沒有時間紀錄。計時功能推出前過關的關卡沒有時間——重玩一次就會開始計時。",
+  "statsClockStarts": "還沒有時間紀錄。從第{level}關開始計時，時間會顯示在這裡。",
   "statsFastest": "最快",
   "statsLongest": "最久",
   "statsAvgPace": "平均節奏",

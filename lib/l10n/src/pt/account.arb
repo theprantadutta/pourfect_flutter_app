@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "jogadas nas melhores soluções",
   "statsAgainstClock": "CONTRA O RELÓGIO",
   "statsNoTimes": "Nenhum tempo registrado ainda. Níveis concluídos antes de o relógio existir não têm tempo: jogue um de novo e ele começa a contar.",
+  "statsClockStarts": "Nenhum tempo ainda. O relógio começa no nível {level}, e seus tempos aparecem aqui.",
   "statsFastest": "Mais rápido",
   "statsLongest": "Mais longo",
   "statsAvgPace": "Ritmo médio",

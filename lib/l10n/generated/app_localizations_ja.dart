@@ -489,6 +489,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'まだタイムの記録がありません。時計の導入前にクリアしたレベルにはタイムがありません。もう一度プレイすると計測が始まります。';
 
   @override
+  String statsClockStarts(int level) {
+    return 'まだタイムはありません。時計はレベル$levelから始まり、ここにタイムが表示されます。';
+  }
+
+  @override
   String get statsFastest => '最速';
 
   @override
@@ -1488,6 +1493,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get hubWinterTip =>
       '冬がやってきた！2月1日までにどれか1ステージをクリアすると、スキン「スノーボール」とチューブ「スノーキャップ」がずっと使えます。コレクションで確認してね。';
+
+  @override
+  String get hubWinterTipOwned =>
+      '冬がやってきた！スキン「スノーボール」とチューブ「スノーキャップ」はもうあなたのもの。コレクションで使ってみてね。';
 
   @override
   String get giftTitle => 'おかえりなさい！';

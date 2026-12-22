@@ -333,6 +333,8 @@
   "@statsAgainstClock": {"description": "Card label for the time-against-par figures. Capitals."},
   "statsNoTimes": "No times on record yet. Levels you cleared before the clock arrived have no time — replay one and it starts counting.",
   "@statsNoTimes": {"description": "Shown in the AGAINST THE CLOCK card when no level has a recorded time."},
+  "statsClockStarts": "No times yet. The clock starts at level {level}, and your times will show up here.",
+  "@statsClockStarts": {"description": "AGAINST THE CLOCK card for a new player whose cleared levels are all untimed (the first levels have no clock).", "placeholders": {"level": {"type": "int"}}},
   "statsFastest": "Fastest",
   "@statsFastest": {"description": "Row label: the fastest clear. Short."},
   "statsLongest": "Longest",

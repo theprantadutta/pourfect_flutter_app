@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "langkah di solusi terbaik",
   "statsAgainstClock": "MELAWAN WAKTU",
   "statsNoTimes": "Belum ada catatan waktu. Level yang kamu selesaikan sebelum ada jam tidak punya waktu — mainkan ulang satu dan waktunya mulai dihitung.",
+  "statsClockStarts": "Belum ada catatan waktu. Jam mulai berjalan di level {level}, dan waktumu akan muncul di sini.",
   "statsFastest": "Tercepat",
   "statsLongest": "Terlama",
   "statsAvgPace": "Rata-rata",

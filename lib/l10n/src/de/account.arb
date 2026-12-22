@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "Züge in Bestlösungen",
   "statsAgainstClock": "GEGEN DIE UHR",
   "statsNoTimes": "Noch keine Zeiten erfasst. Level, die du vor Einführung der Uhr gelöst hast, haben keine Zeit – spiel eins nochmal, dann zählt sie mit.",
+  "statsClockStarts": "Noch keine Zeiten. Die Uhr läuft ab Level {level}, dann erscheinen deine Zeiten hier.",
   "statsFastest": "Schnellste",
   "statsLongest": "Längste",
   "statsAvgPace": "Ø Tempo",

@@ -1049,6 +1049,8 @@
   },
   "hubWinterTip": "Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes for good. Find them in Collection.",
   "@hubWinterTip": {"description": "One-time tip bubble on the hub during the winter season. 'Snowball' and 'Snowcap' are the names of a ball skin and a tube theme (use the same words as settingsSkinSnowball / settingsTubeSnowcap). 'Collection' is the skins screen."},
+  "hubWinterTipOwned": "Winter is here! The Snowball skin and Snowcap tubes are yours to keep. Try them on in Collection.",
+  "@hubWinterTipOwned": {"description": "The winter tip for a player who already owns the season's items. Same names as hubWinterTip."},
   "giftTitle": "Welcome back!",
   "@giftTitle": {"description": "Title of the welcome-gift dialog shown on the hub when a new player comes back on day 2, 3 or 7. Short."},
   "giftBodyHint": "Here's a free hint, for the next board that has you stuck.",

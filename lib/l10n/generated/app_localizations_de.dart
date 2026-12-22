@@ -518,6 +518,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Noch keine Zeiten erfasst. Level, die du vor Einführung der Uhr gelöst hast, haben keine Zeit – spiel eins nochmal, dann zählt sie mit.';
 
   @override
+  String statsClockStarts(int level) {
+    return 'Noch keine Zeiten. Die Uhr läuft ab Level $level, dann erscheinen deine Zeiten hier.';
+  }
+
+  @override
   String get statsFastest => 'Schnellste';
 
   @override
@@ -1563,6 +1568,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get hubWinterTip =>
       'Der Winter ist da! Schaff ein Level vor dem 1. Februar und behalte den Skin Schneeball und die Röhrchen Schneehaube für immer. Du findest sie in der Sammlung.';
+
+  @override
+  String get hubWinterTipOwned =>
+      'Der Winter ist da! Der Skin Schneeball und die Röhrchen Schneehaube gehören dir. Probier sie in der Sammlung aus.';
 
   @override
   String get giftTitle => 'Willkommen zurück!';

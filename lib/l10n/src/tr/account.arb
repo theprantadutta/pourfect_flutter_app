@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "en iyi çözümlerdeki hamle",
   "statsAgainstClock": "ZAMANA KARŞI",
   "statsNoTimes": "Henüz kayıtlı süre yok. Saat gelmeden önce bitirdiğin seviyelerin süresi yok — birini yeniden oyna, sayım başlasın.",
+  "statsClockStarts": "Henüz süre yok. Saat {level}. seviyede başlıyor, sürelerin burada görünecek.",
   "statsFastest": "En hızlı",
   "statsLongest": "En uzun",
   "statsAvgPace": "Ort. tempo",

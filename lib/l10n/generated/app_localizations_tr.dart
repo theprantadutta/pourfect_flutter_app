@@ -507,6 +507,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Henüz kayıtlı süre yok. Saat gelmeden önce bitirdiğin seviyelerin süresi yok — birini yeniden oyna, sayım başlasın.';
 
   @override
+  String statsClockStarts(int level) {
+    return 'Henüz süre yok. Saat $level. seviyede başlıyor, sürelerin burada görünecek.';
+  }
+
+  @override
   String get statsFastest => 'En hızlı';
 
   @override
@@ -1522,6 +1527,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get hubWinterTip =>
       'Kış geldi! 1 Şubat\'tan önce bir bölüm geç, Kartopu görünümü ve Kar Başlığı tüpleri sonsuza dek senin olsun. Koleksiyon\'da bulabilirsin.';
+
+  @override
+  String get hubWinterTipOwned =>
+      'Kış geldi! Kartopu görünümü ve Kar Başlığı tüpleri artık senin. Koleksiyon\'da dene.';
 
   @override
   String get giftTitle => 'Tekrar hoş geldin!';

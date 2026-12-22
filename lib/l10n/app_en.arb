@@ -661,6 +661,15 @@
   "@statsNoTimes": {
     "description": "Shown in the AGAINST THE CLOCK card when no level has a recorded time."
   },
+  "statsClockStarts": "No times yet. The clock starts at level {level}, and your times will show up here.",
+  "@statsClockStarts": {
+    "description": "AGAINST THE CLOCK card for a new player whose cleared levels are all untimed (the first levels have no clock).",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "statsFastest": "Fastest",
   "@statsFastest": {
     "description": "Row label: the fastest clear. Short."
@@ -2171,6 +2180,10 @@
   "hubWinterTip": "Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes for good. Find them in Collection.",
   "@hubWinterTip": {
     "description": "One-time tip bubble on the hub during the winter season. 'Snowball' and 'Snowcap' are the names of a ball skin and a tube theme (use the same words as settingsSkinSnowball / settingsTubeSnowcap). 'Collection' is the skins screen."
+  },
+  "hubWinterTipOwned": "Winter is here! The Snowball skin and Snowcap tubes are yours to keep. Try them on in Collection.",
+  "@hubWinterTipOwned": {
+    "description": "The winter tip for a player who already owns the season's items. Same names as hubWinterTip."
   },
   "giftTitle": "Welcome back!",
   "@giftTitle": {

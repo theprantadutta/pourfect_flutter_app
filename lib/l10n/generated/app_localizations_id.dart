@@ -505,6 +505,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Belum ada catatan waktu. Level yang kamu selesaikan sebelum ada jam tidak punya waktu — mainkan ulang satu dan waktunya mulai dihitung.';
 
   @override
+  String statsClockStarts(int level) {
+    return 'Belum ada catatan waktu. Jam mulai berjalan di level $level, dan waktumu akan muncul di sini.';
+  }
+
+  @override
   String get statsFastest => 'Tercepat';
 
   @override
@@ -1525,6 +1530,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get hubWinterTip =>
       'Musim dingin tiba! Selesaikan satu level sebelum 1 Februari untuk menyimpan skin Bola Salju dan tabung Tudung Salju selamanya. Ada di Koleksi.';
+
+  @override
+  String get hubWinterTipOwned =>
+      'Musim dingin tiba! Skin Bola Salju dan tabung Tudung Salju sudah jadi milikmu. Coba di Koleksi.';
 
   @override
   String get giftTitle => 'Selamat datang kembali!';

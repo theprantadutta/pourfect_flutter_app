@@ -23,6 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../engine/level_set.dart';
 import '../../l10n/l10n.dart';
+import '../../state/onboarding.dart' show kClockFromLevel;
 import '../../state/level_repository.dart';
 import '../../state/play_history.dart';
 import '../../state/progress_repository.dart';
@@ -481,7 +482,11 @@ class _AgainstTheClock extends StatelessWidget {
             label,
             const SizedBox(height: 8),
             Text(
-              l.statsNoTimes,
+              // A new player has only cleared the untimed first levels, so
+              // "before the clock arrived" would be wrong: say when it starts.
+              progress.keys.every((id) => id < kClockFromLevel)
+                  ? l.statsClockStarts(kClockFromLevel)
+                  : l.statsNoTimes,
               style: Toy.ui(
                 13,
                 weight: FontWeight.w500,

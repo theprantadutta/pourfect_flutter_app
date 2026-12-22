@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "ベスト記録の合計手数",
   "statsAgainstClock": "タイム記録",
   "statsNoTimes": "まだタイムの記録がありません。時計の導入前にクリアしたレベルにはタイムがありません。もう一度プレイすると計測が始まります。",
+  "statsClockStarts": "まだタイムはありません。時計はレベル{level}から始まり、ここにタイムが表示されます。",
   "statsFastest": "最速",
   "statsLongest": "最長",
   "statsAvgPace": "平均ペース",

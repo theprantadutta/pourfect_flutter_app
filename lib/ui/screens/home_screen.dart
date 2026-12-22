@@ -30,6 +30,7 @@ import '../../state/event_controller.dart';
 import '../../state/zen.dart';
 import '../../state/monetization_controller.dart';
 import '../../state/onboarding.dart';
+import '../../state/cosmetics_controller.dart';
 import '../../state/season.dart';
 import '../../state/play_history.dart';
 import '../../state/progress_repository.dart';
@@ -785,6 +786,10 @@ class _Dock extends StatelessWidget {
   }
 }
 
+/// How long the hub must stay free before a tip bubble appears.
+@visibleForTesting
+const Duration kHubTipSettle = Duration(milliseconds: 2500);
+
 /// The one-time hub bubble after the first win: where the rest of the game is.
 ///
 /// Only for a genuinely new player (one to three levels cleared). Somebody
@@ -805,7 +810,36 @@ class _HubTipState extends ConsumerState<_HubTip> {
   @override
   void dispose() {
     _hide?.cancel();
+    _wait?.cancel();
     super.dispose();
+  }
+
+  Timer? _wait;
+
+  /// Whether the hub is the only thing in front of the player: no level, no
+  /// dialog (a gift, an update prompt) and no system sheet (Play's rating
+  /// card pauses the app while it is up).
+  bool get _hubIsFree {
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+    final life = WidgetsBinding.instance.lifecycleState;
+    return life == null || life == AppLifecycleState.resumed;
+  }
+
+  /// Never under another message: waits for the hub to be free, then a beat
+  /// longer, because a gift or the rating card may be about to open.
+  void _claimWhenFree(Tip tip, [int tries = 0]) {
+    _wait?.cancel();
+    if (!mounted || tries > 600) return;
+    if (!_hubIsFree) {
+      _wait = Timer(
+        const Duration(milliseconds: 500),
+        () => _claimWhenFree(tip, tries + 1),
+      );
+      return;
+    }
+    _wait = Timer(kHubTipSettle, () {
+      _hubIsFree ? _claim(tip) : _claimWhenFree(tip, tries + 1);
+    });
   }
 
   Future<void> _claim(Tip tip) async {
@@ -817,6 +851,15 @@ class _HubTipState extends ConsumerState<_HubTip> {
     });
     // The season bubble says more, so it stays a little longer.
     _hide = Timer(Duration(seconds: tip == Tip.hub ? 9 : 12), _dismiss);
+  }
+
+  static bool _ownsSeason(WidgetRef ref) {
+    final items = activeSeason()?.items ?? const <String>[];
+    final owned = {
+      for (final c in ref.watch(cosmeticsProvider).items)
+        if (c.owned) c.id,
+    };
+    return items.isNotEmpty && items.every(owned.contains);
   }
 
   void _dismiss() {
@@ -838,7 +881,9 @@ class _HubTipState extends ConsumerState<_HubTip> {
           : null;
       if (tip != null) {
         _asked = true;
-        WidgetsBinding.instance.addPostFrameCallback((_) => _claim(tip));
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _claimWhenFree(tip),
+        );
       }
     }
 
@@ -850,9 +895,12 @@ class _HubTipState extends ConsumerState<_HubTip> {
             : const Duration(milliseconds: 220),
         opacity: _showing ? 1 : 0,
         child: TipBubble(
-          text: _tip == Tip.winter2026
-              ? context.l10n.hubWinterTip
-              : context.l10n.hubTip,
+          text: _tip != Tip.winter2026
+              ? context.l10n.hubTip
+              // Somebody who already cleared a level this winter owns them.
+              : _ownsSeason(ref)
+              ? context.l10n.hubWinterTipOwned
+              : context.l10n.hubWinterTip,
           onDismiss: _dismiss,
         ),
       ),

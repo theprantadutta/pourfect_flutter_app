@@ -167,6 +167,7 @@
   "notifComebackTitle": "El nivel {level} te espera",
   "notifComebackBody": "Un puzzle tranquilo, listo cuando tú quieras.",
   "hubWinterTip": "¡Llegó el invierno! Supera un nivel antes del 1 de febrero y quédate para siempre con la apariencia Bola de nieve y los tubos Nevado. Están en Colección.",
+  "hubWinterTipOwned": "¡Llegó el invierno! La apariencia Bola de nieve y los tubos Nevado ya son tuyos. Pruébalos en Colección.",
   "giftTitle": "¡Qué bueno verte!",
   "giftBodyHint": "Aquí tienes una pista gratis para el próximo nivel en que te atasques.",
   "giftBodyTube": "Aquí tienes un tubo extra gratis para un nivel que necesite más espacio.",

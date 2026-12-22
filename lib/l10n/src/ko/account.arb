@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "최고 기록의 총 수",
   "statsAgainstClock": "시간 기록",
   "statsNoTimes": "아직 기록된 시간이 없어요. 시계가 생기기 전에 클리어한 레벨은 시간이 없어요. 한 번 다시 플레이하면 기록이 시작돼요.",
+  "statsClockStarts": "아직 기록이 없어요. 시계는 레벨 {level}부터 시작되고, 기록은 여기에 표시돼요.",
   "statsFastest": "최단",
   "statsLongest": "최장",
   "statsAvgPace": "평균 페이스",

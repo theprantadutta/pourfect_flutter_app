@@ -516,6 +516,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no hay tiempos registrados. Los niveles que superaste antes de que llegara el reloj no tienen tiempo: vuelve a jugar uno y empieza a contar.';
 
   @override
+  String statsClockStarts(int level) {
+    return 'Aún no hay tiempos. El reloj empieza en el nivel $level y tus tiempos aparecerán aquí.';
+  }
+
+  @override
   String get statsFastest => 'Más rápido';
 
   @override
@@ -1560,6 +1565,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get hubWinterTip =>
       '¡Llegó el invierno! Supera un nivel antes del 1 de febrero y quédate para siempre con la apariencia Bola de nieve y los tubos Nevado. Están en Colección.';
+
+  @override
+  String get hubWinterTipOwned =>
+      '¡Llegó el invierno! La apariencia Bola de nieve y los tubos Nevado ya son tuyos. Pruébalos en Colección.';
 
   @override
   String get giftTitle => '¡Qué bueno verte!';

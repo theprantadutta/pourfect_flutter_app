@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "movimientos en mejores partidas",
   "statsAgainstClock": "CONTRA RELOJ",
   "statsNoTimes": "Aún no hay tiempos registrados. Los niveles que superaste antes de que llegara el reloj no tienen tiempo: vuelve a jugar uno y empieza a contar.",
+  "statsClockStarts": "Aún no hay tiempos. El reloj empieza en el nivel {level} y tus tiempos aparecerán aquí.",
   "statsFastest": "Más rápido",
   "statsLongest": "Más largo",
   "statsAvgPace": "Ritmo prom.",

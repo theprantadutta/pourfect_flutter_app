@@ -513,6 +513,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'No times on record yet. Levels you cleared before the clock arrived have no time — replay one and it starts counting.';
 
   @override
+  String statsClockStarts(int level) {
+    return 'No times yet. The clock starts at level $level, and your times will show up here.';
+  }
+
+  @override
   String get statsFastest => 'Fastest';
 
   @override
@@ -1538,6 +1543,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hubWinterTip =>
       'Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes for good. Find them in Collection.';
+
+  @override
+  String get hubWinterTipOwned =>
+      'Winter is here! The Snowball skin and Snowcap tubes are yours to keep. Try them on in Collection.';
 
   @override
   String get giftTitle => 'Welcome back!';

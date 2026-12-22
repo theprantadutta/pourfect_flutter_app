@@ -478,6 +478,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get statsNoTimes => '还没有用时记录。计时功能上线前通关的关卡没有用时——重玩一关就会开始计时。';
 
   @override
+  String statsClockStarts(int level) {
+    return '还没有用时记录。从第$level关开始计时，用时会显示在这里。';
+  }
+
+  @override
   String get statsFastest => '最快';
 
   @override
@@ -1472,6 +1477,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hubWinterTip => '冬天来啦！2月1日前通过任意一关，就能永久保留「雪球」皮肤和「雪顶」试管。去收藏里看看吧。';
+
+  @override
+  String get hubWinterTipOwned => '冬天来啦！「雪球」皮肤和「雪顶」试管已经归你了。去收藏里试试吧。';
 
   @override
   String get giftTitle => '欢迎回来！';
@@ -3220,6 +3228,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get statsNoTimes => '還沒有時間紀錄。計時功能推出前過關的關卡沒有時間——重玩一次就會開始計時。';
 
   @override
+  String statsClockStarts(int level) {
+    return '還沒有時間紀錄。從第$level關開始計時，時間會顯示在這裡。';
+  }
+
+  @override
   String get statsFastest => '最快';
 
   @override
@@ -4214,6 +4227,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hubWinterTip => '冬天來啦！2月1日前通過任意一關，就能永久保留「雪球」外觀和「雪頂」試管。去收藏裡看看吧。';
+
+  @override
+  String get hubWinterTipOwned => '冬天來啦！「雪球」外觀和「雪頂」試管已經是你的了。去收藏裡試試吧。';
 
   @override
   String get giftTitle => '歡迎回來！';

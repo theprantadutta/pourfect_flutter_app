@@ -130,6 +130,7 @@
   "statsBestSolveMoves": "最佳成绩总步数",
   "statsAgainstClock": "计时挑战",
   "statsNoTimes": "还没有用时记录。计时功能上线前通关的关卡没有用时——重玩一关就会开始计时。",
+  "statsClockStarts": "还没有用时记录。从第{level}关开始计时，用时会显示在这里。",
   "statsFastest": "最快",
   "statsLongest": "最慢",
   "statsAvgPace": "平均节奏",
