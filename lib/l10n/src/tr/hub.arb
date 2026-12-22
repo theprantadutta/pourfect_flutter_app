@@ -165,5 +165,12 @@
   "notifChannelName": "Hatırlatmalar",
   "notifChannelDescription": "Günün Bulmacası, sıradaki seviyen ve yeni dünyalar. Günde en fazla iki kez.",
   "notifComebackTitle": "{level}. bölüm seni bekliyor",
-  "notifComebackBody": "Hazır olduğunda sakin bir bulmaca."
+  "notifComebackBody": "Hazır olduğunda sakin bir bulmaca.",
+  "hubWinterTip": "Kış geldi! 1 Şubat'tan önce bir bölüm geç, Kartopu görünümü ve Kar Başlığı tüpleri sonsuza dek senin olsun. Koleksiyon'da bulabilirsin.",
+  "giftTitle": "Tekrar hoş geldin!",
+  "giftBodyHint": "Takıldığın bir sonraki bölüm için ücretsiz bir ipucu.",
+  "giftBodyTube": "Daha fazla yer gereken bir bölüm için ücretsiz bir ekstra tüp.",
+  "giftBodyWeek": "Koca bir hafta! İşte 2 ipucu ve bir ekstra tüp.",
+  "giftMore": "Bu hafta daha fazla hediye var.",
+  "giftCollect": "Al"
 }

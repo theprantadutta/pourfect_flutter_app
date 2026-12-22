@@ -479,5 +479,11 @@
   "settingsTubeWood": "Wood",
   "@settingsTubeWood": {"description": "Tube theme name: wooden. Very short."},
   "settingsTubeLilac": "Lilac",
-  "@settingsTubeLilac": {"description": "Tube theme name: pale purple (lilac) tubes. Very short."}
+  "@settingsTubeLilac": {"description": "Tube theme name: pale purple (lilac) tubes. Very short."},
+  "settingsSkinSnowball": "Snowball",
+  "@settingsSkinSnowball": {"description": "Ball skin name: balls with a little cap of snow on top (winter season). Very short."},
+  "settingsTubeSnowcap": "Snowcap",
+  "@settingsTubeSnowcap": {"description": "Tube theme name: icy tubes with snow on the rim (winter season). Very short."},
+  "settingsUnlockSeason": "Play this winter",
+  "@settingsUnlockSeason": {"description": "Unlock condition on a locked seasonal skin card: clear any level during this winter season. One line, very short."}
 }

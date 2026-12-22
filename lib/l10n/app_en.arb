@@ -2168,6 +2168,34 @@
   "@notifComebackBody": {
     "description": "Body of the come-back reminder notification. Short, calm, no pressure."
   },
+  "hubWinterTip": "Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes for good. Find them in Collection.",
+  "@hubWinterTip": {
+    "description": "One-time tip bubble on the hub during the winter season. 'Snowball' and 'Snowcap' are the names of a ball skin and a tube theme (use the same words as settingsSkinSnowball / settingsTubeSnowcap). 'Collection' is the skins screen."
+  },
+  "giftTitle": "Welcome back!",
+  "@giftTitle": {
+    "description": "Title of the welcome-gift dialog shown on the hub when a new player comes back on day 2, 3 or 7. Short."
+  },
+  "giftBodyHint": "Here's a free hint, for the next board that has you stuck.",
+  "@giftBodyHint": {
+    "description": "Welcome gift dialog body: the gift is one free hint (a hint shows the next good pour)."
+  },
+  "giftBodyTube": "Here's a free extra tube, for a board that needs more room.",
+  "@giftBodyTube": {
+    "description": "Welcome gift dialog body: the gift is one free extra tube (an empty spare tube added to a hard board)."
+  },
+  "giftBodyWeek": "A whole week of pours! Here are 2 hints and an extra tube.",
+  "@giftBodyWeek": {
+    "description": "Welcome gift dialog body on day 7 of the install: the gift is two hints and one extra tube."
+  },
+  "giftMore": "More gifts are on the way this week.",
+  "@giftMore": {
+    "description": "Small line under the welcome gift: more gifts follow in the first week."
+  },
+  "giftCollect": "Collect",
+  "@giftCollect": {
+    "description": "Button on the welcome gift dialog that takes the gift. Short, ALL caps not needed."
+  },
   "playHudLevel": "Level",
   "@playHudLevel": {
     "description": "Game screen header title word when no level number follows. Short: it sits in the HUD."
@@ -2948,6 +2976,56 @@
   "playWinRemindDone": "Done. See you tomorrow!",
   "@playWinRemindDone": {
     "description": "Reminder row text after the player turned notifications on. Very short."
+  },
+  "playWorldDoneTitle": "World complete!",
+  "@playWorldDoneTitle": {
+    "description": "Title of the celebration card shown once when a player clears the last level of a world. Short, exclamation."
+  },
+  "playWorldDoneLevels": "{name}: all {count} levels cleared.",
+  "@playWorldDoneLevels": {
+    "description": "Line on the world-complete card: how many levels the world had. {name} is the world's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playWorldDoneStars": "{stars} of {max} stars",
+  "@playWorldDoneStars": {
+    "description": "Line on the world-complete card: stars earned in this world out of the most possible.",
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "playWorldDonePerfect": "{count, plural, =1{1 perfect pour} other{{count} perfect pours}}",
+  "@playWorldDonePerfect": {
+    "description": "Line on the world-complete card: how many levels in the world were cleared with three stars.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playWorldDoneNext": "Next up: {name}",
+  "@playWorldDoneNext": {
+    "description": "Line on the world-complete card naming the next world. {name} is the next world's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playWorldDoneGo": "Keep pouring",
+  "@playWorldDoneGo": {
+    "description": "Button on the world-complete card that closes it and carries on. Short."
   },
   "settingsTitle": "Settings",
   "@settingsTitle": {
@@ -3887,5 +3965,17 @@
   "settingsTubeLilac": "Lilac",
   "@settingsTubeLilac": {
     "description": "Tube theme name: pale purple (lilac) tubes. Very short."
+  },
+  "settingsSkinSnowball": "Snowball",
+  "@settingsSkinSnowball": {
+    "description": "Ball skin name: balls with a little cap of snow on top (winter season). Very short."
+  },
+  "settingsTubeSnowcap": "Snowcap",
+  "@settingsTubeSnowcap": {
+    "description": "Tube theme name: icy tubes with snow on the rim (winter season). Very short."
+  },
+  "settingsUnlockSeason": "Play this winter",
+  "@settingsUnlockSeason": {
+    "description": "Unlock condition on a locked seasonal skin card: clear any level during this winter season. One line, very short."
   }
 }

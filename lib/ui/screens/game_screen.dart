@@ -24,6 +24,7 @@ import '../../state/notification_prefs.dart';
 import '../../state/onboarding.dart';
 import '../../state/play_history.dart';
 import '../../state/progress_repository.dart';
+import '../../state/level_repository.dart';
 import '../../state/providers.dart';
 import '../../state/review_prompter.dart';
 import '../../state/sync_controller.dart';
@@ -38,6 +39,7 @@ import '../widgets/toy_kit.dart';
 import '../widgets/tutorial.dart';
 import '../widgets/win_overlay.dart';
 import '../widgets/win_profile.dart';
+import '../widgets/world_complete_dialog.dart';
 import '../widgets/pour_loader.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
@@ -243,7 +245,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
   /// From the win screen to the hub, past the Journey if that is where the
   /// level was opened from. The board is finished, so nothing is lost.
-  void _goHome() {
+  Future<void> _goHome() async {
+    await _showWorldDone();
+    if (!mounted) return;
     _bankPlaytime();
     _game.endSession();
     Navigator.of(context).popUntil((route) => route.isFirst);
@@ -279,9 +283,16 @@ class _GameScreenState extends ConsumerState<GameScreen>
       // there: the card was asked for twice in a month. Awaited before the
       // next board starts, so its clock is not running behind the sheet; and
       // one interruption per break, so an ask here means no interstitial.
-      final asked = await ref
-          .read(reviewPrompterProvider.notifier)
-          .maybeAsk(placement: 'next_level');
+      // A finished world gets its card here, and then no interstitial: one
+      // interruption per break. The rating ask may follow it, since a whole
+      // world done is the best moment there is to ask.
+      final celebrated = await _showWorldDone();
+      if (!mounted) return;
+      final asked =
+          await ref
+              .read(reviewPrompterProvider.notifier)
+              .maybeAsk(placement: 'next_level') ||
+          celebrated;
       if (!mounted) return;
       if (!asked) {
         await ref
@@ -296,6 +307,38 @@ class _GameScreenState extends ConsumerState<GameScreen>
   }
 
   bool _advancing = false;
+
+  /// The world whose last level was just cleared for the first time, until
+  /// its card has been shown. See [_showWorldDone].
+  BandInfo? _worldDone;
+
+  /// The world-complete card, once, as the player leaves the result screen.
+  /// Returns whether it showed, so the break carries one interruption only.
+  Future<bool> _showWorldDone() async {
+    final band = _worldDone;
+    _worldDone = null;
+    if (band == null || !mounted) return false;
+    final totals = ref
+        .read(progressProvider.notifier)
+        .starsIn(band.firstLevel, band.lastLevel);
+    final l = context.l10n;
+    final next = ref
+        .read(campaignBandsProvider)
+        .where((b) => b.firstLevel == band.lastLevel + 1)
+        .firstOrNull;
+    ref
+        .read(analyticsServiceProvider)
+        .log(WorldCompleted(world: band.index + 1, stars: totals.stars));
+    await showWorldComplete(
+      context,
+      worldName: worldDisplayName(l, band.name),
+      levels: band.lastLevel - band.firstLevel + 1,
+      stars: totals.stars,
+      perfect: totals.perfect,
+      nextWorldName: next == null ? null : worldDisplayName(l, next.name),
+    );
+    return true;
+  }
 
   /// True while a rewarded video is on screen; see didChangeAppLifecycleState.
   bool _adOnScreen = false;
@@ -601,6 +644,17 @@ class _GameScreenState extends ConsumerState<GameScreen>
     // The controller stopped the clock on the winning move, so this reads the
     // settled time rather than however long the win animation has been up.
     final elapsedSeconds = state.elapsedSecondsAt(DateTime.now());
+
+    // A world's last level, cleared for the first time: the world is done
+    // (levels unlock in order, so everything before it is cleared too). The
+    // card waits for the player to leave the result screen.
+    final firstClear = !ref.read(progressProvider).containsKey(levelId);
+    _worldDone = firstClear
+        ? ref
+              .read(campaignBandsProvider)
+              .where((b) => b.lastLevel == levelId)
+              .firstOrNull
+        : null;
 
     final result = ref
         .read(progressProvider.notifier)

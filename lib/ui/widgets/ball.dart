@@ -499,6 +499,40 @@ void _paintFinish(
             colors: [a(const Color(0x99FFFFFF)), a(const Color(0x00FFFFFF))],
           ).createShader(oval),
       );
+    case BallSkin.snowball:
+      // A lumpy cap of snow over the top third, clear of the glyph in the
+      // middle, with three flakes of light on the color below it.
+      final cap = Path()
+        ..moveTo(oval.left, c.dy - h * 0.22)
+        ..quadraticBezierTo(
+          c.dx - w * 0.36,
+          c.dy - h * 0.1,
+          c.dx - w * 0.2,
+          c.dy - h * 0.24,
+        )
+        ..quadraticBezierTo(
+          c.dx - w * 0.05,
+          c.dy - h * 0.12,
+          c.dx + w * 0.1,
+          c.dy - h * 0.26,
+        )
+        ..quadraticBezierTo(
+          c.dx + w * 0.3,
+          c.dy - h * 0.12,
+          oval.right,
+          c.dy - h * 0.24,
+        )
+        ..lineTo(oval.right, oval.top)
+        ..lineTo(oval.left, oval.top)
+        ..close();
+      canvas.save();
+      canvas.clipPath(Path()..addOval(oval));
+      canvas.drawPath(cap, Paint()..color = a(const Color(0xF2FFFFFF)));
+      canvas.restore();
+      final dot = Paint()..color = a(const Color(0x99FFFFFF));
+      canvas.drawCircle(c + Offset(-w * 0.3, h * 0.22), w * 0.035, dot);
+      canvas.drawCircle(c + Offset(w * 0.28, h * 0.12), w * 0.03, dot);
+      canvas.drawCircle(c + Offset(w * 0.08, h * 0.36), w * 0.028, dot);
     case BallSkin.checker:
       final dark = Paint()..color = a(const Color(0x22000000));
       final light = Paint()..color = a(const Color(0x33FFFFFF));

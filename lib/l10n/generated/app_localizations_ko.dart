@@ -1489,6 +1489,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notifComebackBody => '원할 때 언제든, 편안한 퍼즐 한 판.';
 
   @override
+  String get hubWinterTip =>
+      '겨울이 왔어요! 2월 1일 전에 레벨을 하나 깨면 눈덩이 스킨과 눈모자 튜브를 계속 쓸 수 있어요. 컬렉션에서 찾아보세요.';
+
+  @override
+  String get giftTitle => '다시 오셨네요!';
+
+  @override
+  String get giftBodyHint => '다음에 막힐 때 쓰라고 힌트 1개를 드려요.';
+
+  @override
+  String get giftBodyTube => '공간이 부족할 때 쓰라고 추가 튜브 1개를 드려요.';
+
+  @override
+  String get giftBodyWeek => '일주일 내내 함께했네요! 힌트 2개와 추가 튜브 1개를 드려요.';
+
+  @override
+  String get giftMore => '이번 주에 선물이 더 있어요.';
+
+  @override
+  String get giftCollect => '받기';
+
+  @override
   String get playHudLevel => '레벨';
 
   @override
@@ -2055,6 +2077,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get playWinRemindDone => '좋아요. 내일 만나요!';
+
+  @override
+  String get playWorldDoneTitle => '월드 완료!';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name: $count개 레벨 모두 클리어.';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return '별 $stars / $max';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    return '완벽한 클리어 $count회';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return '다음: $name';
+  }
+
+  @override
+  String get playWorldDoneGo => '계속하기';
 
   @override
   String get settingsTitle => '설정';
@@ -2730,4 +2778,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsTubeLilac => '라일락';
+
+  @override
+  String get settingsSkinSnowball => '눈덩이';
+
+  @override
+  String get settingsTubeSnowcap => '눈모자';
+
+  @override
+  String get settingsUnlockSeason => '이번 겨울에 플레이';
 }

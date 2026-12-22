@@ -1486,6 +1486,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifComebackBody => 'ひと息つきたいときに、パズルをどうぞ。';
 
   @override
+  String get hubWinterTip =>
+      '冬がやってきた！2月1日までにどれか1ステージをクリアすると、スキン「スノーボール」とチューブ「スノーキャップ」がずっと使えます。コレクションで確認してね。';
+
+  @override
+  String get giftTitle => 'おかえりなさい！';
+
+  @override
+  String get giftBodyHint => '次に詰まったときのために、ヒントを1回プレゼント。';
+
+  @override
+  String get giftBodyTube => 'スペースが足りないときのために、追加チューブを1本プレゼント。';
+
+  @override
+  String get giftBodyWeek => '1週間おつかれさま！ヒント2回と追加チューブ1本をプレゼント。';
+
+  @override
+  String get giftMore => '今週はまだプレゼントがあるよ。';
+
+  @override
+  String get giftCollect => '受け取る';
+
+  @override
   String get playHudLevel => 'レベル';
 
   @override
@@ -2049,6 +2071,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get playWinRemindDone => 'OK!また明日。';
+
+  @override
+  String get playWorldDoneTitle => 'ワールドクリア！';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name：全$countステージクリア。';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return 'スター $stars / $max';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    return 'パーフェクト $count回';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return '次は：$name';
+  }
+
+  @override
+  String get playWorldDoneGo => 'つづける';
 
   @override
   String get settingsTitle => '設定';
@@ -2723,4 +2771,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsTubeLilac => 'ライラック';
+
+  @override
+  String get settingsSkinSnowball => 'スノーボール';
+
+  @override
+  String get settingsTubeSnowcap => 'スノーキャップ';
+
+  @override
+  String get settingsUnlockSeason => 'この冬にプレイ';
 }

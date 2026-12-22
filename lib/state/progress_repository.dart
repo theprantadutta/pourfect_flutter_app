@@ -460,6 +460,19 @@ class ProgressController extends Notifier<Map<int, LevelProgress>> {
     return n;
   }
 
+  /// Stars earned on levels [firstLevel]..[lastLevel], and how many of those
+  /// levels have all three. For the world-complete card.
+  ({int stars, int perfect}) starsIn(int firstLevel, int lastLevel) {
+    var stars = 0;
+    var perfect = 0;
+    for (var id = firstLevel; id <= lastLevel; id++) {
+      final s = state[id]?.stars ?? 0;
+      stars += s;
+      if (s >= 3) perfect++;
+    }
+    return (stars: stars, perfect: perfect);
+  }
+
   /// Records a finished level and reports what was newly achieved.
   CompletionResult record({
     required Level level,

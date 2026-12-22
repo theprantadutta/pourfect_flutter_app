@@ -1471,6 +1471,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifComebackBody => '想放松的时候，来一局轻松的谜题吧。';
 
   @override
+  String get hubWinterTip => '冬天来啦！2月1日前通过任意一关，就能永久保留「雪球」皮肤和「雪顶」试管。去收藏里看看吧。';
+
+  @override
+  String get giftTitle => '欢迎回来！';
+
+  @override
+  String get giftBodyHint => '送你一次免费提示，下次卡关时用得上。';
+
+  @override
+  String get giftBodyTube => '送你一支免费的额外试管，空间不够时用得上。';
+
+  @override
+  String get giftBodyWeek => '整整一周啦！送你 2 次提示和 1 支额外试管。';
+
+  @override
+  String get giftMore => '本周还有更多礼物。';
+
+  @override
+  String get giftCollect => '领取';
+
+  @override
   String get playHudLevel => '关卡';
 
   @override
@@ -2028,6 +2049,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get playWinRemindDone => '好的，明天见！';
+
+  @override
+  String get playWorldDoneTitle => '世界通关！';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name：全部 $count 关已通过。';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return '星星 $stars / $max';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    return '完美通关 $count 次';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return '下一站：$name';
+  }
+
+  @override
+  String get playWorldDoneGo => '继续';
 
   @override
   String get settingsTitle => '设置';
@@ -2689,6 +2736,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTubeLilac => '丁香紫';
+
+  @override
+  String get settingsSkinSnowball => '雪球';
+
+  @override
+  String get settingsTubeSnowcap => '雪顶';
+
+  @override
+  String get settingsUnlockSeason => '今冬游玩即可';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4157,6 +4213,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get notifComebackBody => '想放鬆的時候，來一局輕鬆的謎題吧。';
 
   @override
+  String get hubWinterTip => '冬天來啦！2月1日前通過任意一關，就能永久保留「雪球」外觀和「雪頂」試管。去收藏裡看看吧。';
+
+  @override
+  String get giftTitle => '歡迎回來！';
+
+  @override
+  String get giftBodyHint => '送你一次免費提示，下次卡關時用得上。';
+
+  @override
+  String get giftBodyTube => '送你一支免費的額外試管，空間不夠時用得上。';
+
+  @override
+  String get giftBodyWeek => '整整一週啦！送你 2 次提示和 1 支額外試管。';
+
+  @override
+  String get giftMore => '本週還有更多禮物。';
+
+  @override
+  String get giftCollect => '領取';
+
+  @override
   String get playHudLevel => '關卡';
 
   @override
@@ -4713,6 +4790,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get playWinRemindDone => '好的，明天見！';
+
+  @override
+  String get playWorldDoneTitle => '世界通關！';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name：全部 $count 關已通過。';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return '星星 $stars / $max';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    return '完美通關 $count 次';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return '下一站：$name';
+  }
+
+  @override
+  String get playWorldDoneGo => '繼續';
 
   @override
   String get settingsTitle => '設定';
@@ -5375,4 +5478,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsTubeLilac => '紫丁香';
+
+  @override
+  String get settingsSkinSnowball => '雪球';
+
+  @override
+  String get settingsTubeSnowcap => '雪頂';
+
+  @override
+  String get settingsUnlockSeason => '今冬遊玩即可';
 }

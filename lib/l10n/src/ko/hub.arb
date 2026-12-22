@@ -165,5 +165,12 @@
   "notifChannelName": "리마인더",
   "notifChannelDescription": "오늘의 퍼즐, 다음 레벨, 새 월드 소식. 하루 두 번을 넘지 않아요.",
   "notifComebackTitle": "레벨 {level}, 지금 기다리고 있어요",
-  "notifComebackBody": "원할 때 언제든, 편안한 퍼즐 한 판."
+  "notifComebackBody": "원할 때 언제든, 편안한 퍼즐 한 판.",
+  "hubWinterTip": "겨울이 왔어요! 2월 1일 전에 레벨을 하나 깨면 눈덩이 스킨과 눈모자 튜브를 계속 쓸 수 있어요. 컬렉션에서 찾아보세요.",
+  "giftTitle": "다시 오셨네요!",
+  "giftBodyHint": "다음에 막힐 때 쓰라고 힌트 1개를 드려요.",
+  "giftBodyTube": "공간이 부족할 때 쓰라고 추가 튜브 1개를 드려요.",
+  "giftBodyWeek": "일주일 내내 함께했네요! 힌트 2개와 추가 튜브 1개를 드려요.",
+  "giftMore": "이번 주에 선물이 더 있어요.",
+  "giftCollect": "받기"
 }

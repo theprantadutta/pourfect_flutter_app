@@ -110,7 +110,7 @@ void main() {
     test('three good clears is enough to be asked', () async {
       // Lowered from five on 2026-11-24: a month of play produced two asks
       // and one rating.
-      expect(kMinSolvedBeforeReview, 3);
+      expect(kMinSolvedBeforeReview, 2);
       expect(kReviewCooldown, const Duration(days: 30));
     });
 

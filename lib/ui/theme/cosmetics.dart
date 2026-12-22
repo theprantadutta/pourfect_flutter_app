@@ -22,7 +22,10 @@ enum BallSkin {
   speckled('speckled'),
   marble('marble'),
   pearl('pearl'),
-  checker('checker');
+  checker('checker'),
+
+  /// Winter 2026 (see `state/season.dart`): a cap of snow on every ball.
+  snowball('snowball');
 
   final String id;
 
@@ -38,6 +41,7 @@ enum BallSkin {
     marble => l.settingsSkinMarble,
     pearl => l.settingsSkinPearl,
     checker => l.settingsSkinChecker,
+    snowball => l.settingsSkinSnowball,
   };
 
   /// The name in the device's language, for code with no BuildContext.
@@ -52,7 +56,10 @@ enum TubeTheme {
   toy('toy', Color(0xFFFFFFFF)),
   frost('frost', Color(0xFFEFF5FF)),
   wood('wood', Color(0xFFF6E7D2)),
-  lilac('lilac', Color(0xFFF5EEFF));
+  lilac('lilac', Color(0xFFF5EEFF)),
+
+  /// Winter 2026: icy glass with snow on the rim.
+  snowcap('snowcap', Color(0xFFE6F4FF));
 
   final String id;
 
@@ -67,6 +74,7 @@ enum TubeTheme {
     frost => l.settingsTubeFrost,
     wood => l.settingsTubeWood,
     lilac => l.settingsTubeLilac,
+    snowcap => l.settingsTubeSnowcap,
   };
 
   /// The name in the device's language, for code with no BuildContext.

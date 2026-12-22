@@ -136,5 +136,11 @@
   "playWinRemindButton": "提醒我",
   "playWinRemindDenied": "Pourfect 的通知已關閉。到設定中開啟，明天就能收到提醒。",
   "playWinRemindSettings": "設定",
-  "playWinRemindDone": "好的，明天見！"
+  "playWinRemindDone": "好的，明天見！",
+  "playWorldDoneTitle": "世界通關！",
+  "playWorldDoneLevels": "{name}：全部 {count} 關已通過。",
+  "playWorldDoneStars": "星星 {stars} / {max}",
+  "playWorldDonePerfect": "完美通關 {count} 次",
+  "playWorldDoneNext": "下一站：{name}",
+  "playWorldDoneGo": "繼續"
 }

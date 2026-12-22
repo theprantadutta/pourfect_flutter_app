@@ -413,6 +413,7 @@ String _unlockHint(AppLocalizations l, CosmeticItem item) =>
       'chest' => l.settingsUnlockChest(item.value),
       'streak' => l.settingsUnlockStreak(item.value),
       'pack' => l.settingsSkinPack,
+      'season' => l.settingsUnlockSeason,
       _ => l.settingsUnlockFree,
     };
 

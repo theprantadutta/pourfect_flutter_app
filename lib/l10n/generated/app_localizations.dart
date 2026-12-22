@@ -2343,6 +2343,48 @@ abstract class AppLocalizations {
   /// **'A calm puzzle, ready when you are.'**
   String get notifComebackBody;
 
+  /// One-time tip bubble on the hub during the winter season. 'Snowball' and 'Snowcap' are the names of a ball skin and a tube theme (use the same words as settingsSkinSnowball / settingsTubeSnowcap). 'Collection' is the skins screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes for good. Find them in Collection.'**
+  String get hubWinterTip;
+
+  /// Title of the welcome-gift dialog shown on the hub when a new player comes back on day 2, 3 or 7. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back!'**
+  String get giftTitle;
+
+  /// Welcome gift dialog body: the gift is one free hint (a hint shows the next good pour).
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s a free hint, for the next board that has you stuck.'**
+  String get giftBodyHint;
+
+  /// Welcome gift dialog body: the gift is one free extra tube (an empty spare tube added to a hard board).
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s a free extra tube, for a board that needs more room.'**
+  String get giftBodyTube;
+
+  /// Welcome gift dialog body on day 7 of the install: the gift is two hints and one extra tube.
+  ///
+  /// In en, this message translates to:
+  /// **'A whole week of pours! Here are 2 hints and an extra tube.'**
+  String get giftBodyWeek;
+
+  /// Small line under the welcome gift: more gifts follow in the first week.
+  ///
+  /// In en, this message translates to:
+  /// **'More gifts are on the way this week.'**
+  String get giftMore;
+
+  /// Button on the welcome gift dialog that takes the gift. Short, ALL caps not needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get giftCollect;
+
   /// Game screen header title word when no level number follows. Short: it sits in the HUD.
   ///
   /// In en, this message translates to:
@@ -3175,6 +3217,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done. See you tomorrow!'**
   String get playWinRemindDone;
+
+  /// Title of the celebration card shown once when a player clears the last level of a world. Short, exclamation.
+  ///
+  /// In en, this message translates to:
+  /// **'World complete!'**
+  String get playWorldDoneTitle;
+
+  /// Line on the world-complete card: how many levels the world had. {name} is the world's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: all {count} levels cleared.'**
+  String playWorldDoneLevels(String name, int count);
+
+  /// Line on the world-complete card: stars earned in this world out of the most possible.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars} of {max} stars'**
+  String playWorldDoneStars(int stars, int max);
+
+  /// Line on the world-complete card: how many levels in the world were cleared with three stars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 perfect pour} other{{count} perfect pours}}'**
+  String playWorldDonePerfect(int count);
+
+  /// Line on the world-complete card naming the next world. {name} is the next world's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Next up: {name}'**
+  String playWorldDoneNext(String name);
+
+  /// Button on the world-complete card that closes it and carries on. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep pouring'**
+  String get playWorldDoneGo;
 
   /// Settings screen header title; keep short.
   ///
@@ -4339,6 +4417,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lilac'**
   String get settingsTubeLilac;
+
+  /// Ball skin name: balls with a little cap of snow on top (winter season). Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowball'**
+  String get settingsSkinSnowball;
+
+  /// Tube theme name: icy tubes with snow on the rim (winter season). Very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowcap'**
+  String get settingsTubeSnowcap;
+
+  /// Unlock condition on a locked seasonal skin card: clear any level during this winter season. One line, very short.
+  ///
+  /// In en, this message translates to:
+  /// **'Play this winter'**
+  String get settingsUnlockSeason;
 }
 
 class _AppLocalizationsDelegate

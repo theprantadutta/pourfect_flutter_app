@@ -21,7 +21,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/l10n.dart';
+import '../../state/season.dart';
 import '../theme/toy.dart';
+import 'snow.dart';
 import 'streak_glyphs.dart';
 import 'toy_kit.dart';
 
@@ -87,52 +89,88 @@ class DailyCard extends StatelessWidget {
       _ => _Countdown(message: l10n.dailyCardEndsIn, style: white),
     };
 
+    final winter = activeSeason() != null;
+    final card = ToyBox(
+      color: Toy.blue,
+      radius: 22,
+      shadow: 5,
+      padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // No number after it. The server has no daily index to
+                // report, and a count invented on the client would disagree
+                // with the challenge screen the moment either one changed.
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        l10n.dailyTitle,
+                        style: Toy.display(
+                          21,
+                          color: Colors.white,
+                          height: 1.1,
+                        ),
+                      ),
+                    ),
+                    if ((streak ?? 0) > 0) ...[
+                      const SizedBox(width: 8),
+                      _StreakChip(streak: streak!, onPressed: onOpenStreak),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 2),
+                detail,
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+          _RankSticker(rank: rank, onPressed: onOpenLeaderboard),
+        ],
+      ),
+    );
+
     return Pressable(
       onPressed: onOpenDaily,
       semanticLabel: l10n.dailyCardSemantic,
-      child: ToyBox(
-        color: Toy.blue,
-        radius: 22,
-        shadow: 5,
-        padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // No number after it. The server has no daily index to
-                  // report, and a count invented on the client would disagree
-                  // with the challenge screen the moment either one changed.
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          l10n.dailyTitle,
-                          style: Toy.display(
-                            21,
-                            color: Colors.white,
-                            height: 1.1,
-                          ),
-                        ),
+      // In a season the card wears snow: a cap on its top edge and flakes
+      // behind the text. Static, and drawn inside the card's own box, so the
+      // hub's layout is the same in every season.
+      child: winter
+          ? Stack(
+              children: [
+                card,
+                // Flakes stop short of the rank sticker, so none lands on it.
+                Positioned(
+                  left: 0,
+                  top: 0,
+                  bottom: 0,
+                  right: 120,
+                  child: IgnorePointer(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(22),
+                      child: const CustomPaint(
+                        painter: SnowflakesPainter(count: 14, opacity: 0.35),
                       ),
-                      if ((streak ?? 0) > 0) ...[
-                        const SizedBox(width: 8),
-                        _StreakChip(streak: streak!, onPressed: onOpenStreak),
-                      ],
-                    ],
+                    ),
                   ),
-                  const SizedBox(height: 2),
-                  detail,
-                ],
-              ),
-            ),
-            const SizedBox(width: 10),
-            _RankSticker(rank: rank, onPressed: onOpenLeaderboard),
-          ],
-        ),
-      ),
+                ),
+                const Positioned(
+                  left: 14,
+                  right: 14,
+                  top: 1,
+                  height: 16,
+                  child: IgnorePointer(
+                    child: CustomPaint(painter: SnowCapPainter(depth: 12)),
+                  ),
+                ),
+              ],
+            )
+          : card,
     );
   }
 }

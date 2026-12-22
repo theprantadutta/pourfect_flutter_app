@@ -136,5 +136,11 @@
   "playWinRemindButton": "Hatırlat",
   "playWinRemindDenied": "Pourfect bildirimleri kapalı. Yarın hatırlatma için Ayarlar'dan aç.",
   "playWinRemindSettings": "Ayarlar",
-  "playWinRemindDone": "Tamam. Yarın görüşürüz!"
+  "playWinRemindDone": "Tamam. Yarın görüşürüz!",
+  "playWorldDoneTitle": "Dünya tamamlandı!",
+  "playWorldDoneLevels": "{name}: {count} bölümün hepsi geçildi.",
+  "playWorldDoneStars": "{max} yıldızdan {stars}",
+  "playWorldDonePerfect": "{count} kusursuz bölüm",
+  "playWorldDoneNext": "Sıradaki: {name}",
+  "playWorldDoneGo": "Devam et"
 }

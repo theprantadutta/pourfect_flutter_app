@@ -136,5 +136,11 @@
   "playWinRemindButton": "Напомнить",
   "playWinRemindDenied": "Уведомления Pourfect выключены. Включи их в настройках, чтобы получить напоминание завтра.",
   "playWinRemindSettings": "Настройки",
-  "playWinRemindDone": "Готово. До завтра!"
+  "playWinRemindDone": "Готово. До завтра!",
+  "playWorldDoneTitle": "Мир пройден!",
+  "playWorldDoneLevels": "{name}: все уровни пройдены ({count}).",
+  "playWorldDoneStars": "Звёзд: {stars} из {max}",
+  "playWorldDonePerfect": "{count, plural, one{{count} идеальный уровень} few{{count} идеальных уровня} many{{count} идеальных уровней} other{{count} идеального уровня}}",
+  "playWorldDoneNext": "Дальше: {name}",
+  "playWorldDoneGo": "Дальше"
 }

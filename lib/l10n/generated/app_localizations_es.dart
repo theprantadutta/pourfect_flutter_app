@@ -1558,6 +1558,31 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un puzzle tranquilo, listo cuando tú quieras.';
 
   @override
+  String get hubWinterTip =>
+      '¡Llegó el invierno! Supera un nivel antes del 1 de febrero y quédate para siempre con la apariencia Bola de nieve y los tubos Nevado. Están en Colección.';
+
+  @override
+  String get giftTitle => '¡Qué bueno verte!';
+
+  @override
+  String get giftBodyHint =>
+      'Aquí tienes una pista gratis para el próximo nivel en que te atasques.';
+
+  @override
+  String get giftBodyTube =>
+      'Aquí tienes un tubo extra gratis para un nivel que necesite más espacio.';
+
+  @override
+  String get giftBodyWeek =>
+      '¡Una semana entera jugando! Aquí tienes 2 pistas y un tubo extra.';
+
+  @override
+  String get giftMore => 'Esta semana vienen más regalos.';
+
+  @override
+  String get giftCollect => 'Recoger';
+
+  @override
   String get playHudLevel => 'Nivel';
 
   @override
@@ -2168,6 +2193,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get playWinRemindDone => 'Listo. ¡Hasta mañana!';
+
+  @override
+  String get playWorldDoneTitle => '¡Mundo completado!';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name: los $count niveles superados.';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return '$stars de $max estrellas';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count niveles perfectos',
+      one: '1 nivel perfecto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return 'Lo siguiente: $name';
+  }
+
+  @override
+  String get playWorldDoneGo => 'Seguir jugando';
 
   @override
   String get settingsTitle => 'Ajustes';
@@ -2871,4 +2928,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsTubeLilac => 'Lila';
+
+  @override
+  String get settingsSkinSnowball => 'Bola de nieve';
+
+  @override
+  String get settingsTubeSnowcap => 'Nevado';
+
+  @override
+  String get settingsUnlockSeason => 'Juega este invierno';
 }

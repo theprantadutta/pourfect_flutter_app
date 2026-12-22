@@ -1523,6 +1523,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifComebackBody => 'Puzzle santai, siap kapan pun kamu mau.';
 
   @override
+  String get hubWinterTip =>
+      'Musim dingin tiba! Selesaikan satu level sebelum 1 Februari untuk menyimpan skin Bola Salju dan tabung Tudung Salju selamanya. Ada di Koleksi.';
+
+  @override
+  String get giftTitle => 'Selamat datang kembali!';
+
+  @override
+  String get giftBodyHint =>
+      'Ini petunjuk gratis untuk papan berikutnya yang bikin kamu buntu.';
+
+  @override
+  String get giftBodyTube =>
+      'Ini tabung tambahan gratis untuk papan yang butuh ruang lebih.';
+
+  @override
+  String get giftBodyWeek =>
+      'Seminggu penuh bermain! Ini 2 petunjuk dan 1 tabung tambahan.';
+
+  @override
+  String get giftMore => 'Masih ada hadiah lain minggu ini.';
+
+  @override
+  String get giftCollect => 'Ambil';
+
+  @override
   String get playHudLevel => 'Level';
 
   @override
@@ -2115,6 +2140,32 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get playWinRemindDone => 'Siap. Sampai besok!';
+
+  @override
+  String get playWorldDoneTitle => 'Dunia selesai!';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name: semua $count level selesai.';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return '$stars dari $max bintang';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    return '$count level sempurna';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return 'Berikutnya: $name';
+  }
+
+  @override
+  String get playWorldDoneGo => 'Lanjut main';
 
   @override
   String get settingsTitle => 'Setelan';
@@ -2812,4 +2863,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsTubeLilac => 'Lilac';
+
+  @override
+  String get settingsSkinSnowball => 'Bola Salju';
+
+  @override
+  String get settingsTubeSnowcap => 'Tudung Salju';
+
+  @override
+  String get settingsUnlockSeason => 'Main musim dingin ini';
 }

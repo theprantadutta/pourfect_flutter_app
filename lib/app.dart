@@ -29,6 +29,7 @@ import 'state/achievements.dart';
 import 'state/event_controller.dart';
 import 'state/progress_repository.dart';
 import 'state/sync_controller.dart';
+import 'state/welcome_gifts.dart';
 import 'ui/screens/daily_challenge_screen.dart';
 import 'ui/screens/game_screen.dart';
 import 'ui/screens/leaderboard_screen.dart';
@@ -43,6 +44,7 @@ import 'ui/theme/toy.dart';
 import 'ui/theme/typography.dart';
 import 'ui/transitions.dart';
 import 'ui/ui_scale.dart';
+import 'ui/widgets/gift_dialog.dart';
 import 'ui/widgets/splash_handoff.dart';
 import 'ui/widgets/toy_kit.dart';
 import 'ui/widgets/update_prompt.dart';
@@ -376,6 +378,8 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
       // An update interrupted by leaving the app is resumed here, and a
       // player who was away for a day may have a newer build waiting.
       unawaited(_checkForUpdate());
+      // Back the next day without the app ever closing: the gift is waiting.
+      unawaited(_offerWelcomeGift());
     }
   }
 
@@ -473,7 +477,34 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
   /// document is one tap away in Settings and on the store listing.
   Future<void> _recordLaunch() async {
     final launchCount = await LegalAcceptance.recordLaunch();
-    unawaited(InstallAge.record(launchCount));
+    await InstallAge.record(launchCount);
+    // After the splash has handed over, so the chest opens on the hub.
+    await Future<void>.delayed(const Duration(milliseconds: 1600));
+    await _offerWelcomeGift();
+  }
+
+  bool _giftOpen = false;
+
+  /// A waiting welcome gift, on the hub only, and never on top of another
+  /// dialog (the update prompt, a rating card) or a level.
+  Future<void> _offerWelcomeGift() async {
+    if (!mounted || _giftOpen || _updatePromptOpen) return;
+    final gift = await ref.read(welcomeGiftsProvider).pending();
+    if (gift == null || !mounted) {
+      debugPrint('[gift] none waiting');
+      return;
+    }
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) {
+      debugPrint('[gift] day ${gift.day} waiting: not on the hub');
+      return;
+    }
+    debugPrint('[gift] offering day ${gift.day}');
+    _giftOpen = true;
+    try {
+      await showWelcomeGift(context, gift);
+    } finally {
+      _giftOpen = false;
+    }
   }
 
   void _openLevel(int levelId, Rect? origin) {

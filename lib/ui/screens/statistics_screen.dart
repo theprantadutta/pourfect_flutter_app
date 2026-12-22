@@ -30,6 +30,7 @@ import '../../state/providers.dart';
 import '../format.dart';
 import '../theme/ball_palette.dart';
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/achievements_view.dart';
 import '../widgets/toy_kit.dart';
 
@@ -142,14 +143,10 @@ class _Empty extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (final id in const [0, 3, 2]) ...[
-                    ToyBall.id(id, size: 30),
-                    if (id != 2) const SizedBox(width: 6),
-                  ],
-                ],
+              const PropScene(
+                height: 104,
+                props: [Prop.sparkles, Prop.tube, Prop.stack],
+                seed: 1,
               ),
               const SizedBox(height: 14),
               Text(

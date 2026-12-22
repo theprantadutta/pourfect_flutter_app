@@ -864,6 +864,51 @@ class TubePatternPainter extends CustomPainter {
             canvas.drawCircle(Offset(x, y), 1.6 * k, dot);
           }
         }
+      case TubeTheme.snowcap:
+        // Snow heaped on the rim, then a few flakes down the glass. The
+        // lumpy underside is outlined in ink: white on its own vanished into
+        // the cream ground and took the tube's top edge with it.
+        final snow = Path()..moveTo(0, 9 * k);
+        final edge = Path()..moveTo(0, 9 * k);
+        final lumps = (size.width / (9 * k)).ceil().clamp(2, 8);
+        final step = size.width / lumps;
+        for (var i = 0; i < lumps; i++) {
+          final x0 = i * step;
+          snow.quadraticBezierTo(
+            x0 + step / 2,
+            (i.isEven ? 15 : 12) * k,
+            x0 + step,
+            9 * k,
+          );
+          edge.quadraticBezierTo(
+            x0 + step / 2,
+            (i.isEven ? 15 : 12) * k,
+            x0 + step,
+            9 * k,
+          );
+        }
+        snow
+          ..lineTo(size.width, 0)
+          ..lineTo(0, 0)
+          ..close();
+        canvas.drawPath(snow, Paint()..color = const Color(0xFFFFFFFF));
+        canvas.drawPath(
+          edge,
+          Paint()
+            ..color = const Color(0xFF1F1A33)
+            ..style = PaintingStyle.stroke
+            ..strokeCap = StrokeCap.round
+            ..strokeWidth = 1.6 * k,
+        );
+        final flake = Paint()..color = const Color(0x553D8BFF);
+        for (var y = 26 * k; y < size.height; y += 22 * k) {
+          final odd = ((y / (22 * k)).round()).isOdd;
+          canvas.drawCircle(
+            Offset(size.width * (odd ? 0.3 : 0.7), y),
+            1.8 * k,
+            flake,
+          );
+        }
       case TubeTheme.wood:
         final grain = Paint()
           ..color = const Color(0x339C6B3A)

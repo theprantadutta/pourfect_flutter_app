@@ -36,6 +36,9 @@ enum Tip {
 
   /// Level [kClockFromLevel], the first timed level: what the clock does.
   clock,
+
+  /// The hub, once, while the winter 2026 season runs (`state/season.dart`).
+  winter2026,
 }
 
 /// The first campaign level with a running clock.

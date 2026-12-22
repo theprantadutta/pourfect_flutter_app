@@ -136,5 +136,11 @@
   "playWinRemindButton": "Erinnern",
   "playWinRemindDenied": "Benachrichtigungen für Pourfect sind aus. Schalte sie in den Einstellungen ein, um morgen erinnert zu werden.",
   "playWinRemindSettings": "Einstellungen",
-  "playWinRemindDone": "Erledigt. Bis morgen!"
+  "playWinRemindDone": "Erledigt. Bis morgen!",
+  "playWorldDoneTitle": "Welt geschafft!",
+  "playWorldDoneLevels": "{name}: alle {count} Level geschafft.",
+  "playWorldDoneStars": "{stars} von {max} Sternen",
+  "playWorldDonePerfect": "{count, plural, =1{1 perfektes Level} other{{count} perfekte Level}}",
+  "playWorldDoneNext": "Als Nächstes: {name}",
+  "playWorldDoneGo": "Weiter geht's"
 }

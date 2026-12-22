@@ -27,15 +27,18 @@ import '../../state/hint_controller.dart';
 import '../../state/monetization_controller.dart';
 import '../../state/play_history.dart';
 import '../../state/providers.dart';
+import '../../state/season.dart';
 import '../../state/streak_controller.dart';
 import '../format.dart';
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/board_view.dart';
 import '../widgets/hud.dart';
 import '../widgets/leave_board_prompt.dart';
 import '../widgets/level_clock.dart';
 import '../widgets/toy_kit.dart';
 import '../widgets/pour_loader.dart';
+import '../widgets/snow.dart';
 import '../widgets/streak_dialog.dart';
 import '../widgets/streak_glyphs.dart';
 
@@ -328,6 +331,16 @@ class _DailyChallengeScreenState extends ConsumerState<DailyChallengeScreen>
       },
       child: ToyScaffold(
         surface: ToySurface.daily,
+        // Winter: flakes on the blue ground, static, under everything.
+        backdrop: activeSeason() == null
+            ? null
+            : const IgnorePointer(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: SnowflakesPainter(count: 40, opacity: 0.3),
+                  ),
+                ),
+              ),
         padding: EdgeInsets.zero,
         child: playing == null
             ? _Unavailable(state: daily, onBack: _leave)
@@ -591,6 +604,12 @@ class _Unavailable extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                const PropScene(
+                  height: 120,
+                  props: [Prop.cloud, Prop.gift, Prop.sparkles],
+                  seed: 5,
+                ),
+                const SizedBox(height: 18),
                 Text(
                   title,
                   textAlign: TextAlign.center,

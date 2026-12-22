@@ -22,6 +22,7 @@ import '../../state/account_controller.dart';
 import '../../state/providers.dart';
 import '../format.dart';
 import '../theme/toy.dart';
+import '../widgets/scenery.dart';
 import '../widgets/toy_kit.dart';
 import '../widgets/pour_loader.dart';
 
@@ -701,6 +702,11 @@ class _Message extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const PropScene(
+            height: 96,
+            props: [Prop.sparkles, Prop.spill, Prop.pennant],
+          ),
+          const SizedBox(height: 10),
           Text(
             title,
             textAlign: TextAlign.center,

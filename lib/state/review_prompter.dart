@@ -37,9 +37,11 @@ import 'providers.dart';
 ///
 /// Was five. Lowered 2026-11-24: in the first month the card was asked for
 /// twice in total and the listing had one rating, so search results showed
-/// no stars at all beside games with thousands. Three good clears is still
-/// somebody who has chosen to keep playing.
-const int kMinSolvedBeforeReview = 3;
+/// no stars at all beside games with thousands. Lowered again to two on
+/// 2026-12-22 (owner's call): most new players were gone before a third
+/// clear, and the ask still needs a good win (three stars, a best, a band's
+/// end), so it never lands on somebody who is struggling.
+const int kMinSolvedBeforeReview = 2;
 
 /// How long to leave it after asking, whether or not a card appeared.
 ///

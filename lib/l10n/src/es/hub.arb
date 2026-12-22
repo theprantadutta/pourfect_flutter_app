@@ -165,5 +165,12 @@
   "notifChannelName": "Recordatorios",
   "notifChannelDescription": "El Reto Diario, tu siguiente nivel y mundos nuevos. Nunca más de dos al día.",
   "notifComebackTitle": "El nivel {level} te espera",
-  "notifComebackBody": "Un puzzle tranquilo, listo cuando tú quieras."
+  "notifComebackBody": "Un puzzle tranquilo, listo cuando tú quieras.",
+  "hubWinterTip": "¡Llegó el invierno! Supera un nivel antes del 1 de febrero y quédate para siempre con la apariencia Bola de nieve y los tubos Nevado. Están en Colección.",
+  "giftTitle": "¡Qué bueno verte!",
+  "giftBodyHint": "Aquí tienes una pista gratis para el próximo nivel en que te atasques.",
+  "giftBodyTube": "Aquí tienes un tubo extra gratis para un nivel que necesite más espacio.",
+  "giftBodyWeek": "¡Una semana entera jugando! Aquí tienes 2 pistas y un tubo extra.",
+  "giftMore": "Esta semana vienen más regalos.",
+  "giftCollect": "Recoger"
 }

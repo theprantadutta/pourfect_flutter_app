@@ -1520,6 +1520,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifComebackBody => 'Hazır olduğunda sakin bir bulmaca.';
 
   @override
+  String get hubWinterTip =>
+      'Kış geldi! 1 Şubat\'tan önce bir bölüm geç, Kartopu görünümü ve Kar Başlığı tüpleri sonsuza dek senin olsun. Koleksiyon\'da bulabilirsin.';
+
+  @override
+  String get giftTitle => 'Tekrar hoş geldin!';
+
+  @override
+  String get giftBodyHint =>
+      'Takıldığın bir sonraki bölüm için ücretsiz bir ipucu.';
+
+  @override
+  String get giftBodyTube =>
+      'Daha fazla yer gereken bir bölüm için ücretsiz bir ekstra tüp.';
+
+  @override
+  String get giftBodyWeek => 'Koca bir hafta! İşte 2 ipucu ve bir ekstra tüp.';
+
+  @override
+  String get giftMore => 'Bu hafta daha fazla hediye var.';
+
+  @override
+  String get giftCollect => 'Al';
+
+  @override
   String get playHudLevel => 'Seviye';
 
   @override
@@ -2103,6 +2127,32 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get playWinRemindDone => 'Tamam. Yarın görüşürüz!';
+
+  @override
+  String get playWorldDoneTitle => 'Dünya tamamlandı!';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name: $count bölümün hepsi geçildi.';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return '$max yıldızdan $stars';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    return '$count kusursuz bölüm';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return 'Sıradaki: $name';
+  }
+
+  @override
+  String get playWorldDoneGo => 'Devam et';
 
   @override
   String get settingsTitle => 'Ayarlar';
@@ -2803,4 +2853,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsTubeLilac => 'Leylak';
+
+  @override
+  String get settingsSkinSnowball => 'Kartopu';
+
+  @override
+  String get settingsTubeSnowcap => 'Kar Başlığı';
+
+  @override
+  String get settingsUnlockSeason => 'Bu kış oyna';
 }

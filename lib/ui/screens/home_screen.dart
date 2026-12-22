@@ -30,6 +30,7 @@ import '../../state/event_controller.dart';
 import '../../state/zen.dart';
 import '../../state/monetization_controller.dart';
 import '../../state/onboarding.dart';
+import '../../state/season.dart';
 import '../../state/play_history.dart';
 import '../../state/progress_repository.dart';
 import '../../state/providers.dart';
@@ -796,6 +797,7 @@ class _HubTip extends ConsumerStatefulWidget {
 class _HubTipState extends ConsumerState<_HubTip> {
   bool _asked = false;
   bool _showing = false;
+  Tip _tip = Tip.hub;
   Timer? _hide;
 
   @override
@@ -804,11 +806,15 @@ class _HubTipState extends ConsumerState<_HubTip> {
     super.dispose();
   }
 
-  Future<void> _claim() async {
-    if (!await ref.read(onboardingProvider.notifier).claim(Tip.hub)) return;
+  Future<void> _claim(Tip tip) async {
+    if (!await ref.read(onboardingProvider.notifier).claim(tip)) return;
     if (!mounted) return;
-    setState(() => _showing = true);
-    _hide = Timer(const Duration(seconds: 9), _dismiss);
+    setState(() {
+      _tip = tip;
+      _showing = true;
+    });
+    // The season bubble says more, so it stays a little longer.
+    _hide = Timer(Duration(seconds: tip == Tip.hub ? 9 : 12), _dismiss);
   }
 
   void _dismiss() {
@@ -820,13 +826,18 @@ class _HubTipState extends ConsumerState<_HubTip> {
   Widget build(BuildContext context) {
     final onboarding = ref.watch(onboardingProvider);
     final solved = ref.watch(progressProvider).length;
-    if (!_asked &&
-        onboarding.loaded &&
-        !onboarding.hasSeen(Tip.hub) &&
-        solved >= 1 &&
-        solved <= 3) {
-      _asked = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _claim());
+    if (!_asked && onboarding.loaded && solved >= 1) {
+      // The new-player bubble first; the season's waits for a later visit,
+      // so one return to the hub never stacks two messages.
+      final Tip? tip = !onboarding.hasSeen(Tip.hub) && solved <= 3
+          ? Tip.hub
+          : activeSeason() != null && !onboarding.hasSeen(Tip.winter2026)
+          ? Tip.winter2026
+          : null;
+      if (tip != null) {
+        _asked = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) => _claim(tip));
+      }
     }
 
     return IgnorePointer(
@@ -836,7 +847,12 @@ class _HubTipState extends ConsumerState<_HubTip> {
             ? Duration.zero
             : const Duration(milliseconds: 220),
         opacity: _showing ? 1 : 0,
-        child: TipBubble(text: context.l10n.hubTip, onDismiss: _dismiss),
+        child: TipBubble(
+          text: _tip == Tip.winter2026
+              ? context.l10n.hubWinterTip
+              : context.l10n.hubTip,
+          onDismiss: _dismiss,
+        ),
       ),
     );
   }

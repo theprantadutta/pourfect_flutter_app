@@ -136,5 +136,11 @@
   "playWinRemindButton": "알림 받기",
   "playWinRemindDenied": "Pourfect 알림이 꺼져 있어요. 내일 알림을 받으려면 설정에서 켜 주세요.",
   "playWinRemindSettings": "설정",
-  "playWinRemindDone": "좋아요. 내일 만나요!"
+  "playWinRemindDone": "좋아요. 내일 만나요!",
+  "playWorldDoneTitle": "월드 완료!",
+  "playWorldDoneLevels": "{name}: {count}개 레벨 모두 클리어.",
+  "playWorldDoneStars": "별 {stars} / {max}",
+  "playWorldDonePerfect": "완벽한 클리어 {count}회",
+  "playWorldDoneNext": "다음: {name}",
+  "playWorldDoneGo": "계속하기"
 }

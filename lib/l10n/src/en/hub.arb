@@ -1046,5 +1046,19 @@
   "notifComebackBody": "A calm puzzle, ready when you are.",
   "@notifComebackBody": {
     "description": "Body of the come-back reminder notification. Short, calm, no pressure."
-  }
+  },
+  "hubWinterTip": "Winter is here! Clear a level before February 1 to keep the Snowball skin and Snowcap tubes for good. Find them in Collection.",
+  "@hubWinterTip": {"description": "One-time tip bubble on the hub during the winter season. 'Snowball' and 'Snowcap' are the names of a ball skin and a tube theme (use the same words as settingsSkinSnowball / settingsTubeSnowcap). 'Collection' is the skins screen."},
+  "giftTitle": "Welcome back!",
+  "@giftTitle": {"description": "Title of the welcome-gift dialog shown on the hub when a new player comes back on day 2, 3 or 7. Short."},
+  "giftBodyHint": "Here's a free hint, for the next board that has you stuck.",
+  "@giftBodyHint": {"description": "Welcome gift dialog body: the gift is one free hint (a hint shows the next good pour)."},
+  "giftBodyTube": "Here's a free extra tube, for a board that needs more room.",
+  "@giftBodyTube": {"description": "Welcome gift dialog body: the gift is one free extra tube (an empty spare tube added to a hard board)."},
+  "giftBodyWeek": "A whole week of pours! Here are 2 hints and an extra tube.",
+  "@giftBodyWeek": {"description": "Welcome gift dialog body on day 7 of the install: the gift is two hints and one extra tube."},
+  "giftMore": "More gifts are on the way this week.",
+  "@giftMore": {"description": "Small line under the welcome gift: more gifts follow in the first week."},
+  "giftCollect": "Collect",
+  "@giftCollect": {"description": "Button on the welcome gift dialog that takes the gift. Short, ALL caps not needed."}
 }

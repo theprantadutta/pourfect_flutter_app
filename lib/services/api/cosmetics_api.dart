@@ -37,6 +37,7 @@ class CosmeticItem {
     'chest' => 'Star chest $value',
     'streak' => '$value-day streak',
     'pack' => 'Skin pack',
+    'season' => 'Play this winter',
     _ => 'Free',
   };
 }
@@ -80,13 +81,15 @@ class CosmeticsApi {
   const CosmeticsApi(this._client);
 
   Future<ApiResult<CosmeticsInfo>> list() async =>
-      _parse(await _client.get('/api/v1/cosmetics'));
+      // `seasonal`: this build draws seasonal items (2.11+). Older builds
+      // are never sent them, since they would show one as Classic.
+      _parse(await _client.get('/api/v1/cosmetics?seasonal=true'));
 
   Future<ApiResult<CosmeticsInfo>> equip({
     String? ballSkin,
     String? tubeTheme,
   }) async => _parse(
-    await _client.put('/api/v1/cosmetics/equipped', {
+    await _client.put('/api/v1/cosmetics/equipped?seasonal=true', {
       'ball_skin': ?ballSkin,
       'tube_theme': ?tubeTheme,
     }),

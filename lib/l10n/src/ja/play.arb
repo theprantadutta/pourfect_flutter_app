@@ -136,5 +136,11 @@
   "playWinRemindButton": "お知らせ",
   "playWinRemindDenied": "Pourfectの通知がオフになっています。明日お知らせを受け取るには、設定でオンにしてください。",
   "playWinRemindSettings": "設定",
-  "playWinRemindDone": "OK!また明日。"
+  "playWinRemindDone": "OK!また明日。",
+  "playWorldDoneTitle": "ワールドクリア！",
+  "playWorldDoneLevels": "{name}：全{count}ステージクリア。",
+  "playWorldDoneStars": "スター {stars} / {max}",
+  "playWorldDonePerfect": "パーフェクト {count}回",
+  "playWorldDoneNext": "次は：{name}",
+  "playWorldDoneGo": "つづける"
 }

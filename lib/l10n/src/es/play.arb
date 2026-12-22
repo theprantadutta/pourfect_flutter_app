@@ -136,5 +136,11 @@
   "playWinRemindButton": "Recordarme",
   "playWinRemindDenied": "Las notificaciones de Pourfect están desactivadas. Actívalas en Ajustes para recibir un recordatorio mañana.",
   "playWinRemindSettings": "Ajustes",
-  "playWinRemindDone": "Listo. ¡Hasta mañana!"
+  "playWinRemindDone": "Listo. ¡Hasta mañana!",
+  "playWorldDoneTitle": "¡Mundo completado!",
+  "playWorldDoneLevels": "{name}: los {count} niveles superados.",
+  "playWorldDoneStars": "{stars} de {max} estrellas",
+  "playWorldDonePerfect": "{count, plural, =1{1 nivel perfecto} other{{count} niveles perfectos}}",
+  "playWorldDoneNext": "Lo siguiente: {name}",
+  "playWorldDoneGo": "Seguir jugando"
 }

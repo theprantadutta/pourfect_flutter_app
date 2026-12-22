@@ -779,5 +779,17 @@
   "playWinRemindDone": "Done. See you tomorrow!",
   "@playWinRemindDone": {
     "description": "Reminder row text after the player turned notifications on. Very short."
-  }
+  },
+  "playWorldDoneTitle": "World complete!",
+  "@playWorldDoneTitle": {"description": "Title of the celebration card shown once when a player clears the last level of a world. Short, exclamation."},
+  "playWorldDoneLevels": "{name}: all {count} levels cleared.",
+  "@playWorldDoneLevels": {"description": "Line on the world-complete card: how many levels the world had. {name} is the world's name.", "placeholders": {"name": {"type": "String"}, "count": {"type": "int"}}},
+  "playWorldDoneStars": "{stars} of {max} stars",
+  "@playWorldDoneStars": {"description": "Line on the world-complete card: stars earned in this world out of the most possible.", "placeholders": {"stars": {"type": "int"}, "max": {"type": "int"}}},
+  "playWorldDonePerfect": "{count, plural, =1{1 perfect pour} other{{count} perfect pours}}",
+  "@playWorldDonePerfect": {"description": "Line on the world-complete card: how many levels in the world were cleared with three stars.", "placeholders": {"count": {"type": "int"}}},
+  "playWorldDoneNext": "Next up: {name}",
+  "@playWorldDoneNext": {"description": "Line on the world-complete card naming the next world. {name} is the next world's name.", "placeholders": {"name": {"type": "String"}}},
+  "playWorldDoneGo": "Keep pouring",
+  "@playWorldDoneGo": {"description": "Button on the world-complete card that closes it and carries on. Short."}
 }

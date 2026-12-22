@@ -602,6 +602,45 @@ final class SignUp extends AnalyticsEvent {
 
 /// The store's rating sheet was asked for. Whether it actually appeared is
 /// the store's secret, so this counts asks, not ratings.
+/// The first clear of a world's last level (`world` is 1-based, as the
+/// Journey numbers it), with the stars earned across that world.
+final class WorldCompleted extends AnalyticsEvent {
+  final int world;
+  final int stars;
+
+  const WorldCompleted({required this.world, required this.stars});
+
+  @override
+  String get name => 'world_complete';
+
+  @override
+  Map<String, Object> get parameters => {'world': world, 'stars': stars};
+}
+
+/// A welcome gift collected (`state/welcome_gifts.dart`): which day of the
+/// install it belonged to, and what it gave.
+final class WelcomeGiftCollected extends AnalyticsEvent {
+  final int day;
+  final int hints;
+  final int tubes;
+
+  const WelcomeGiftCollected({
+    required this.day,
+    required this.hints,
+    required this.tubes,
+  });
+
+  @override
+  String get name => 'welcome_gift';
+
+  @override
+  Map<String, Object> get parameters => {
+    'day': day,
+    'hints': hints,
+    'tubes': tubes,
+  };
+}
+
 final class ReviewPromptShown extends AnalyticsEvent {
   /// Campaign levels solved at the time, so the ask can be judged by how far
   /// in it came.

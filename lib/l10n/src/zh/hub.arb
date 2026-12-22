@@ -165,5 +165,12 @@
   "notifChannelName": "提醒",
   "notifChannelDescription": "“每日一题”、你的下一关和新世界。每天最多两条。",
   "notifComebackTitle": "第 {level} 关在等你",
-  "notifComebackBody": "想放松的时候，来一局轻松的谜题吧。"
+  "notifComebackBody": "想放松的时候，来一局轻松的谜题吧。",
+  "hubWinterTip": "冬天来啦！2月1日前通过任意一关，就能永久保留「雪球」皮肤和「雪顶」试管。去收藏里看看吧。",
+  "giftTitle": "欢迎回来！",
+  "giftBodyHint": "送你一次免费提示，下次卡关时用得上。",
+  "giftBodyTube": "送你一支免费的额外试管，空间不够时用得上。",
+  "giftBodyWeek": "整整一周啦！送你 2 次提示和 1 支额外试管。",
+  "giftMore": "本周还有更多礼物。",
+  "giftCollect": "领取"
 }

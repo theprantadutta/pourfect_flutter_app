@@ -165,5 +165,12 @@
   "notifChannelName": "リマインダー",
   "notifChannelDescription": "今日のパズル、次のレベル、新しいワールドのお知らせ。1日2回まで。",
   "notifComebackTitle": "レベル{level}が待っています",
-  "notifComebackBody": "ひと息つきたいときに、パズルをどうぞ。"
+  "notifComebackBody": "ひと息つきたいときに、パズルをどうぞ。",
+  "hubWinterTip": "冬がやってきた！2月1日までにどれか1ステージをクリアすると、スキン「スノーボール」とチューブ「スノーキャップ」がずっと使えます。コレクションで確認してね。",
+  "giftTitle": "おかえりなさい！",
+  "giftBodyHint": "次に詰まったときのために、ヒントを1回プレゼント。",
+  "giftBodyTube": "スペースが足りないときのために、追加チューブを1本プレゼント。",
+  "giftBodyWeek": "1週間おつかれさま！ヒント2回と追加チューブ1本をプレゼント。",
+  "giftMore": "今週はまだプレゼントがあるよ。",
+  "giftCollect": "受け取る"
 }

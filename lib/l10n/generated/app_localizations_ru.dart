@@ -1598,6 +1598,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notifComebackBody => 'Спокойная головоломка, когда будешь готов.';
 
   @override
+  String get hubWinterTip =>
+      'Зима пришла! Пройди любой уровень до 1 февраля, и скин «Снежок» и колбы «Снежная шапка» останутся с тобой навсегда. Ищи их в Коллекции.';
+
+  @override
+  String get giftTitle => 'С возвращением!';
+
+  @override
+  String get giftBodyHint =>
+      'Держи бесплатную подсказку — на случай, если застрянешь.';
+
+  @override
+  String get giftBodyTube =>
+      'Держи бесплатную лишнюю колбу — для уровня, где тесно.';
+
+  @override
+  String get giftBodyWeek =>
+      'Целая неделя с нами! Держи 2 подсказки и лишнюю колбу.';
+
+  @override
+  String get giftMore => 'На этой неделе будут ещё подарки.';
+
+  @override
+  String get giftCollect => 'Забрать';
+
+  @override
   String get playHudLevel => 'Уровень';
 
   @override
@@ -2225,6 +2250,40 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get playWinRemindDone => 'Готово. До завтра!';
+
+  @override
+  String get playWorldDoneTitle => 'Мир пройден!';
+
+  @override
+  String playWorldDoneLevels(String name, int count) {
+    return '$name: все уровни пройдены ($count).';
+  }
+
+  @override
+  String playWorldDoneStars(int stars, int max) {
+    return 'Звёзд: $stars из $max';
+  }
+
+  @override
+  String playWorldDonePerfect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count идеального уровня',
+      many: '$count идеальных уровней',
+      few: '$count идеальных уровня',
+      one: '$count идеальный уровень',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playWorldDoneNext(String name) {
+    return 'Дальше: $name';
+  }
+
+  @override
+  String get playWorldDoneGo => 'Дальше';
 
   @override
   String get settingsTitle => 'Настройки';
@@ -2939,4 +2998,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsTubeLilac => 'Сирень';
+
+  @override
+  String get settingsSkinSnowball => 'Снежок';
+
+  @override
+  String get settingsTubeSnowcap => 'Снежная шапка';
+
+  @override
+  String get settingsUnlockSeason => 'Сыграй этой зимой';
 }
