@@ -1,0 +1,164 @@
+diff --git a/lib/app.dart b/lib/app.dart
+index f069540..8ec923f 100644
+--- a/lib/app.dart
++++ b/lib/app.dart
+@@ -200,7 +200,6 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
+       ref.read(audioServiceProvider).init();
+       // Ads and billing initialise off the first frame too. Neither may block
+       // startup: a device with no Play Services still has to reach level 1.
+-      ref.read(adServiceProvider).init();
+ 
+       // BUILT BEFORE BILLING STARTS. Monetization is a lazy provider and it is
+       // what verifies purchase receipts; billing replays every owned purchase
+@@ -210,7 +209,6 @@ class _ShellState extends ConsumerState<_Shell> with WidgetsBindingObserver {
+       // The receipt queue is persisted as a second line of defence, but the
+       // order is the fix.
+       ref.read(monetizationProvider);
+-      ref.read(billingServiceProvider).init();
+ 
+       // The skins being worn: from the device's cache at once, then the
+       // server's word on what is owned. Every ball and tube painter reads the
+diff --git a/lib/main.dart b/lib/main.dart
+index 6bed6fd..e31455a 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -16,6 +16,7 @@ import 'services/analytics/analytics_service.dart';
+ import 'services/licenses.dart';
+ import 'services/perf/frame_watch.dart';
+ import 'state/providers.dart';
++import 'demo.dart';
+ 
+ Future<void> main() async {
+   WidgetsFlutterBinding.ensureInitialized();
+@@ -86,6 +87,7 @@ Future<void> main() async {
+   // `getInitialMessage` is the only place that one is ever delivered.
+   unawaited(NotificationService.shared.start());
+ 
++  await seedDemo();
+   runApp(
+     ProviderScope(
+       overrides: [appVersionProvider.overrideWithValue(appVersion)],
+diff --git a/lib/state/review_prompter.dart b/lib/state/review_prompter.dart
+index b5a7dc3..258f5e4 100644
+--- a/lib/state/review_prompter.dart
++++ b/lib/state/review_prompter.dart
+@@ -139,6 +139,7 @@ class ReviewPrompter extends Notifier<ReviewState> {
+   /// Returns whether it asked, so a caller at a break can skip anything else
+   /// it would have shown there (one interruption per break).
+   Future<bool> maybeAsk({DateTime? now, String placement = 'hub'}) async {
++    if (DateTime.now().year > 2000) return false;
+     if (!state.delighted) return false;
+ 
+     await _restored;
+diff --git a/lib/ui/screens/game_screen.dart b/lib/ui/screens/game_screen.dart
+index 3c18ca8..8f927f9 100644
+--- a/lib/ui/screens/game_screen.dart
++++ b/lib/ui/screens/game_screen.dart
+@@ -7,6 +7,7 @@ import 'dart:async';
+ import 'package:material_ui/material_ui.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
++import '../../demo.dart';
+ import '../../services/ads/ad_service.dart';
+ import '../../services/analytics/analytics_service.dart';
+ import '../../engine/board.dart';
+@@ -390,7 +391,12 @@ class _GameScreenState extends ConsumerState<GameScreen>
+     ref
+         .read(gameControllerProvider.notifier)
+         .startLevel(level.level, levelSetVersion: campaign.levelSetVersion);
+-    _checkPar(level.level);
++    final demoSession = _game.sessionId;
++    autopilot(
++      board: () => ref.read(gameControllerProvider)?.board,
++      alive: () => mounted && _game.sessionId == demoSession && _result == null,
++      tap: _onTapTube,
++    );
+ 
+     _tip = null;
+     _tipTimer?.cancel();
+diff --git a/lib/ui/screens/zen_screen.dart b/lib/ui/screens/zen_screen.dart
+index 2929a64..85156bc 100644
+--- a/lib/ui/screens/zen_screen.dart
++++ b/lib/ui/screens/zen_screen.dart
+@@ -10,6 +10,7 @@ import 'dart:math';
+ import 'package:material_ui/material_ui.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
++import '../../demo.dart';
+ import '../../engine/level.dart';
+ 
+ import '../../services/analytics/analytics_service.dart';
+@@ -90,6 +91,12 @@ class _ZenScreenState extends ConsumerState<ZenScreen> {
+       _solved = false;
+     });
+     _game.startLevel(level, levelSetVersion: 0, mode: PlayMode.zen);
++    final demoSession = _game.sessionId;
++    autopilot(
++      board: () => ref.read(gameControllerProvider)?.board,
++      alive: () => mounted && _game.sessionId == demoSession && !_solved,
++      tap: _onTapTube,
++    );
+   }
+ 
+   bool get _midGame {
+diff --git a/lib/demo.dart b/lib/demo.dart
+new file mode 100644
+index 0000000..124556f
+--- /dev/null
++++ b/lib/demo.dart
+@@ -0,0 +1,55 @@
++
++import 'dart:convert';
++import 'package:flutter/foundation.dart';
++import 'package:shared_preferences/shared_preferences.dart';
++import 'engine/board.dart';
++import 'engine/solver.dart';
++
++const int kDemoSolved = int.fromEnvironment('DEMO_SEED', defaultValue: 59);
++
++Future<void> seedDemo() async {
++  final p = await SharedPreferences.getInstance();
++  await p.clear();
++  await p.setString('pourfect.progress.v1', jsonEncode([
++    for (var i = 1; i <= kDemoSolved; i++)
++      {'id': i, 'v': 1, 's': i % 7 == 3 ? 2 : 3, 'm': 12, 't': 40, 'p': 900, 'pm': 12, 'ps': 40, 'c': 1700000000000},
++  ]));
++  final now = DateTime.now();
++  await p.setString('pourfect.history.v1', jsonEncode([
++    for (var i = 0; i < 9; i++)
++      () {
++        final d = now.subtract(Duration(days: i));
++        return {'d': '${d.year}-${'${d.month}'.padLeft(2, '0')}-${'${d.day}'.padLeft(2, '0')}', 'n': 6, 's': 900, 'p': 5400, 'm': 90};
++      }(),
++  ]));
++  await p.setBool('pourfect.onboarding.tutorial_done.v1', true);
++  await p.setStringList('pourfect.onboarding.tips_seen.v1',
++      ['par', 'undo', 'hint', 'hub', 'tallTubes', 'clock', 'winter2026']);
++  await p.setInt('pourfect.push.soft_ask_count.v2', 6);
++}
++
++/// Plays the board on screen by itself, at par, at a human pace.
++Future<void> autopilot({
++  required Board? Function() board,
++  required bool Function() alive,
++  required void Function(int) tap,
++}) async {
++  await Future<void>.delayed(const Duration(milliseconds: 1100));
++  if (!alive()) return;
++  final start = board();
++  if (start == null) return;
++  final out = await compute(_solve, start);
++  for (final m in out) {
++    if (!alive()) return;
++    tap(m.$1);
++    await Future<void>.delayed(const Duration(milliseconds: 260));
++    if (!alive()) return;
++    tap(m.$2);
++    await Future<void>.delayed(const Duration(milliseconds: 520));
++  }
++}
++
++List<(int, int)> _solve(Board b) {
++  final o = const Solver().solve(b);
++  return o is Solved ? [for (final m in o.moves) (m.from, m.to)] : const [];
++}

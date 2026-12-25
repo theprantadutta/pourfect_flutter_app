@@ -1,0 +1,108 @@
+{
+ "iphone": [
+  {
+   "src": "i1.mp4",
+   "a": 3.5,
+   "b": 9.0,
+   "title": "Tap to pour",
+   "color": "yellow",
+   "y": 0.218
+  },
+  {
+   "src": "i1.mp4",
+   "a": 16.0,
+   "b": 22.2,
+   "title": "Sort every color",
+   "color": "mint",
+   "y": 0.218
+  },
+  {
+   "src": "i1.mp4",
+   "a": 22.2,
+   "b": 25.0,
+   "title": "",
+   "color": "tomato",
+   "y": 0.075
+  },
+  {
+   "src": "i1.mp4",
+   "a": 31.3,
+   "b": 33.8,
+   "title": "Finish whole worlds",
+   "color": "pink",
+   "y": 0.2
+  },
+  {
+   "src": "i2.mp4",
+   "a": 4.0,
+   "b": 10.0,
+   "title": "Follow the Journey",
+   "color": "blue",
+   "y": 0.8
+  },
+  {
+   "src": "i2.mp4",
+   "a": 22.0,
+   "b": 28.0,
+   "title": "Unwind in Zen mode",
+   "color": "lilac",
+   "y": 0.765
+  }
+ ],
+ "ipad": [
+  {
+   "src": "p1.mp4",
+   "a": 4.0,
+   "b": 9.5,
+   "title": "Tap to pour",
+   "color": "yellow",
+   "y": 0.147,
+   "size": 48
+  },
+  {
+   "src": "p1.mp4",
+   "a": 17.0,
+   "b": 23.2,
+   "title": "Sort every color",
+   "color": "mint",
+   "y": 0.147,
+   "size": 48
+  },
+  {
+   "src": "p1.mp4",
+   "a": 23.4,
+   "b": 26.2,
+   "title": "",
+   "color": "tomato",
+   "y": 0,
+   "size": 68
+  },
+  {
+   "src": "p1.mp4",
+   "a": 30.6,
+   "b": 33.1,
+   "title": "Finish whole worlds",
+   "color": "pink",
+   "y": 0.2,
+   "size": 68
+  },
+  {
+   "src": "p2.mp4",
+   "a": 4.3,
+   "b": 10.3,
+   "title": "Follow the Journey",
+   "color": "blue",
+   "y": 0.81,
+   "size": 68
+  },
+  {
+   "src": "p2.mp4",
+   "a": 18.6,
+   "b": 24.6,
+   "title": "Unwind in Zen mode",
+   "color": "lilac",
+   "y": 0.012,
+   "size": 48
+  }
+ ]
+}

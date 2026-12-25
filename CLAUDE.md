@@ -1144,6 +1144,13 @@ splits them per device.
   reminder fired ("Level 2 is waiting"). After a decline, the button opens
   iOS Settings (the root page on the simulator; a phone may land on the app's
   own notification page). Not seen on iOS: the level-4 clock tip.
+- **iOS 2.11.0 (25), 2026-12-25**, the first with App Store previews (iPhone
+  and iPad videos, `store_listings/app-store/previews/`, with a README on how
+  they were made). What's New for all 11 languages came from
+  `store_listings/release-notes/2.11.0.txt`. The third iPhone screenshot was
+  live with its phone missing (only a black bar); rebuilt from the raw capture
+  and replaced in this version. After saving What's New in App Store Connect,
+  reload and read every language back: Korean silently kept the old text once.
 - **App Store compliance, answered 2026-12-09:** age rating "Shared Location"
   No and "Dating and Relationships" No (still 4+); China mainland AIGC
   declaration No and Security Assessment No (both Active). The China game
